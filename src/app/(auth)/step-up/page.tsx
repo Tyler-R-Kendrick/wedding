@@ -19,7 +19,7 @@ export default async function StepUpPage({ searchParams }: { searchParams: Promi
     return (
       <AuthShell eyebrow="Sign in" title="Please sign in first">
         <Actions>
-          <a className="auth-link" href={`/sign-in?next=${encodeURIComponent(next)}`}>Sign in with your email</a>
+          <a className="auth-link" href={`/sign-in?method=email&next=${encodeURIComponent(next)}`}>Sign in with your email</a>
         </Actions>
       </AuthShell>
     );

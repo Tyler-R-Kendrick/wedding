@@ -52,7 +52,7 @@ export default async function GuestPassPage({ params, searchParams }: { params: 
       footer={
         <p>
           Prefer email instead?{' '}
-          <Link className="auth-link" href="/sign-in">
+          <Link className="auth-link" href="/sign-in?method=email">
             Sign in with a code to your inbox
           </Link>
           .
@@ -62,7 +62,7 @@ export default async function GuestPassPage({ params, searchParams }: { params: 
       {recovery ? (
         <Notice tone="error" title={recovery.title}>
           <p>
-            <Link className="auth-link link-block" href="/sign-in">
+            <Link className="auth-link link-block" href="/sign-in?method=email">
               Sign in with your email
             </Link>
           </p>
@@ -72,7 +72,7 @@ export default async function GuestPassPage({ params, searchParams }: { params: 
         <Notice tone="error" title="We could not sign you in">
           <p>{error}</p>
           <p>
-            <Link className="auth-link link-block" href="/sign-in">
+            <Link className="auth-link link-block" href="/sign-in?method=email">
               Try signing in with your email
             </Link>
           </p>

@@ -17,7 +17,7 @@ test.describe('phone sign-in', () => {
     expect(upsert.body.ok).toBe(true);
 
     // Text is the default tab of /sign-in, email the other; there is no separate phone page.
-    await page.goto('/sign-in');
+    await page.goto('/sign-in?next=%2Fguests');
     const tabs = page.getByRole('navigation', { name: 'How to get your code' });
     await expect(tabs.getByRole('link', { name: 'Text', exact: true })).toHaveAttribute('aria-current', 'page');
     await tabs.getByRole('link', { name: 'Email', exact: true }).click();
@@ -28,6 +28,7 @@ test.describe('phone sign-in', () => {
     await page.getByLabel('Mobile number').fill(local);
     await page.getByRole('button', { name: 'Text me a code' }).click();
     await expect(page).toHaveURL(/\/claim\/verify/);
+    await expect(page.getByRole('link', { name: 'email sign-in' })).toHaveAttribute('href', '/sign-in?method=email&next=%2Fguests');
     await page.locator('#code').fill('000000');
     await expect(page).toHaveURL(/\/guests(\/|$)/, { timeout: 20_000 });
   });
@@ -35,4 +36,17 @@ test.describe('phone sign-in', () => {
   test('/sign-in/phone does not exist', async ({ request }) => {
     expect((await request.get('/sign-in/phone', { maxRedirects: 0 })).status()).toBe(404);
   });
+});
+
+test('email recovery links open the email form and retain the return destination', async ({ page }) => {
+  for (const [route, next] of [
+    ['/claim/welcome', '/claim/welcome'],
+    ['/claim/passkey', '/claim/passkey'],
+    ['/step-up?next=%2Frsvp', '/rsvp'],
+  ] as const) {
+    await page.goto(route);
+    await page.getByRole('link', { name: 'Sign in with your email' }).click();
+    await expect(page.getByRole('textbox', { name: 'Email address' })).toBeVisible();
+    await expect(page.locator('form:has(#email) input[name="next"]')).toHaveValue(next);
+  }
 });
