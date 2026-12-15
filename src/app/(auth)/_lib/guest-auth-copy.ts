@@ -10,8 +10,9 @@ export { GUEST_SAVE_THE_DATE_PATH };
 export const SAVE_THE_DATE_COPY = {
   eyebrow: 'Thanks for stopping by',
   title: 'Keep an eye on your save-the-date',
-  body: 'We’re so glad you’re here. Signing in works with the email address or mobile number we collected for your save-the-date.',
-  tryAgain: 'Try signing in again with that email address or mobile number.',
+  body: 'We’re so glad you’re here.',
+  tryAgain: 'Try the email address or mobile number you gave us for your save-the-date.',
+  tryEmail: 'Try the email address you gave us for your save-the-date.',
 } as const;
 
 /** Shown on /sign-in for every visitor (known or unknown). */
