@@ -273,7 +273,8 @@
   justify-content: center;
   gap: var(--spacing-sm, 8px);
   min-height: 3rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 5vw, 1.5rem);
+  text-align: center;
   font: inherit;
   font-size: var(--type-control-caps-size, var(--text-control-caps, 1rem));
   font-weight: var(--type-control-caps-weight, var(--font-weight-control-caps, 500));
@@ -443,7 +444,6 @@
 .auth-methods {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-block-end: var(--spacing-lg, 24px);
   border: 1px solid var(--auth-outline);
   border-radius: var(--auth-radius);
   overflow: hidden;

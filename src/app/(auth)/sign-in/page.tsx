@@ -64,8 +64,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       title="Sign in"
       lede={
         <p>
-          {SIGN_IN_SAVE_THE_DATE_NOTE}{' '}
-          {texting ? 'We’ll send you a six-digit code by text or email — no password needed.' : 'We’ll email you a six-digit code — no password needed.'}
+          {texting ? SIGN_IN_SAVE_THE_DATE_NOTE : 'Use the email address we collected for your save-the-date.'} No password needed.
         </p>
       }
     >
@@ -84,7 +83,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <>
           <form action={sendPhoneSignInCode}>
             {next ? <input type="hidden" name="next" value={next} /> : null}
-            <Field id="phone" label="Mobile number" hint="The number from your save-the-date details. US numbers only, with area code.">
+            <Field id="phone" label="Mobile number" hint="US numbers only, with area code.">
               <input id="phone" name="phone" type="tel" className="auth-input" autoComplete="tel" inputMode="tel" required maxLength={32} aria-describedby="phone-hint" />
             </Field>
             <Actions>
@@ -97,8 +96,8 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <>
           <form action={sendSignInCode}>
             {next ? <input type="hidden" name="next" value={next} /> : null}
-            <Field id="email" label="Email address" hint="The address from your save-the-date details.">
-              <input id="email" name="email" type="email" className="auth-input" autoComplete="email" inputMode="email" required maxLength={254} aria-describedby="email-hint" />
+            <Field id="email" label="Email address">
+              <input id="email" name="email" type="email" className="auth-input" autoComplete="email" inputMode="email" required maxLength={254} />
             </Field>
             <Actions>
               <Button>Send me a code</Button>
