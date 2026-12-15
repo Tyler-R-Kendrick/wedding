@@ -26,8 +26,20 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
       const principal = await currentPrincipal();
       if (principal.kind === 'guest' || principal.kind === 'admin') redirect(verified);
     }
+    return (
+      <AuthShell
+        eyebrow="Sign in"
+        title="Request a new code"
+        lede={<p>There’s no active code for this page. Start again to get a new one.</p>}
+        footer={<p><SignInHelp lead="Having trouble signing in?" /></p>}
+      >
+        <Link className="auth-button auth-button-primary" href="/sign-in">
+          Start again
+        </Link>
+      </AuthShell>
+    );
   }
-  const back = safeReturnPath(usable?.back, '/sign-in');
+  const back = safeReturnPath(usable.back, '/sign-in');
   const emailParams = new URLSearchParams({ method: 'email' });
   const next = safeReturnPath(new URLSearchParams(back.split('?')[1]).get('next'), '');
   if (next) emailParams.set('next', next);
@@ -41,28 +53,22 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   // page sits open, and rendering needs no clock of its own (`Date.now()` in render is impure). The
   // capability decided there was a live lock when it sent this code; the cookie carrying it lives
   // ten minutes and the lock fifteen, so it cannot outlast what it describes by much.
-  const isSms = usable?.kind === 'phone_sign_in';
+  const isSms = usable.kind === 'phone_sign_in';
   // The couple's own sign-in: the guest help line (write to the couple) would point them at themselves.
-  const isAdmin = usable?.kind === 'admin_sign_in';
+  const isAdmin = usable.kind === 'admin_sign_in';
   // Only a guest who typed the address or number can be told to check it: an invitation link's code
   // goes to the email on file, which they never chose.
-  const typedContact = usable?.kind === 'sign_in' || usable?.kind === 'phone_sign_in';
-  const lockedTime = usable?.lockedUntil ? new Date(usable.lockedUntil).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' }) : null;
+  const typedContact = usable.kind === 'sign_in' || usable.kind === 'phone_sign_in';
+  const lockedTime = usable.lockedUntil ? new Date(usable.lockedUntil).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' }) : null;
   return (
     <AuthShell
       eyebrow={isSms ? 'Check your phone' : 'Check your email'}
       title="Enter your six-digit code"
       lede={
-        usable ? (
-          <p>
-            We sent a code to <strong>{usable.to ?? (isSms ? 'your phone' : 'the email on file')}</strong>
-            {!isSms && usable.for ? ` (${usable.for}’s email, since they manage the RSVP)` : ''}. It works for 10 minutes.
-          </p>
-        ) : (
-          // Said "We sent a code to the email on file" directly above "This page needs a fresh
-          // code" — a claim about something that had not happened, and the two contradicted.
-          <p>This page has no code waiting for it. Start again and we will send you one.</p>
-        )
+        <p>
+          We sent a code to <strong>{usable.to ?? (isSms ? 'your phone' : 'the email on file')}</strong>
+          {!isSms && usable.for ? ` (${usable.for}’s email, since they manage the RSVP)` : ''}. It works for 10 minutes.
+        </p>
       }
       footer={
         <p>
@@ -91,23 +97,15 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
         </p>
       }
     >
-      {!usable ? (
-        <Notice tone="error">
-          This page needs a fresh code. <a className="auth-link" href={back}>Start again</a>.
+      {lockedTime ? (
+        <Notice tone="error" title="Sign-in is paused">
+          <p>
+            Too many incorrect codes were entered, so codes are refused until about <strong>{lockedTime}</strong>. Asking for another one now will send it, but it will be refused too — wait, then
+            request a fresh code.
+          </p>
         </Notice>
-      ) : (
-        <>
-          {lockedTime ? (
-            <Notice tone="error" title="Sign-in is paused">
-              <p>
-                Too many incorrect codes were entered, so codes are refused until about <strong>{lockedTime}</strong>. Asking for another one now will send it, but it will be refused too — wait, then
-                request a fresh code.
-              </p>
-            </Notice>
-          ) : null}
-          <VerifyCodeForm error={error} backHref={back} verifyAction={verifyCode} />
-        </>
-      )}
+      ) : null}
+      <VerifyCodeForm error={error} backHref={back} verifyAction={verifyCode} />
     </AuthShell>
   );
 }

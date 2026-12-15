@@ -124,3 +124,11 @@ test.describe('claim journey', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome, Tyler');
   });
 });
+
+test('verification without a pending code offers a single restart action', async ({ page }) => {
+  await page.goto('/claim/verify');
+  await expect(page.getByRole('heading', { name: 'Request a new code' })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/check your email|check spam|enter your six-digit code/i);
+  await page.getByRole('link', { name: 'Start again' }).click();
+  await expect(page).toHaveURL(/\/sign-in$/);
+});
