@@ -27,7 +27,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
     return (
       <AuthShell eyebrow="Sign in" title="Please sign in first">
         <Actions>
-          <a className="auth-link" href="/sign-in">Sign in with your email</a>
+          <a className="auth-link" href="/sign-in?method=email&next=%2Fclaim%2Fwelcome">Sign in with your email</a>
         </Actions>
       </AuthShell>
     );

@@ -28,6 +28,9 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
     }
   }
   const back = safeReturnPath(usable?.back, '/sign-in');
+  const emailParams = new URLSearchParams({ method: 'email' });
+  const next = safeReturnPath(new URLSearchParams(back.split('?')[1]).get('next'), '');
+  if (next) emailParams.set('next', next);
   const error = errorCopy(sp.error);
   // The lock lives at VERIFY time and sending is not gated on it, so "request a new code" always
   // appeared to work: a fresh code arrived, this page said "we sent a code … it works for 10
@@ -74,7 +77,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
               {!typedContact ? null : isSms ? (
                 <>
                   Make sure it’s the mobile number we collected for your save-the-date, or try{' '}
-                  <Link className="auth-link" href="/sign-in?method=email">
+                  <Link className="auth-link" href={`/sign-in?${emailParams}`}>
                     email sign-in
                   </Link>{' '}
                   instead.{' '}
