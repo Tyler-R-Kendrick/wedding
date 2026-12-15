@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { expect, test } from '@playwright/test';
 import { callCapability, IDS, key } from './helpers/principal';
 
@@ -48,5 +49,23 @@ test('email recovery links open the email form and retain the return destination
     await page.getByRole('link', { name: 'Sign in with your email' }).click();
     await expect(page.getByRole('textbox', { name: 'Email address' })).toBeVisible();
     await expect(page.locator('form:has(#email) input[name="next"]')).toHaveValue(next);
+  }
+});
+
+test('the code request fits on small phones without scrolling', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'phone widths only');
+  for (const method of ['text', 'email']) {
+    await page.goto('/sign-in?method=' + method);
+    const button = page.getByRole('button', { name: method === 'email' ? 'Send me a code' : 'Text me a code' });
+    await expect(button).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await fc.assert(fc.asyncProperty(fc.integer({ min: 320, max: 430 }), async width => {
+      await page.setViewportSize({ width, height: 720 });
+      const bounds = await button.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(720);
+    }), { seed: 145, numRuns: 12, examples: [[320], [360]] });
   }
 });
