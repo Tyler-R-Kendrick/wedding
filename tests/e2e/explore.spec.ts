@@ -54,6 +54,7 @@ test.describe('explore journey', () => {
     await expect(page.locator('#how-we-met')).toHaveAttribute('data-state', 'here');
     await expect(page.locator('#how-we-met img')).toHaveAttribute('alt', /Sara.*Happily Ever After/);
     await expect(page.locator('.bd-stopcard__standin')).toHaveCount(0);
+    await expect(page.locator('#the-connection .story-carousel__controls')).toHaveCSS('visibility', 'hidden');
     await expect(page.locator('#the-connection img[src*="/media/timeline/our-"]')).toHaveCount(5);
     await expect(page.locator('#love img[src*="/media/timeline/our-"]')).toHaveCount(2);
     expect(await page.locator('main').innerText()).not.toContain(MARKER);
@@ -110,6 +111,7 @@ test.describe('explore journey', () => {
     await expect(page).toHaveURL(/#love$/);
     await expect(map.getByRole('link', { name: /^Love$/ })).toHaveAttribute('aria-current', 'location');
     await expect(bar).toContainText('Next stopGreater together than alone');
+    await expect(page.locator('#love .story-carousel__controls')).toBeVisible();
     const words = await page.locator('#love .bd-stopcard__title').boundingBox();
     const picture = await page.locator('#love .bd-stopcard__carousel, #love .bd-stopcard__media').first().boundingBox();
     expect(words, 'the words are on the stage').not.toBeNull();
