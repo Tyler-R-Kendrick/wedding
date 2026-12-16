@@ -53,99 +53,87 @@
     },
     {
       "id": "timeline.food-tastings",
-      "src": "/media/timeline/food-tastings-853.jpg",
+      "src": "/media/timeline/our-food-tastings-1152.jpg",
       "intrinsic": {
-        "width": 853,
-        "height": 640
+        "width": 1152,
+        "height": 864
       },
       "files": [
         {
-          "src": "/media/timeline/food-tastings-560.avif",
+          "src": "/media/timeline/our-food-tastings-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 16708,
-          "sha256": "3e4930694c9761c8cd2b4f98afeb64ed2cc795ab27d5731e2a0b1589bd0292a6"
+          "bytes": 14515,
+          "sha256": "4656c35253684cec1cb90fc244d910f96980a2bb79f393f0b271247183f85c36"
         },
         {
-          "src": "/media/timeline/food-tastings-560.jpg",
+          "src": "/media/timeline/our-food-tastings-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 35513,
-          "sha256": "5bacae303b09a4bafb244b4626c67f673ccbc40d00fbb129c163180dd42230aa"
+          "bytes": 24619,
+          "sha256": "a57b84bdd42bc7dee32b67473f5f608941d341f3e5676e06387345a68743b032"
         },
         {
-          "src": "/media/timeline/food-tastings-853.avif",
+          "src": "/media/timeline/our-food-tastings-1152.avif",
           "format": "avif",
-          "width": 853,
-          "bytes": 27856,
-          "sha256": "92a64e5389194b9f3de3b4eea6c1867d6600b9ac9be7951b0537f63defb8f215"
+          "width": 1152,
+          "bytes": 53305,
+          "sha256": "4afe662bb728180a5ae53bfd3b6833692d9a0bda19871ce58b1c8569936d3667"
         },
         {
-          "src": "/media/timeline/food-tastings-853.jpg",
+          "src": "/media/timeline/our-food-tastings-1152.jpg",
           "format": "jpg",
-          "width": 853,
-          "bytes": 63628,
-          "sha256": "a020890c1fc5c9edfc3535ae1893b1aa28b9d4cd6f7f2261f811448e0453d97b"
+          "width": 1152,
+          "bytes": 92820,
+          "sha256": "9900d9ad79a55426c3de93e58cedb0787dbaeb6fe2073b0a60bfe9c54d0e68fb"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "Wine bottles and empty tasting glasses lined up on a wooden bar with tasting sheets.",
-      "ledger": {
-        "id": "openverse-6b70e09a-7a82-4656-bc05-57b4b9da5fc3",
-        "file": "public/assets/commons/openverse-6b70e09a-7a82-4656-bc05-57b4b9da5fc3.jpg",
-        "sha256": "423528c41520c5056712b31065afc9a8d0d23f688102899a5c39996900b2b8a1"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Sara and Tyler at Alinea with dessert spread across the table.",
       "credit": null,
       "creditUrl": null
     },
     {
       "id": "timeline.gardening-together",
-      "src": "/media/timeline/gardening-together-909.jpg",
+      "src": "/media/timeline/our-gardening-together-1152.jpg",
       "intrinsic": {
-        "width": 909,
-        "height": 682
+        "width": 1152,
+        "height": 864
       },
       "files": [
         {
-          "src": "/media/timeline/gardening-together-560.avif",
+          "src": "/media/timeline/our-gardening-together-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 34163,
-          "sha256": "919e4c553bc9cc86f642ebe2c1d23bdd86f4fe09504a5c6c41bc8399677d810b"
+          "bytes": 39069,
+          "sha256": "0caf8b3d78c5bb06e414a92f18cd607f2ffcceeb67506647589635f785f44850"
         },
         {
-          "src": "/media/timeline/gardening-together-560.jpg",
+          "src": "/media/timeline/our-gardening-together-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 56121,
-          "sha256": "23c4b2fb2b17511a9e79e5c494297f7ee02575d3675883e736fc67080fa296ff"
+          "bytes": 58005,
+          "sha256": "ae4e35805edf353f012c9fc505df7b78c8127d396b94734283bea8350409e7a2"
         },
         {
-          "src": "/media/timeline/gardening-together-909.avif",
+          "src": "/media/timeline/our-gardening-together-1152.avif",
           "format": "avif",
-          "width": 909,
-          "bytes": 69556,
-          "sha256": "6101f41c5340beb842cb9308d3945d10d864d3b02e71137e3c317b859d2bfc7f"
+          "width": 1152,
+          "bytes": 138749,
+          "sha256": "32c8aee14ab4f6395ab4d8933c45b4e22d6b4b57a96d1598d02a14f49a6c6b8c"
         },
         {
-          "src": "/media/timeline/gardening-together-909.jpg",
+          "src": "/media/timeline/our-gardening-together-1152.jpg",
           "format": "jpg",
-          "width": 909,
-          "bytes": 122213,
-          "sha256": "e88fb02eed0d6965af6bbe1a85e308408bd1826e6b2a4aa303ba8f1c6989264f"
+          "width": 1152,
+          "bytes": 219681,
+          "sha256": "a4557c87dad10ad8b9307ecc162af70ff86bd85d041531d92586b1de34e27cc6"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "A garden harvest in a green tub: red potatoes, beets, courgettes and beans.",
-      "ledger": {
-        "id": "openverse-1d05b38a-cee0-42a6-a289-9df2910f1abd",
-        "file": "public/assets/commons/openverse-1d05b38a-cee0-42a6-a289-9df2910f1abd.jpg",
-        "sha256": "bbcea9610e32463cd8a67e0cd41bd4f3d05597674c00cdf344a4ea8fb371ef60"
-      },
-      "license": "Public domain",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Sara and Tyler beside two raised garden beds, ready for planting.",
       "credit": null,
       "creditUrl": null
     },
@@ -194,248 +182,218 @@
     },
     {
       "id": "timeline.madison-waterfront",
-      "src": "/media/timeline/madison-waterfront-911.jpg",
+      "src": "/media/timeline/our-madison-waterfront-1152.jpg",
       "intrinsic": {
-        "width": 911,
-        "height": 683
+        "width": 1152,
+        "height": 1246
       },
       "files": [
         {
-          "src": "/media/timeline/madison-waterfront-560.avif",
+          "src": "/media/timeline/our-madison-waterfront-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 24933,
-          "sha256": "1b7245482d1dbdcab25194f0f343f3feb905ea7b1bdc2e452a58369d6f290595"
+          "bytes": 24896,
+          "sha256": "1161ca3f89420d866de9bb99ef2f441cf1a940e4c5d11b3c0d89f9619b8a3f50"
         },
         {
-          "src": "/media/timeline/madison-waterfront-560.jpg",
+          "src": "/media/timeline/our-madison-waterfront-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 43905,
-          "sha256": "8879664cd8d70a3dba980d2eae6fe865c7b769b0cc0add8ad63f324eff4a106f"
+          "bytes": 41801,
+          "sha256": "81c2dfaf1c262a283b9069bf28f7b5d60dc98685d7275c57bcaf5021f87f09dc"
         },
         {
-          "src": "/media/timeline/madison-waterfront-911.avif",
+          "src": "/media/timeline/our-madison-waterfront-1152.avif",
           "format": "avif",
-          "width": 911,
-          "bytes": 56726,
-          "sha256": "d92ed5e7abff86b927c9c5903601662deacada1d5e6e1a465bd9d711cf2def36"
+          "width": 1152,
+          "bytes": 86638,
+          "sha256": "ac1717afa8954e5db26382fc5a7a2d10a1ed74e5f4fbe4ffdeff2dc59d43d962"
         },
         {
-          "src": "/media/timeline/madison-waterfront-911.jpg",
+          "src": "/media/timeline/our-madison-waterfront-1152.jpg",
           "format": "jpg",
-          "width": 911,
-          "bytes": 104105,
-          "sha256": "34127f4e6196fafb5c11fa220d2a0a90415eacd1ab419b8a89315e160f9475fb"
+          "width": 1152,
+          "bytes": 147181,
+          "sha256": "a09aa07abd4b024635c7b9a1faf5c753aaef9cae0a12caaaa38da8207fa889b1"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "Bright red kayaks on a wooden dock at the edge of Lake Monona in Madison, Wisconsin.",
-      "ledger": {
-        "id": "openverse-db1018a2-8689-4e8c-8ea5-8fa6383ddac4",
-        "file": "public/assets/commons/openverse-db1018a2-8689-4e8c-8ea5-8fa6383ddac4.webp",
-        "sha256": "904a63ff99e6f489f4ec537b2763ecb4e0d6948b2a7b548d8d45229264e41e95"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Tyler and Sara together on the snowy shore in Madison, Wisconsin.",
       "credit": null,
       "creditUrl": null
     },
     {
       "id": "timeline.michael-jordans-steakhouse",
-      "src": "/media/timeline/michael-jordans-steakhouse-907.jpg",
+      "src": "/media/timeline/our-michael-jordans-steakhouse-1152.jpg",
       "intrinsic": {
-        "width": 907,
-        "height": 680
+        "width": 1152,
+        "height": 1332
       },
       "files": [
         {
-          "src": "/media/timeline/michael-jordans-steakhouse-560.avif",
+          "src": "/media/timeline/our-michael-jordans-steakhouse-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 18670,
-          "sha256": "8e42c8ac594ccc0e21cb4a6daa8ca2d6aac34d30f1a09cffd735a2bd54317591"
+          "bytes": 43682,
+          "sha256": "b1a0d780841ce6de816b61ef80bf2dba23e40d6a67e478d2091410f98db4d7a2"
         },
         {
-          "src": "/media/timeline/michael-jordans-steakhouse-560.jpg",
+          "src": "/media/timeline/our-michael-jordans-steakhouse-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 35691,
-          "sha256": "231665973bda35c547fa446409c128182f976d7faa57b6a174152f3edd58eccc"
+          "bytes": 73347,
+          "sha256": "a6b3bea10f207cdfa401c7891cd02706e7bdd462978bac5ef13e5b2785e19717"
         },
         {
-          "src": "/media/timeline/michael-jordans-steakhouse-907.avif",
+          "src": "/media/timeline/our-michael-jordans-steakhouse-1152.avif",
           "format": "avif",
-          "width": 907,
-          "bytes": 37550,
-          "sha256": "6c7a5510e14134d599c706b9a2b6bbe3ecfc9e1c48581e7213a9e4e261460edf"
+          "width": 1152,
+          "bytes": 135293,
+          "sha256": "c1f054e3f2f85102fba253a9f25fefbe754169711b263e13a3ef5bfe7677a552"
         },
         {
-          "src": "/media/timeline/michael-jordans-steakhouse-907.jpg",
+          "src": "/media/timeline/our-michael-jordans-steakhouse-1152.jpg",
           "format": "jpg",
-          "width": 907,
-          "bytes": 74284,
-          "sha256": "f26957bae130eaf0fe05e27d4d9a1b45b142bd8f383beed319c659b0ada029a3"
+          "width": 1152,
+          "bytes": 244951,
+          "sha256": "8b5bdec3da6ceb9beba98c42f8a050eef56f2fe5c37510d189d1a204f753a44f"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "A plated steak with greens beside wine glasses on a dark restaurant table.",
-      "ledger": {
-        "id": "openverse-0a5c6a0b-a959-4440-ac41-a05205573073",
-        "file": "public/assets/commons/openverse-0a5c6a0b-a959-4440-ac41-a05205573073.webp",
-        "sha256": "5e98aa21c75c0e1f8c634452fbda7119c2d18b85f194eaec111d3f0796d8adf6"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Sara and Tyler smiling beneath the Michael Jordan’s Steak House marquee.",
       "credit": null,
       "creditUrl": null
     },
     {
       "id": "timeline.museum-of-ice-cream",
-      "src": "/media/timeline/museum-of-ice-cream-911.jpg",
+      "src": "/media/timeline/our-museum-of-ice-cream-1152.jpg",
       "intrinsic": {
-        "width": 911,
-        "height": 683
+        "width": 1152,
+        "height": 1198
       },
       "files": [
         {
-          "src": "/media/timeline/museum-of-ice-cream-560.avif",
+          "src": "/media/timeline/our-museum-of-ice-cream-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 15791,
-          "sha256": "715815d685d50078dba1bde10647bc0a8e2a751b26d2ac29e0b544a1eecc203a"
+          "bytes": 29310,
+          "sha256": "15b7164e88be5c94a9d4562fb4e3081c045532b990ac4a4a2a8db6e395de4fff"
         },
         {
-          "src": "/media/timeline/museum-of-ice-cream-560.jpg",
+          "src": "/media/timeline/our-museum-of-ice-cream-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 26385,
-          "sha256": "a73d5f6fa2b2b6eb43a407ee5d7e2032b3a34b623a44b13378b4eedb02a0faa7"
+          "bytes": 55294,
+          "sha256": "d1ff4667f70bea370df02e815ab793261a0fbbf4798447c104c0d6acc96df143"
         },
         {
-          "src": "/media/timeline/museum-of-ice-cream-911.avif",
+          "src": "/media/timeline/our-museum-of-ice-cream-1152.avif",
           "format": "avif",
-          "width": 911,
-          "bytes": 33461,
-          "sha256": "257847070193bbfc8120a8cdeda06b8d8604b10a22082272bed65a0dc8fa61bb"
+          "width": 1152,
+          "bytes": 94876,
+          "sha256": "44e5b6ab3cae11936465c05ea785e4daeccd5f2bd726163efd47884c56ccd3ca"
         },
         {
-          "src": "/media/timeline/museum-of-ice-cream-911.jpg",
+          "src": "/media/timeline/our-museum-of-ice-cream-1152.jpg",
           "format": "jpg",
-          "width": 911,
-          "bytes": 57981,
-          "sha256": "479587994069a9e986a7937cc47cc6ae300dc8b5602950a343b5302c7d44a06d"
+          "width": 1152,
+          "bytes": 179608,
+          "sha256": "562ad635a01a9cdd5ae9ab0bed5ba889310c26ffc1ceaca4f93cf4679386b0a8"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "A scoop of raspberry sorbet in a cone, held up against a pale wall.",
-      "ledger": {
-        "id": "openverse-7ce84247-ecd1-4a8b-b174-41cc4f224c24",
-        "file": "public/assets/commons/openverse-7ce84247-ecd1-4a8b-b174-41cc4f224c24.jpg",
-        "sha256": "ea17d902c86ee41122c932cce510a2703d3559b101f6696b711812a95eb07fb2"
-      },
-      "license": "Public domain",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Sara and Tyler smiling together in the pink train car at Chicago’s Museum of Ice Cream.",
       "credit": null,
       "creditUrl": null
     },
     {
       "id": "timeline.richardson-farm",
-      "src": "/media/timeline/richardson-farm-1024.jpg",
+      "src": "/media/timeline/our-richardson-farm-1152.jpg",
       "intrinsic": {
-        "width": 1024,
-        "height": 768
+        "width": 1152,
+        "height": 864
       },
       "files": [
         {
-          "src": "/media/timeline/richardson-farm-560.avif",
+          "src": "/media/timeline/our-richardson-farm-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 14328,
-          "sha256": "8d025730ae23f87b12fe7374d1190f1208fe2bd1b7db3385210ef10ccdae09ee"
+          "bytes": 31533,
+          "sha256": "464591b28cfc11d9bc3dca58bef1ab82df2951f0985d2f6f5a471ec07c24d590"
         },
         {
-          "src": "/media/timeline/richardson-farm-560.jpg",
+          "src": "/media/timeline/our-richardson-farm-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 22548,
-          "sha256": "21306d71786970c641cc8059b4fca1e813e6a7067f11139c48b1ae23070df99f"
+          "bytes": 47589,
+          "sha256": "32e0e3e4ab5d56bb804fdcceadd2974a7e2fef096d6daa30e44464385f443210"
         },
         {
-          "src": "/media/timeline/richardson-farm-1024.avif",
+          "src": "/media/timeline/our-richardson-farm-1152.avif",
           "format": "avif",
-          "width": 1024,
-          "bytes": 40958,
-          "sha256": "eabec46036f50b4b16f98369420898c1b6e350817501c0471ffd360df40ae0fc"
+          "width": 1152,
+          "bytes": 115971,
+          "sha256": "4ec14ce211dc53e2fca374029b48fe776ae6c9f98caaa8f887f0d5ccc4959e58"
         },
         {
-          "src": "/media/timeline/richardson-farm-1024.jpg",
+          "src": "/media/timeline/our-richardson-farm-1152.jpg",
           "format": "jpg",
-          "width": 1024,
-          "bytes": 65889,
-          "sha256": "dee6136c7ce0ec7e9e27881eca96762d25bb4b3915533e7b085b2086fbb16611"
+          "width": 1152,
+          "bytes": 185932,
+          "sha256": "0e7d151f7be41bb5db04f67912b778df159771be7b32fd0cab22a7f04ffa4166"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "White barns beyond a field of ripe grain under a grey sky.",
-      "ledger": {
-        "id": "openverse-07acfc79-a8eb-439f-8340-fdba6c4d56ce",
-        "file": "public/assets/commons/openverse-07acfc79-a8eb-439f-8340-fdba6c4d56ce.jpg",
-        "sha256": "b846790f64afdcecd86a4c137821b184a32a813158b13ecdf518c82c0296b55f"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Sara and Tyler beside the corn maze at Richardson Farm, with the lookout tower behind them.",
       "credit": null,
       "creditUrl": null
     },
     {
       "id": "timeline.starved-rock",
-      "src": "/media/timeline/starved-rock-1024.jpg",
+      "src": "/media/timeline/our-starved-rock-1152.jpg",
       "intrinsic": {
-        "width": 1024,
-        "height": 768
+        "width": 1152,
+        "height": 1432
       },
       "files": [
         {
-          "src": "/media/timeline/starved-rock-560.avif",
+          "src": "/media/timeline/our-starved-rock-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 35318,
-          "sha256": "080006918215f99e0aef8e7144fc884eca279e8d0e26935d1505a59e13f8f62c"
+          "bytes": 36456,
+          "sha256": "ca84292ce5e8a08f493a1db5d44dd2fb4b35adfeb3388d3ed3b9bd0841115a61"
         },
         {
-          "src": "/media/timeline/starved-rock-560.jpg",
+          "src": "/media/timeline/our-starved-rock-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 47837,
-          "sha256": "0e80b5813f80635a2eac9c1a903b9a6d4188db3a57c0b958d9e5efbe22f7de39"
+          "bytes": 58645,
+          "sha256": "4ec6ae77f9f9a1a5b598f4a9147c142b259fc91bf5bf34430beae7549b3a924f"
         },
         {
-          "src": "/media/timeline/starved-rock-1024.avif",
+          "src": "/media/timeline/our-starved-rock-1152.avif",
           "format": "avif",
-          "width": 1024,
-          "bytes": 115389,
-          "sha256": "fbbee752785cb8269c82226517d57a40c3ebdbb430aa4031cb2ef5dbaa01eeb0"
+          "width": 1152,
+          "bytes": 103997,
+          "sha256": "7f7972eabcbf27fbe4c95e2a7d918725ae31594bdf3429dd0c4c50846f17dcc9"
         },
         {
-          "src": "/media/timeline/starved-rock-1024.jpg",
+          "src": "/media/timeline/our-starved-rock-1152.jpg",
           "format": "jpg",
-          "width": 1024,
-          "bytes": 155658,
-          "sha256": "b92b3a5a849eed3e70b6591f94c242aed39dbc6a8ca12d462c4be5d59d5261c5"
+          "width": 1152,
+          "bytes": 179698,
+          "sha256": "c58427772c3ef2e3aba5d53f0d8049d9e53228340561893114c0ace84cc44374"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "French Canyon at Starved Rock State Park: sandstone walls and green trees around a narrow canyon.",
-      "ledger": {
-        "id": "french-canyon-starved-rock-panoramio",
-        "file": "public/assets/commons/french-canyon-starved-rock-panoramio.jpg",
-        "sha256": "476c3589aad593ab457c11a0ae4b1da2d3e8ce0cc1ffae62e623a6136b1c535b"
-      },
-      "license": "CC BY-SA 3.0",
-      "credit": "Photo: hakkun, CC BY-SA 3.0 (this crop is shared under the same licence)",
-      "creditUrl": "https://commons.wikimedia.org/wiki/File:French_Canyon_-_Starved_Rock_-_panoramio.jpg"
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Tyler and Sara in front of a waterfall and layers of sandstone at Starved Rock State Park.",
+      "credit": null,
+      "creditUrl": null
     },
     {
       "id": "timeline.the-proposal",

@@ -106,26 +106,11 @@ Sara and Tyler approved five web copies from their Chicago engagement session fo
 - The licensed photographs of places (the building, the city, Starved Rock)
   are ordinary §1b ledger entries.
 
-### 1d′. Our Story timeline stand-ins
+### 1d′. Our Story photographs
 
-The remaining stand-ins on `/our-story` use openly licensed photographs of the *kind* of
-place each memory names (a reception table, an ice-cream cone, Lake Monona in
-Madison, French Canyon at Starved Rock) until the couple's Paired photos
-replace them. Each one:
+Sara and Tyler selected their own photographs for the story. Seven photographs from their trips and dates appear in The connection and Love. Two more come from the engagement session described above. The public timeline contains responsive AVIF and JPEG copies without embedded metadata. The originals and private album links stay out of the repository.
 
-- was fetched through `scripts/fetch-openverse.mjs` / `fetch-commons.mjs`, so it
-  is in `public/assets/attributions.json` and on `/credits`;
-- is re-encoded by `node scripts/timeline-media.mjs placeholders` into
-  `public/media/timeline/` with a manifest item naming its ledger id and hash,
-  `standIn: true`, and the credit line its licence requires (shown on the card
-  for CC BY / BY-SA; the Starved Rock crop stays CC BY-SA 3.0);
-- carries a visible "Stand-in photo" label on the page, and alt text that
-  describes the picture rather than the memory it stands in for.
-
-No stand-in is a portrait of a stranger. The couple's own photos arrive only
-through `scripts/import-paired.mjs --with-photos`, an explicit opt-in because
-this repository is public (`docs/content/paired-timeline.md`).
-`npm run assets:check` verifies both the ledger and the timeline manifest.
+How we met retains a licensed reception-table stand-in until a photo of the couple from that evening is available. The timeline manifest distinguishes `couple-photo` entries from licensed placeholders. `npm run assets:check` checks the file hashes and the licence ledger.
 
 ### 1d″. Photographs of the places we recommend
 

@@ -60,11 +60,17 @@ describe('story + adventures visibility', () => {
     expect(met.media.map((m) => m.src)).toContain('/media/timeline/allison-and-jamies-wedding-911.jpg');
     expect(met.paragraphs.some((p) => p.text.includes('Allison and Jamie'))).toBe(true);
     const connection = sections.find((s) => s.slug === 'the-connection')!;
-    expect(connection.media.length).toBe(5);
+    expect(connection.media.map((m) => m.src)).toEqual([
+      '/media/timeline/our-museum-of-ice-cream-1152.jpg',
+      '/media/timeline/our-richardson-farm-1152.jpg',
+      '/media/timeline/our-michael-jordans-steakhouse-1152.jpg',
+      '/media/timeline/our-food-tastings-1152.jpg',
+      '/media/timeline/our-gardening-together-1152.jpg',
+    ]);
     const love = sections.find((s) => s.slug === 'love')!;
     expect(love.media.map((m) => m.src)).toEqual([
-      '/media/timeline/madison-waterfront-911.jpg',
-      '/media/timeline/starved-rock-1024.jpg',
+      '/media/timeline/our-madison-waterfront-1152.jpg',
+      '/media/timeline/our-starved-rock-1152.jpg',
     ]);
     expect(love.paragraphs.some((p) => p.text.includes('I love you'))).toBe(true);
     expect(r.value.sources.some((s) => s.url === '/our-story#love')).toBe(true);

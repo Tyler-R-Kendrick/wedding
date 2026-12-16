@@ -251,6 +251,12 @@ html:has(.bd-ride) {
   background: var(--color-neutral-variant);
 }
 
+/* The two photo carousels mix portraits and landscapes in one fixed frame. */
+.bd-stopcard__carousel .bd-stopcard__media img {
+  object-fit: contain;
+  background: var(--color-neutral);
+}
+
 .bd-stopcard__standin {
   position: absolute;
   left: var(--spacing-sm);
