@@ -251,6 +251,12 @@ html:has(.bd-ride) {
   background: var(--color-neutral-variant);
 }
 
+/* Keep the full portrait or landscape in the frame, including the sign Sara is holding. */
+.bd-stopcard__media img[src*="/media/timeline/our-"] {
+  object-fit: contain;
+  background: var(--color-neutral);
+}
+
 .bd-stopcard__standin {
   position: absolute;
   left: var(--spacing-sm);
@@ -750,11 +756,23 @@ html[data-ride-pinned] .bd-bar {
   }
 }
 
+/* Let longer chapters scroll with their photographs on small screens. */
+.bd-ride[data-mode="ride"] .bd-stopcard:has(img[src*="/media/timeline/our-"]) {
+  min-height: 100%;
+  height: auto;
+}
+
+.bd-ride[data-mode="ride"] .bd-stopcard__media img[src*="/media/timeline/our-"] {
+  flex: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
 /* A moment that would not fit lets its picture go first (StoryRide measures and sets data-tight). */
 
 /* A chapter's carousel goes with its pictures: left behind, its dots and pause button stood under
    an empty frame. */
-.bd-ride[data-mode="ride"] .bd-ride__stop[data-tight] :is(.bd-stopcard__media, .bd-stopcard__carousel) {
+.bd-ride[data-mode="ride"] .bd-ride__stop[data-tight]:not(:has(img[src*="/media/timeline/our-"])) :is(.bd-stopcard__media, .bd-stopcard__carousel) {
   display: none;
 }
 

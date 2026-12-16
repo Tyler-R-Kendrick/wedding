@@ -52,7 +52,10 @@ test.describe('explore journey', () => {
     await expect(page).toHaveTitle(/Our Story/);
     await expect(page.locator('main')).toContainText(/Allison and Jamie/);
     await expect(page.locator('#how-we-met')).toHaveAttribute('data-state', 'here');
-    await expect(page.locator('#how-we-met .bd-stopcard__standin')).toHaveText('Stand-in photo');
+    await expect(page.locator('#how-we-met img')).toHaveAttribute('alt', /Sara.*Happily Ever After/);
+    await expect(page.locator('.bd-stopcard__standin')).toHaveCount(0);
+    await expect(page.locator('#the-connection img[src*="/media/timeline/our-"]')).toHaveCount(5);
+    await expect(page.locator('#love img[src*="/media/timeline/our-"]')).toHaveCount(2);
     expect(await page.locator('main').innerText()).not.toContain(MARKER);
     await axe(page);
 
