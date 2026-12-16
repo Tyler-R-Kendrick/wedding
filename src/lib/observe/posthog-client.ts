@@ -74,7 +74,8 @@ export function startPostHog(config: ObserveConfig): void {
         return request;
       },
     },
-    before_send: (event) => scrubEvent(event, location.origin),
+    // Keep resource timings, replay and autocaptured events off private wishlist pages.
+    before_send: (event) => /^\/(?:admin\/)?gifts\/?$/.test(location.pathname) ? null : scrubEvent(event, location.origin),
     loaded: (instance) => {
       (globalThis as typeof globalThis & { __weddingObserve?: Observer }).__weddingObserve = { link: linkPostHog, report: reportToPostHog };
       // Everything components captured through the facade while this was loading (./posthog.ts).

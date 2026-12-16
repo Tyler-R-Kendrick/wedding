@@ -88,6 +88,7 @@ export function linkDiagnostics(links: NonNullable<Diagnostics['links']>): void 
 /** Which control, in the page's own vocabulary: `button.btn.btn--primary[name=answer]`. Never its text. */
 export function describeElement(target: EventTarget | null): string {
   if (!(target instanceof Element)) return '';
+  if (target.closest('[data-private]')) return 'private';
   const el = target.closest('a,button,input,select,textarea,summary,label,[role="button"],[role="link"],[role="tab"]') ?? target;
   const tag = el.tagName.toLowerCase();
   const id = el.id && el.id.length < 40 && !/\d{4,}/.test(el.id) ? `#${el.id}` : '';
@@ -228,6 +229,7 @@ export function installRecorder(): void {
   state();
   addBreadcrumb('page', `loaded ${scrubPath(location.pathname + location.search)}`);
   window.addEventListener('error', (e) => {
+    if (e.target instanceof Element && e.target.closest('[data-private]')) return;
     // A script or image that failed to load arrives here too, with no `error` on it.
     if (e.error !== undefined && e.error !== null) captureError(e.error, 'error');
     else if (e.message) captureError(e.message, 'error');
