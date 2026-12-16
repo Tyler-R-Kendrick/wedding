@@ -61,7 +61,8 @@ test.describe('gifts', () => {
     }
 
     const adventures = page.locator('#gifts-adventures');
-    await expect(adventures.locator('[data-gift-fund="honeymoon"]')).toContainText('Preview only');
+    await expect(adventures.locator('[data-gift-fund="honeymoon"]')).toBeVisible();
+    await expect(adventures.getByText(/Preview only/)).toHaveCount(1);
     await expect(adventures.locator('article[data-handoff-provider]')).toHaveCount(0);
 
     const text = await page.locator('main').innerText();

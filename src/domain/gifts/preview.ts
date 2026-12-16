@@ -13,5 +13,5 @@ export function previewWishlist(principal: Principal): GiftLinkView | undefined 
   if (!checked.ok || checked.provider !== 'myregistry' || !/^https:\/\/(?:www\.)?myregistry\.com\/wedding-registry\/[\w-]+\/\d+\/?$/.test(checked.url)) return;
   const result = toGuestHandoff({ provider: 'myregistry', label: 'Our wishlist', url: checked.url, opensNewTab: true, disclosure: defaultDisclosure('registry') });
   if (!result.ok) return;
-  return { ...result.value, kind: 'registry', origin: 'configured', id: 'preview-wishlist', note: 'Private preview. MyRegistry may ask for its visitor password.', verifiedAt: null, placeholder: false };
+  return { ...result.value, kind: 'registry', origin: 'configured', id: 'preview-wishlist', note: 'MyRegistry may ask for its visitor password.', verifiedAt: null, placeholder: false };
 }

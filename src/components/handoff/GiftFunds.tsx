@@ -6,51 +6,55 @@ export function GiftFunds({ data }: { data: Pick<GiftLinks, 'copy' | 'funds' | '
   if (!funds.length) return null;
   return (
     <div data-gift-funds="">
-      <p className="measure">{copy.fundsIntro}</p>
+      {rails.length ? <p className="measure">{copy.fundsIntro}</p> : (
+        <p className="measure hint">Preview only. Add a way to give in Gifts settings to enable contributions.</p>
+      )}
       <ul className="mt-6 grid gap-5 sm:grid-cols-2" role="list">
         {funds.map((f) => (
           <li key={f.id} data-gift-fund={f.id} className="min-w-0 self-start border-t border-primary/20 py-5 [overflow-wrap:anywhere]">
             <h3 id={`gift-fund-${f.id}`} className="text-xl">{f.title}</h3>
             {f.description ? <p className="mt-2 measure">{f.description}</p> : null}
-            {!rails.length ? <p className="mt-4 hint">Preview only · Add a way to give in Gifts settings to enable contributions.</p> :
-            <details name="gift-selection" className="pt-4">
-              <summary className="btn btn--secondary cursor-pointer">
-                Contribute<span className="sr-only"> toward {f.title}</span>
-              </summary>
-              <h4 className="mt-5 text-lg">{copy.waysHeading}</h4>
-              <p className="mt-2">Please include “{f.title}” in your note or memo so we know what your gift is for.</p>
-              <dl className="mt-4">
-                {rails.map((r) => {
-                  const link = f.links.find((l) => l.rail === r.rail);
-                  return (
-                    <div key={r.rail} data-gift-rail={r.rail} className="border-t border-primary/20 py-4">
-                      <dt className="text-lg">{r.displayName}</dt>
-                      <dd className="mt-1 measure">
-                        {r.instructions ? <p className="whitespace-pre-line">{r.instructions}</p> : null}
-                        {r.needsInvitation ? <p>{copy.needsInvitation}</p> : null}
-                        {r.recipientName && r.rail !== 'check' ? <p>{copy.confirmName} <strong>{r.recipientName}</strong>.</p> : null}
-                        <p className="hint">{r.fee}</p>
-                        {r.rail === 'venmo' ? <p className="hint">{copy.venmoPrivacy}</p> : null}
-                        {link ? (
-                          <a
-                            className="btn btn--secondary mt-3"
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer external"
-                            data-handoff-provider={link.provider}
-                            data-record-capability="open_gift_fund"
-                            data-record-input={JSON.stringify({ fundId: f.id, rail: link.rail })}
-                          >
-                            {link.label} <span aria-hidden="true">↗</span>
-                            <span className="sr-only"> toward {f.title} (opens {link.providerDisplayName} in a new tab)</span>
-                          </a>
-                        ) : null}
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            </details>}
+            {rails.length > 0 && (
+              <details name="gift-selection" className="pt-4">
+                <summary className="btn btn--secondary cursor-pointer">
+                  Contribute<span className="sr-only"> toward {f.title}</span>
+                </summary>
+                <h4 className="mt-5 text-lg">{copy.waysHeading}</h4>
+                <p className="mt-2">Please include “{f.title}” in your note or check memo.</p>
+                <dl className="mt-4">
+                  {rails.map((r) => {
+                    const link = f.links.find((l) => l.rail === r.rail);
+                    if (r.mode === 'link' && !link) return null;
+                    return (
+                      <div key={r.rail} data-gift-rail={r.rail} className="border-t border-primary/20 py-4">
+                        <dt className="text-lg">{r.displayName}</dt>
+                        <dd className="mt-1 measure">
+                          {r.instructions ? <p className="whitespace-pre-line">{r.instructions}</p> : null}
+                          {r.needsInvitation ? <p>{copy.needsInvitation}</p> : null}
+                          {r.recipientName && r.rail !== 'check' ? <p>{copy.confirmName} <strong>{r.recipientName}</strong>.</p> : null}
+                          <p className="hint">{r.fee}</p>
+                          {r.rail === 'venmo' ? <p className="hint">{copy.venmoPrivacy}</p> : null}
+                          {link ? (
+                            <a
+                              className="btn btn--secondary mt-3"
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer external"
+                              data-handoff-provider={link.provider}
+                              data-record-capability="open_gift_fund"
+                              data-record-input={JSON.stringify({ fundId: f.id, rail: link.rail })}
+                            >
+                              {link.label} <span aria-hidden="true">↗</span>
+                              <span className="sr-only"> toward {f.title} (opens {link.providerDisplayName} in a new tab)</span>
+                            </a>
+                          ) : null}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </details>
+            )}
           </li>
         ))}
       </ul>

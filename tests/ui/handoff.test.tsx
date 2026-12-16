@@ -98,14 +98,37 @@ describe('handoff cards', () => {
   });
 
   it('gifts recipe frames "next adventures", names each provider, and never says cash fund or donate', () => {
-    const link = { ...handoff, id: 'r', kind: 'registry' as const, note: null, placeholder: true, origin: 'placeholder' as const, verifiedAt: null };
+    const link = { ...handoff, id: 'r', kind: 'registry' as const, note: null, placeholder: false, origin: 'admin' as const, verifiedAt: null };
     render(<GiftsPageRecipe data={{ copy: GIFTS_COPY, statement: giftsStatement({ registry: 1, adventures: 1 }), links: [link, { ...link, id: 'a', kind: 'adventure-fund' as const, providerDisplayName: 'Joy', provider: 'withjoy' }], funds: [], rails: [] }} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Help us with our next adventures');
+    expect(screen.getByRole('link', { name: 'Shop our wishlist' }).getAttribute('href')).toBe('#gifts-registry');
+    expect(screen.getByRole('link', { name: 'Back to gift choices' })).toBeTruthy();
     expect(screen.getByText(/via Zola/)).toBeTruthy();
     expect(screen.getByText(/via Joy/)).toBeTruthy();
     const text = document.body.textContent ?? '';
     for (const re of FORBIDDEN_GIFT_WORDS) expect(text).not.toMatch(re);
     expect(document.querySelectorAll('input')).toHaveLength(0); // never a checkout form
+  });
+
+  it('offers one contact link and no dead choices for an empty or placeholder-only list', () => {
+    const pending = { ...handoff, id: 'draft', kind: 'registry' as const, note: null, placeholder: true, origin: 'placeholder' as const, verifiedAt: null };
+    render(<GiftsPageRecipe data={{ copy: GIFTS_COPY, statement: '', links: [pending], funds: [], rails: [] }} />);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'ask us' }).getAttribute('href')).toBe('/guests/ask-us');
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('keeps a specific gift contribution separate from shopping and shows the check memo', () => {
+    render(<GiftsPageRecipe data={{
+      copy: GIFTS_COPY, statement: '', links: [],
+      funds: [{ id: 'table', title: 'Our first dining table', description: 'We’ll choose it together.', links: [] }],
+      rails: [{ rail: 'check', displayName: 'Check by mail', mode: 'direct', fee: 'No fee.', source: { url: '/gifts', verifiedAt: '2026-09-22' }, recipientName: null, instructions: 'Mail it to the couple.', needsInvitation: false }],
+    }} />);
+    fireEvent.click(screen.getByText('Contribute'));
+    expect(screen.getByText(/include “Our first dining table”/)).toBeTruthy();
+    expect(screen.getByText('Mail it to the couple.')).toBeTruthy();
+    expect(screen.queryByText(GIFTS_COPY.registryHeading)).toBeNull();
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('asks before loading a confirmed MyRegistry list and always offers a direct link', () => {

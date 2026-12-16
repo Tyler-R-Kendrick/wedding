@@ -1,5 +1,5 @@
+import { GiftChoices, GiftReturn, giftChoices } from '@/components/handoff/GiftChoices';
 import Link from 'next/link';
-import { Placeholder } from '@/components/provenance/Placeholder';
 import type { TransportationOptions } from '@/capabilities/get_my_transportation_options';
 import type { GiftLinks } from '@/capabilities/list_gift_links';
 import { ClaimBenefitFlow } from './ClaimBenefitFlow';
@@ -111,51 +111,36 @@ export const TransportationPageRecipe: ThemedPageRecipe<TransportationPageData> 
 export type GiftsPageData = GiftLinks;
 
 export const GiftsPageRecipe: PageRecipe<GiftsPageData> = ({ data }) => {
-  const registry = data.links.filter((l) => l.kind === 'registry');
-  const adventures = data.links.filter((l) => l.kind === 'adventure-fund');
+  const { registry, adventures, giving, both } = giftChoices(data);
   const funds = data.funds.length > 0;
-  const pending = !registry.length || (!adventures.length && !funds) || data.links.some((l) => l.placeholder);
+  const empty = !giving && !registry.length;
   return (
     <main id="main" className="bg-neutral text-primary">
       <HandoffClickRecorder />
       <header className={SECTION}>
         <h1 className="text-3xl leading-tight">{data.copy.title}</h1>
         <p className="mt-4 measure text-lg">{data.copy.lede}</p>
+        {both && <GiftChoices />}
       </header>
-      <section className={SECTION} aria-labelledby="gifts-adventures">
-        <h2 id="gifts-adventures" className="text-2xl">
-          {data.copy.adventureHeading}
-        </h2>
-        {funds ? (
-          <div className="mt-3">
-            <GiftFunds data={data} />
-          </div>
-        ) : null}
-        {adventures.length ? <p className="mt-3 measure">{data.copy.adventureIntro}</p> : null}
-        <div className="mt-4">
-          {adventures.length ? adventures.map((l) => <GiftLinkCard key={l.id} link={l} />) : funds ? null : <Placeholder>{data.copy.adventurePending}</Placeholder>}
-        </div>
-      </section>
-      <section className={SECTION} aria-labelledby="gifts-registry">
-        <h2 id="gifts-registry" className="text-2xl">
-          {data.copy.registryHeading}
-        </h2>
-        {/* The intro describes a list that is kept with a provider. Until one exists it is a claim the
-            site has no right to make — and it used to render directly above the placeholder saying
-            the couple have not chosen where to keep it. It appears with the links, or not at all. */}
-        {registry.length ? <p className="mt-3 measure">{data.copy.registryIntro}</p> : null}
-        <div className="mt-4">
-          {registry.length ? registry.map((l) => <GiftLinkCard key={l.id} link={l} />) : <Placeholder>{data.copy.registryPending}</Placeholder>}
-        </div>
-      </section>
+      {giving && (
+        <section className={SECTION} aria-labelledby="gifts-adventures">
+          <h2 id="gifts-adventures" className="text-2xl scroll-mt-24">{data.copy.adventureHeading}</h2>
+          {funds && <GiftFunds data={data} />}
+          {adventures.length > 0 && <p className="mt-3 measure">{data.copy.adventureIntro}</p>}
+          {adventures.map((l) => <GiftLinkCard key={l.id} link={l} />)}
+        </section>
+      )}
+      {registry.length > 0 && (
+        <section className={SECTION} aria-labelledby="gifts-registry">
+          <h2 id="gifts-registry" className="text-2xl scroll-mt-24">{data.copy.registryHeading}</h2>
+          <p className="mt-3 measure">{data.copy.registryIntro}</p>
+          {registry.map((l) => <GiftLinkCard key={l.id} link={l} />)}
+          {both && <GiftReturn />}
+        </section>
+      )}
       <footer className={SECTION}>
-        {data.links.length || funds ? <p className="measure hint">{data.copy.handoffNote}</p> : null}
-        {pending ? (
-          <div className="mt-2 measure">
-            <Placeholder>{data.copy.placeholderNote}</Placeholder>
-          </div>
-        ) : null}
-        {pending ? (
+        {!empty && <p className="measure hint">{data.copy.handoffNote}</p>}
+        {empty ? (
           <p className="mt-4 measure">
             {data.copy.askIntro}{' '}
             <Link className="underline underline-offset-4" href="/guests/ask-us">

@@ -39,7 +39,8 @@ export default async function GiftsPage() {
   // that integration: /gifts now renders inside the active design's Shell, with nav and footer,
   // instead of its own bare <main>.
   return <>
-    {!GUEST_GIFTS_ENABLED && <aside className="p-3 text-center">Private owner preview · Guests cannot access this page. External links are real.</aside>}
+    {!GUEST_GIFTS_ENABLED && <aside className="p-3 text-center">Private owner preview · Guests cannot access this page. External links are real.{' '}
+      <a href="/admin/gifts" className="underline underline-offset-4">Gifts settings</a></aside>}
     <recipes.GiftsPage data={result.value.data} />
   </>;
 }
