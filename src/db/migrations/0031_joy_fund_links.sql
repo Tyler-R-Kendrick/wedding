@@ -1,0 +1,3 @@
+ALTER TABLE "gift_funds" ADD COLUMN "joy_url" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "gift_funds_joy_pid" ON "gift_funds" USING btree (lower(right("joy_url", 36)));--> statement-breakpoint
+ALTER TABLE "gift_funds" ADD CONSTRAINT "gift_funds_joy_url" CHECK (length("gift_funds"."joy_url") <= 256 AND "gift_funds"."joy_url" ~ '^https://withjoy[.]com/[A-Za-z0-9]+(-[A-Za-z0-9]+)*/registry[?]pid=[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[1-8][a-fA-F0-9]{3}-[89aAbB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$');

@@ -1,4 +1,5 @@
-import { boolean, integer, jsonb, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import { check, uniqueIndex, boolean, integer, jsonb, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 import type { PrincipalRef } from '@/contracts/principal';
 
 export const GIFT_LINK_KINDS = ['registry', 'adventure-fund'] as const;
@@ -65,6 +66,7 @@ export type GiftPaymentRailRow = typeof giftPaymentRails.$inferSelect;
  */
 export const giftFunds = pgTable('gift_funds', {
   id: text('id').primaryKey(),
+  joyUrl: text('joy_url'),
   title: text('title').notNull(),
   description: text('description'),
   active: boolean('active').notNull().default(true),
@@ -72,6 +74,9 @@ export const giftFunds = pgTable('gift_funds', {
   updatedBy: jsonb('updated_by').$type<PrincipalRef>().notNull(),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-});
+}, (t) => [
+  uniqueIndex('gift_funds_joy_pid').on(sql`lower(right(${t.joyUrl}, 36))`),
+  check('gift_funds_joy_url', sql`length(${t.joyUrl}) <= 256 AND ${t.joyUrl} ~ '^https://withjoy[.]com/[A-Za-z0-9]+(-[A-Za-z0-9]+)*/registry[?]pid=[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[1-8][a-fA-F0-9]{3}-[89aAbB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$'`),
+]);
 
 export type GiftFundRow = typeof giftFunds.$inferSelect;

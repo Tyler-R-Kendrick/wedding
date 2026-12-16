@@ -1,3 +1,4 @@
+import { FundFlow } from '@/app/(admin)/admin/gifts/_components/FundFlow';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminFlow } from '@/components/admin/flow/AdminFlow';
@@ -211,4 +212,41 @@ describe('admin flow kit', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Name it' }));
     expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('After');
   });
+});
+
+it('validates and clears Joy links through the fund editor without a browser draft', async () => {
+  const joyUrl = 'https://withjoy.com/example/registry?pid=00000000-0000-4000-8000-000000000001';
+  const fund = { id: 'home', title: 'Home', description: null, active: true, sortOrder: 10, origin: 'admin' as const, joyUrl };
+  render(<FundFlow fund={fund} label="Edit fund" takenIds={['home']} rails={[]} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit fund' }));
+  const field = screen.getByLabelText(/Joy fund link/) as HTMLInputElement;
+  expect(field.value).toBe(joyUrl);
+  expect(field.closest('[data-private]')).toBeTruthy();
+  fireEvent.change(field, { target: { value: joyUrl + '&extra=1' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  await screen.findByText(/Paste the Joy guest link/);
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(JSON.stringify(window.sessionStorage)).not.toContain('withjoy');
+  fireEvent.change(field, { target: { value: '' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  fetchMock.mockReturnValueOnce(answer({ ok: true, data: {} }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Save fund' }));
+  await waitFor(() => expect(refresh).toHaveBeenCalled());
+  expect(sentBody().input).toMatchObject({ id: 'home', joyUrl: null });
+});
+
+it('sends an exact Joy target from the fund editor only on Save', async () => {
+  const joyUrl = 'https://withjoy.com/sample/registry?pid=00000000-0000-4000-8000-000000000002';
+  const fund = { id: 'home', title: 'Home', description: null, active: true, sortOrder: 10, origin: 'default' as const };
+  render(<FundFlow fund={fund} label="Edit fund" takenIds={['home']} rails={[]} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit fund' }));
+  fireEvent.change(screen.getByLabelText(/Joy fund link/), { target: { value: joyUrl } });
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  await screen.findByText(/Contribute opens this fund on Joy/);
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(JSON.stringify(window.sessionStorage)).not.toContain('withjoy');
+  fetchMock.mockReturnValueOnce(answer({ ok: true, data: {} }));
+  fireEvent.click(screen.getByRole('button', { name: 'Save fund' }));
+  await waitFor(() => expect(refresh).toHaveBeenCalled());
+  expect(sentBody().input).toMatchObject({ id: 'home', joyUrl });
 });

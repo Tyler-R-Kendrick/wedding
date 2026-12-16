@@ -57,12 +57,13 @@ export default async function AdminGiftsPage() {
   const liveWishlist = adminLinks.filter((r) => r.active && !r.placeholder);
   const activeRails = data.rails.filter((r) => r.active);
   const shownFunds = data.funds.filter((f) => f.active);
+  const joyCount = shownFunds.filter(f => f.joyUrl).length;
   const setup = giftsSetup({
     state: lifecycle.state,
     listsGifts: (s) => memberNavFor(s).some((i) => i.href === ROUTES.gifts),
     wishlistLinks: liveWishlist.length + (localWishlist ? 1 : 0),
-    rails: activeRails.length,
-    shownFunds: shownFunds.length,
+    rails: activeRails.length + (joyCount ? 1 : 0),
+    shownFunds: activeRails.length ? shownFunds.length : joyCount,
   });
 
   const railOptions: RailOption[] = RAIL_ORDER.map((rail) => {
@@ -78,7 +79,7 @@ export default async function AdminGiftsPage() {
       current: current ? { handle: current.handle, recipientName: current.recipientName, active: current.active } : null,
     };
   });
-  const linkRailNames = activeRails.filter((r) => RAILS[r.rail].mode === 'link').map((r) => r.displayName);
+  const railNames = activeRails.map(r => r.displayName);
   const fundIds = data.funds.map((f) => f.id);
   const linkIds = adminLinks.map((r) => r.id);
 
@@ -173,7 +174,7 @@ export default async function AdminGiftsPage() {
         {data.fundsAvailable ? (
           <>
             <SetupCard n={2} id="gift-rails" step="rails" next={setup.next} done={setup.steps.rails.done} title={STEP_TITLE.rails}>
-              <p className="gs-copy">Your own Venmo, PayPal, Cash App, Zelle or a mailing address for checks. Money goes from a guest’s account straight to yours; this site never holds it or adds a fee.</p>
+              <p className="gs-copy">Optional for funds without a Joy link. Choose Venmo, PayPal, Cash App, Zelle or a mailing address for checks.</p>
               {data.rails.length ? (
                 <RecordList label="Ways to give">
                   {data.rails.map((r) => (
@@ -198,18 +199,13 @@ export default async function AdminGiftsPage() {
                   ))}
                 </RecordList>
               ) : (
-                <p className="flow-empty" role="status">None yet. Until you add one, guests see no gifts of money at all.</p>
+                <p className="flow-empty" role="status">None yet. You can link each fund to Joy below without adding a payment account here.</p>
               )}
               {data.rails.length < RAIL_ORDER.length ? <RailFlow options={railOptions} variant={setup.next === 'rails' ? 'primary' : 'ghost'} label={data.rails.length ? 'Add another way' : 'Add a way to give'} /> : null}
             </SetupCard>
 
             <SetupCard n={3} id="gift-funds" step="funds" next={setup.next} done={setup.steps.funds.done} title={STEP_TITLE.funds}>
-              <p className="gs-copy">Guests pick one of these, then how to send it. Venmo’s note carries the fund’s name, so you can tell a honeymoon gift from a house gift.</p>
-              {!activeRails.length ? (
-                <p className="gs-blocked" role="note">
-                  <strong>Contributions are unavailable.</strong> Add a way to give to test payment links.
-                </p>
-              ) : null}
+              <p className="gs-copy">Choose Edit to add or clear a fund’s Joy link. A linked fund opens directly on Joy. Other funds use the ways to give above.</p>
               <RecordList label="Funds">
                 {data.funds.map((f, i) => {
                   const prev = data.funds[i - 1];
@@ -221,12 +217,12 @@ export default async function AdminGiftsPage() {
                     <RecordRow
                       key={f.id}
                       data-gift-fund-id={f.id}
-                      title={f.title}
-                      status={f.active ? activeRails.length ? <Pill tone="good">Shown</Pill> : <Pill>Ready, waiting on a way to give</Pill> : <Pill>Hidden</Pill>}
+                      title={<span id={`fund-${f.id}`} className="scroll-mt-28">{f.title}</span>}
+                      status={f.active ? f.joyUrl ? <Pill tone="good">Linked to Joy</Pill> : activeRails.length ? <Pill tone="good">Shown</Pill> : <Pill>Ready, waiting on a way to give</Pill> : <Pill>Hidden</Pill>}
                       meta={f.description || undefined}
                       actions={
                         <>
-                        <FundFlow fund={f} takenIds={fundIds} rails={linkRailNames} variant="quiet" label="Edit" accessibleName={`Edit ${f.title}`} />
+                        <FundFlow fund={f} takenIds={fundIds} rails={railNames} variant="quiet" label="Edit" accessibleName={`Edit ${f.title}`} />
                         <QuickAction label={f.active ? 'Hide' : 'Show'} busyLabel="Saving…" done={f.active ? `${f.title} hidden.` : `${f.title} shown.`} accessibleName={`${f.active ? 'Hide' : 'Show'} ${f.title}`} calls={[{ capability: 'admin_upsert_gift_fund', input: { id: f.id, title: f.title, active: !f.active } }]} />
                         <QuickAction label="Up" busyLabel="Moving…" done={`Moved ${f.title} up.`} unavailable={!prev} accessibleName={`Move ${f.title} up`} calls={move('up')} />
                         <QuickAction label="Down" busyLabel="Moving…" done={`Moved ${f.title} down.`} unavailable={!next} accessibleName={`Move ${f.title} down`} calls={move('down')} />
@@ -238,7 +234,7 @@ export default async function AdminGiftsPage() {
                   );
                 })}
               </RecordList>
-              <FundFlow takenIds={fundIds} nextSort={Math.min(1000, Math.max(0, ...data.funds.map((x) => x.sortOrder)) + 10)} rails={linkRailNames} variant={setup.next === 'funds' && activeRails.length ? 'primary' : 'ghost'} label="Add a fund" />
+              <FundFlow takenIds={fundIds} nextSort={Math.min(1000, Math.max(0, ...data.funds.map((x) => x.sortOrder)) + 10)} rails={railNames} variant={setup.next === 'funds' && activeRails.length ? 'primary' : 'ghost'} label="Add a fund" />
             </SetupCard>
           </>
         ) : (
