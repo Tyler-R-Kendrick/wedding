@@ -98,30 +98,17 @@ temporary page fills while the real photographs are pending.
 
 ### 1d. The approved Botanical–Deco imagery
 
-The portraits of Sara and Tyler and the painted flowers on the Botanical–Deco
-pages were not generated in this repository. They are **crops of the four
-approved design images** (REF-HOME, REF-STORY, REF-EXPLORE, REF-WEEKEND) that
-Sara and Tyler signed off, made in their own design sessions outside this
-repository. The portraits are generated portrayals they authorised, not
-photographs of any event; the site says so on `/credits`.
+Sara and Tyler approved five web copies from their Chicago engagement session for the public site and repository. They replace the original generated portrait crops in the theme. The photographs are all rights reserved (§4a). The private files and album URL stay outside the repository.
 
-- **What made them:** the couple's design sessions. The tool and the prompts
-  were not part of the handoff, so they are not recorded here and must not be
-  guessed. If the couple want them on file, they belong in this section.
-- **The record, per image:** `public/media/botanical-deco/manifest.json`, written
-  by `scripts/botanical-deco-media.mjs`. Each item names its `sourceType`
-  (`generated-portrayal`, `generated-ornament` or `licensed-photograph`), the
-  parent reference and that file's SHA-256, the crop box, the alt text, the
-  credit line and an `interim` flag with the reason. The reference images
-  themselves stay in the non-public review context and are never committed.
-- **Interim:** every crop is at the mockup's own resolution. The replacement
-  briefs are in `docs/design/approved-botanical-deco/media-briefs.md`.
-- The licensed photographs among them (the building, the city, Starved Rock)
+- The couple entries in `public/media/botanical-deco/manifest.json` use `couple-photo`. Each records the source hash, crop box in pixel coordinates, focal point and derivative hashes. The site serves AVIF first with a JPEG fallback, with metadata stripped from both formats.
+- The timeline reuses the dip and twirl photographs under `public/media/timeline/` for the engagement and future chapters. Their captions identify the engagement session.
+- Painted floral ornaments still come from the approved design references. The manifest marks them as `generated-ornament` and records their provenance.
+- The licensed photographs of places (the building, the city, Starved Rock)
   are ordinary §1b ledger entries.
 
 ### 1d′. Our Story timeline stand-ins
 
-The stations on `/our-story` show openly licensed photographs of the *kind* of
+The remaining stand-ins on `/our-story` use openly licensed photographs of the *kind* of
 place each memory names (a reception table, an ice-cream cone, Lake Monona in
 Madison, French Canyon at Starved Rock) until the couple's Paired photos
 replace them. Each one:

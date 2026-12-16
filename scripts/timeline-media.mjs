@@ -117,6 +117,7 @@ async function placeholders() {
   const byId = new Map(ledger.assets.map((a) => [a.id, a]));
   const m = readManifest();
   for (const s of STAND_INS) {
+    if (m.items.some((item) => item.id === `timeline.${s.slug}` && !item.standIn)) continue;
     const entry = byId.get(s.ledgerId);
     if (!entry?.downloaded) throw new Error(`${s.slug}: ${s.ledgerId} is not a downloaded ledger entry — fetch it through scripts/fetch-openverse.mjs first`);
     const file = join(ROOT, entry.file);
