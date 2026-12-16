@@ -592,6 +592,11 @@ html[data-ride-pinned] .bd-bar {
   visibility: visible;
 }
 
+/* Nearby photos animate into view, but their controls belong only to the current stop. */
+.bd-ride[data-mode="ride"] .bd-ride__stop[aria-hidden="true"] .story-carousel__controls {
+  visibility: hidden;
+}
+
 /* An express ride (a jump of more than one stop) shows only the moment it leaves and the one it reaches. */
 .bd-ride[data-mode="ride"] .bd-ride__stage[data-express] .bd-ride__stop {
   visibility: hidden;
