@@ -1,3 +1,5 @@
+import { ownerWishlistKeys } from '@/domain/gifts/owner-keys';
+import { previewWishlist } from '@/domain/gifts/preview';
 import { describe, expect, it, vi } from 'vitest';
 import { createCapabilityContext, invokeByName, isInternalRoute, registry } from '@/capabilities';
 import type { AdminPrincipal, GuestPrincipal, Principal } from '@/contracts/principal';
@@ -52,6 +54,13 @@ describe('private registry', () => {
   it('presents a validated private wishlist only on the owner UI', async () => {
     vi.stubEnv('MYREGISTRY_PREVIEW_URL', 'https://www.myregistry.com/wedding-registry/example/12345');
     try {
+      const links = [previewWishlist(owner)!];
+      const key = ownerWishlistKeys(owner, links)['12345'];
+      expect(key).toBeTruthy();
+      expect(ownerWishlistKeys({ ...owner, sessionId: 'other' }, links)['12345']).not.toBe(key);
+      const excluded: Principal[] = [{ kind: 'anonymous' }, guest, { ...owner, roles: new Set(['planner']) }, { ...owner, entitlements: new Set() }];
+      for (const user of excluded) expect(ownerWishlistKeys(user, links)).toEqual({});
+      expect(ownerWishlistKeys(owner, [{ ...links[0]!, origin: 'admin', verifiedAt: null }])).toEqual({});
       const ctx = await createCapabilityContext({ principal: owner, surface: 'ui', requestId: newId() });
       const result = await invokeByName('list_gift_links', ctx, {});
       expect(result.ok && result.value.data).toMatchObject({ links: [expect.objectContaining({ id: 'preview-wishlist' })] });

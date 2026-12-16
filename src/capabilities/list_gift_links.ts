@@ -1,3 +1,4 @@
+import { registryId } from '@/domain/gifts/snapshot';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import { previewWishlist } from '@/domain/gifts/preview';
 import { z } from 'zod';
@@ -125,7 +126,9 @@ export const listGiftLinksCapability = defineCapability<z.infer<typeof input>, G
     });
     const [links, { funds, rails }] = await Promise.all([listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') }), fundsOrNothing]);
     const preview = previewWishlist(ctx.principal);
-    if (preview) links.unshift(preview);
+    // Avoid two independent copies if the preview registry was also saved in settings.
+    if (preview && !links.some(link => link.kind === 'registry' && !link.placeholder && link.verifiedAt &&
+      registryId(link.url) === registryId(preview.url))) links.unshift(preview);
     const counts = {
       registry: links.filter((l) => l.kind === 'registry' && !l.placeholder).length,
       adventures: links.filter((l) => l.kind === 'adventure-fund' && !l.placeholder).length,

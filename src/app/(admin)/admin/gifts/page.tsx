@@ -1,3 +1,5 @@
+import { OwnerWishlist } from '@/components/handoff/MyRegistryList';
+import { ownerWishlistKeys } from '@/domain/gifts/owner-keys';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -99,9 +101,8 @@ export default async function AdminGiftsPage() {
           <a className="flow-link" href="#gifts-preview">
             {GUEST_GIFTS_ENABLED ? 'See what guests see' : 'Jump to preview'}
           </a>
-          <a className="flow-link" href={ROUTES.gifts} target="_blank" rel="noopener">
-            {GUEST_GIFTS_ENABLED ? 'Open the Gifts page' : 'Preview Gifts privately'}<span aria-hidden="true"> ↗</span>
-            <span className="sr-only"> (new tab)</span>
+          <a className="flow-link" href={ROUTES.gifts}>
+            {GUEST_GIFTS_ENABLED ? 'Open the Gifts page' : 'Preview Gifts privately'}
           </a>
         </p>
       </section>
@@ -276,7 +277,9 @@ export default async function AdminGiftsPage() {
             ) : null}
             <h3 className="gs-preview__h">{guest.copy.registryHeading}</h3>
             {guest.links.filter((l) => l.kind === 'registry').length ? (
-              guest.links.filter((l) => l.kind === 'registry').map((l) => <GiftLinkCard preview={GUEST_GIFTS_ENABLED} key={l.id} link={l} />)
+              <OwnerWishlist value={ownerWishlistKeys(principal, guest.links)}>
+                {guest.links.filter((l) => l.kind === 'registry').map((l) => <GiftLinkCard key={l.id} link={l} />)}
+              </OwnerWishlist>
             ) : (
               <p className="gs-preview__gap">Guests read: “Sara + Tyler are still writing this: {guest.copy.registryPending}.”</p>
             )}

@@ -102,7 +102,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
               </a>
             </p>
           </div>
-          <CheckField ctx={ctx} name="confirmed" label="I opened it, and it is our registry." hint="Your registry provider keeps track of purchases. A confirmed MyRegistry wishlist can also open inside the Gifts page." />
+          <CheckField ctx={ctx} name="confirmed" label="I opened it, and it is our registry." hint="Your registry provider keeps track of purchases. Owners can load a private copy of a confirmed MyRegistry list on the Gifts page." />
         </>
       ),
       ready: (v) => v.confirmed,
@@ -132,7 +132,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
               </div>
               {ctx.values.note ? <p className="gs-card-preview__note">{ctx.values.note}</p> : null}
               <span className="gs-card-preview__button">
-                {ctx.values.provider === 'myregistry' && ctx.values.kind === 'registry' ? 'Browse our wishlist' : <>{ctx.values.label || 'Our registry'}<span aria-hidden="true"> ↗</span></>}
+                {ctx.values.provider === 'myregistry' && ctx.values.kind === 'registry' ? 'Open MyRegistry' : <>{ctx.values.label || 'Our registry'}<span aria-hidden="true"> ↗</span></>}
               </span>
             </div>
           </GuestPreview>

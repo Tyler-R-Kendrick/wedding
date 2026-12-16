@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { AnyCapability, CapabilityOutcome } from '@/contracts/capability';
 import type { ContentSourceId } from '@/contracts/ids';
 import type { Citation, TrustClass } from '@/contracts/provenance';
@@ -43,7 +44,7 @@ export const HOME_ROUTE: Record<string, string> = {
   search_travel_options: ROUTES.guestTravel,
   get_my_transportation_options: ROUTES.guestTravel,
   get_reservation_options: ROUTES.guestTravel,
-  list_gift_links: ROUTES.gifts,
+  ...(GUEST_GIFTS_ENABLED ? { list_gift_links: ROUTES.gifts } : {}),
   list_gallery: ROUTES.photos,
   get_media_item: ROUTES.photos,
   search_media: ROUTES.photoSearch,

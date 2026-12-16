@@ -9,11 +9,9 @@ import { contentSecurityPolicy, securityHeaders } from '@/lib/security-headers';
 describe('security headers', () => {
   const prod = contentSecurityPolicy({ production: true });
   const dev = contentSecurityPolicy({ production: false });
-  it("permits MyRegistry only with the registry option and still denies framing the site", () => {
+  it('does not allow third-party frames', () => {
     expect(prod).toContain("frame-src 'none'");
-    const gifts = contentSecurityPolicy({ production: true }, { registry: true });
-    expect(gifts).toContain("frame-src https://www.myregistry.com https://myregistry.com;");
-    expect(gifts).toContain("frame-ancestors 'none'");
+    expect(prod).toContain("frame-ancestors 'none'");
   });
 
   it('carries the directives that do the work even with unsafe-inline in script-src', () => {

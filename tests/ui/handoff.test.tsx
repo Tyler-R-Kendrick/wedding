@@ -131,16 +131,13 @@ describe('handoff cards', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-  it('asks before loading a confirmed MyRegistry list and always offers a direct link', () => {
-    const url = 'https://www.myregistry.com/wedding-registry/example';
+  it('offers only a direct link without an owner key', () => {
+    const url = 'https://www.myregistry.com/wedding-registry/example/123';
     const link = { ...handoff, url, host: 'www.myregistry.com', provider: 'myregistry', label: 'Our list', id: 'r', kind: 'registry' as const, note: null, placeholder: false, origin: 'admin' as const, verifiedAt: '2026-01-01T00:00:00Z' };
     render(<GiftsPageRecipe data={{ copy: GIFTS_COPY, statement: '', links: [link], funds: [], rails: [] }} />);
     expect(document.querySelector('iframe')).toBeNull();
     expect(screen.getByRole('link', { name: /Open MyRegistry/ }).getAttribute('href')).toBe(url);
-    fireEvent.click(screen.getByRole('button', { name: 'Browse our wishlist' }));
-    expect(document.querySelector('iframe')?.src).toBe(url);
-    fireEvent.click(screen.getByRole('button', { name: 'Close wishlist' }));
-    expect(document.querySelector('iframe')).toBeNull();
+    expect(screen.queryByLabelText(/Paste wishlist JSON/)).toBeNull();
   });
 
   it('gifts of money: one button per app on each fund, fees said plainly, personal details gated', () => {
