@@ -247,25 +247,28 @@ test.describe('guest portal navigation', () => {
 
   test('the old addresses bring a signed-in guest to where their content went', async ({ browser }) => {
     test.setTimeout(90_000);
-    // Seen with the RSVP open, so the registry's own page is where its old address ends.
+    // RSVP open: most legacy URLs land on the guest portal page that holds the content now. The
+    // registry alias still 308s to /gifts, but guests are sent on to the dashboard while gifts stay
+    // owner-only.
     const ctx = await contextAs(browser, 'A1', { lifecycle: 'RSVP_OPEN' });
     const page = await ctx.newPage();
-    for (const [source, destination] of [
-      ['/travel', '/guests/travel'],
-      ['/your-weekend', '/guests'],
-      ['/the-wedding', '/guests'],
-      ['/guests/things-to-do', '/guests/travel#plan'],
-      ['/share-an-adventure', '/guests/travel#plan'],
-      ['/share-an-adventure/starved-rock-state-park', '/guests/things-to-do/starved-rock-state-park'],
-      ['/ask-us', '/guests/ask-us'],
-      ['/faq', '/guests/ask-us'],
-      ['/registry', '/gifts'],
+    for (const { source, redirect, landing } of [
+      { source: '/travel', redirect: '/guests/travel' },
+      { source: '/your-weekend', redirect: '/guests' },
+      { source: '/the-wedding', redirect: '/guests' },
+      { source: '/guests/things-to-do', redirect: '/guests/travel#plan' },
+      { source: '/share-an-adventure', redirect: '/guests/travel#plan' },
+      { source: '/share-an-adventure/starved-rock-state-park', redirect: '/guests/things-to-do/starved-rock-state-park' },
+      { source: '/ask-us', redirect: '/guests/ask-us' },
+      { source: '/faq', redirect: '/guests/ask-us' },
+      { source: '/registry', redirect: '/gifts', landing: '/guests' },
     ] as const) {
+      const end = landing ?? redirect;
       const moved = await page.request.get(source, { maxRedirects: 0 });
       expect(moved.status(), source).toBe(308);
-      expect(moved.headers().location, source).toMatch(new RegExp(`${destination}$`));
+      expect(moved.headers().location, source).toMatch(new RegExp(`${redirect.replace('#', '\\#')}$`));
       await page.goto(source);
-      await expect(page, source).toHaveURL(new RegExp(`${destination}$`));
+      await expect(page, source).toHaveURL(new RegExp(`${end.replace('#', '\\#')}$`));
       await expect(page.getByRole('heading', { level: 1 }), source).not.toHaveText('');
     }
     // Aliases that were dropped rather than moved are not found, signed in or not.
