@@ -1,5 +1,5 @@
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
-import { previewWishlist } from '@/domain/gifts/preview';
+import { visibleGiftLinks } from '@/domain/gifts/preview';
 import { z } from 'zod';
 import { defineCapability } from '@/contracts/capability';
 import { CapabilityError } from '@/contracts/errors';
@@ -39,9 +39,7 @@ export const openGiftLink = defineCapability<z.infer<typeof input>, z.infer<type
   async handler(ctx, { linkId }) {
     const { db, providers } = appServices(ctx);
     const links = await listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') });
-    const preview = previewWishlist(ctx.principal);
-    if (preview) links.unshift(preview);
-    const link = links.find((l) => l.id === linkId);
+    const link = visibleGiftLinks(ctx.principal, links).find((l) => l.id === linkId);
     if (!link) return err(new CapabilityError('not_found', 'That gift link is not available.'));
     const externalActionId = await recordExternalAction(db, ctx.audit, {
       kind: 'gift_link',

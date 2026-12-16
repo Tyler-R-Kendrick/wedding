@@ -1,5 +1,4 @@
-import { ownerWishlistKeys } from '@/domain/gifts/owner-keys';
-import { previewWishlist } from '@/domain/gifts/preview';
+import { previewWishlist, visibleGiftLinks } from '@/domain/gifts/preview';
 import { describe, expect, it, vi } from 'vitest';
 import { createCapabilityContext, invokeByName, isInternalRoute, registry } from '@/capabilities';
 import type { AdminPrincipal, GuestPrincipal, Principal } from '@/contracts/principal';
@@ -54,17 +53,19 @@ describe('private registry', () => {
   it('presents a validated private wishlist only on the owner UI', async () => {
     vi.stubEnv('MYREGISTRY_PREVIEW_URL', 'https://www.myregistry.com/wedding-registry/example/12345');
     try {
-      const links = [previewWishlist(owner)!];
-      const key = ownerWishlistKeys(owner, links)['12345'];
-      expect(key).toBeTruthy();
-      expect(ownerWishlistKeys({ ...owner, sessionId: 'other' }, links)['12345']).not.toBe(key);
+      const preview = previewWishlist(owner)!;
+      const saved = { ...preview, origin: 'admin' as const, id: 'saved', verifiedAt: '2025-01-01T00:00:00Z' };
+      expect(visibleGiftLinks(owner, [saved, { ...saved, id: 'duplicate', url: saved.url + '/' }])).toEqual([saved]);
       const excluded: Principal[] = [{ kind: 'anonymous' }, guest, { ...owner, roles: new Set(['planner']) }, { ...owner, entitlements: new Set() }];
-      for (const user of excluded) expect(ownerWishlistKeys(user, links)).toEqual({});
-      expect(ownerWishlistKeys(owner, [{ ...links[0]!, origin: 'admin', verifiedAt: null }])).toEqual({});
+      for (const user of excluded) expect(visibleGiftLinks(user, [saved])).toEqual([]);
       const ctx = await createCapabilityContext({ principal: owner, surface: 'ui', requestId: newId() });
       const result = await invokeByName('list_gift_links', ctx, {});
       expect(result.ok && result.value.data).toMatchObject({ links: [expect.objectContaining({ id: 'preview-wishlist' })] });
+      expect(JSON.stringify(result)).not.toMatch(/ownerWishlistKeys|sessionId|snapshot|imageUrl|items|private-test/);
       expect((await invokeByName('open_gift_link', ctx, calls.open_gift_link)).ok).toBe(true);
+      vi.stubEnv('MYREGISTRY_PREVIEW_URL', '');
+      expect(visibleGiftLinks(owner, [{ ...saved, verifiedAt: null }, { ...saved, url: 'https://myregistry.com/Members/' },
+        { ...saved, url: 'https://myregistry.com.invalid/wedding-registry/example/12345' }])).toEqual([]);
       for (const exposure of ['ai', 'webmcp'] as const) {
         expect(registry.list({ principal: owner, exposure }).some(c => c.name.includes('_gift_'))).toBe(false);
       }
