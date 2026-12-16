@@ -151,50 +151,44 @@
     },
     {
       "id": "timeline.greater-together",
-      "src": "/media/timeline/greater-together-921.jpg",
+      "src": "/media/timeline/engagement-twirl-1087.jpg",
       "intrinsic": {
-        "width": 921,
-        "height": 691
+        "width": 1087,
+        "height": 810
       },
       "files": [
         {
-          "src": "/media/timeline/greater-together-560.avif",
+          "src": "/media/timeline/engagement-twirl-640.avif",
           "format": "avif",
-          "width": 560,
-          "bytes": 10538,
-          "sha256": "d52ac6f2050f40eba954249e7c471fa34c7160c658adc286bb41144df05ca31f"
+          "width": 640,
+          "bytes": 21195,
+          "sha256": "2c6c88405d2da76e61483ccc14fc8f3d6deb224d7f46367a9dca317d5945f6bf"
         },
         {
-          "src": "/media/timeline/greater-together-560.jpg",
+          "src": "/media/timeline/engagement-twirl-640.jpg",
           "format": "jpg",
-          "width": 560,
-          "bytes": 18987,
-          "sha256": "365df7dde121b851db44b4a2b0f9af9fa5bf5d85b4c9959b24bf7b44fa14ccd8"
+          "width": 640,
+          "bytes": 38537,
+          "sha256": "8f2dfa41155dd10794b349a79ecced95e32b59d6b88bc1486c9eb463ea33a108"
         },
         {
-          "src": "/media/timeline/greater-together-921.avif",
+          "src": "/media/timeline/engagement-twirl-1087.avif",
           "format": "avif",
-          "width": 921,
-          "bytes": 22325,
-          "sha256": "d0d2acd2a37dc37a8ef50ad7dd9140a1f208a903d3f145ddb8ae6a84ffd83399"
+          "width": 1087,
+          "bytes": 48846,
+          "sha256": "252625674e258115c2cdf1fdf7b0ca0550718b08b4bce385d7ea8a56b2514442"
         },
         {
-          "src": "/media/timeline/greater-together-921.jpg",
+          "src": "/media/timeline/engagement-twirl-1087.jpg",
           "format": "jpg",
-          "width": 921,
-          "bytes": 42573,
-          "sha256": "d9c8f33ed1e66765c1634e28da6fb5b1880d35e7bb5b84e3bf0fa55479d75158"
+          "width": 1087,
+          "bytes": 91097,
+          "sha256": "5979acc45fbee7d207ef409007471268b36d66ec2ee54d4f3255fb54dcaee43e"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "The Chicago skyline across Lake Michigan at sunrise, the sky pink and gold.",
-      "ledger": {
-        "id": "openverse-1bd02025-fc88-43ac-8abd-2b8ca62ec7e5",
-        "file": "public/assets/commons/openverse-1bd02025-fc88-43ac-8abd-2b8ca62ec7e5.webp",
-        "sha256": "ff301483e1a32b64f20407da712f4bcdd66df3efe77d5f83d31ea17d89c3219f"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Tyler twirling Sara beside Lake Michigan with the Chicago skyline behind them.",
       "credit": null,
       "creditUrl": null
     },
@@ -445,50 +439,44 @@
     },
     {
       "id": "timeline.the-proposal",
-      "src": "/media/timeline/the-proposal-853.jpg",
+      "src": "/media/timeline/engagement-dip-1044.jpg",
       "intrinsic": {
-        "width": 853,
-        "height": 640
+        "width": 1044,
+        "height": 790
       },
       "files": [
         {
-          "src": "/media/timeline/the-proposal-560.avif",
+          "src": "/media/timeline/engagement-dip-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 11339,
-          "sha256": "7720d78340c31e8b5d97c21a39e3c064f548f6d2032de89c39b3d10ac3b78739"
+          "bytes": 19357,
+          "sha256": "da63892c26426d2150769796a7e4b067fe377fd0072ee230f55cf88e57f2c187"
         },
         {
-          "src": "/media/timeline/the-proposal-560.jpg",
+          "src": "/media/timeline/engagement-dip-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 22325,
-          "sha256": "adf784ca70e42499c2291054f3693f22bbb2f56789e7da71309b3e8fddaeac06"
+          "bytes": 35625,
+          "sha256": "4a353d2c2e38ef9ec8954760d2376ef66931b919abf03ebd43aef354f0a76ef8"
         },
         {
-          "src": "/media/timeline/the-proposal-853.avif",
+          "src": "/media/timeline/engagement-dip-1044.avif",
           "format": "avif",
-          "width": 853,
-          "bytes": 18867,
-          "sha256": "b8a98ff95bace7a12e1df6ed81838beb3218f47f3a254709f9d522b013471f7c"
+          "width": 1044,
+          "bytes": 55396,
+          "sha256": "672f5875474798c4d8ce1f335d12ee83ff5ede19dea55a958ce345dc777e7cfd"
         },
         {
-          "src": "/media/timeline/the-proposal-853.jpg",
+          "src": "/media/timeline/engagement-dip-1044.jpg",
           "format": "jpg",
-          "width": 853,
-          "bytes": 40846,
-          "sha256": "a32da6800cbe2cd51720e0c9bfdee1f3ce60d06394319d92f830fd05f198857a"
+          "width": 1044,
+          "bytes": 101276,
+          "sha256": "41b37a532568224e469c8fd4f8cf1387473212db0569debfef92edc8750f0f66"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "A close-up of a pale pink diamond ring resting on sparkling beads.",
-      "ledger": {
-        "id": "openverse-3c56dd7f-e22e-4e20-9a74-08b9a363660c",
-        "file": "public/assets/commons/openverse-3c56dd7f-e22e-4e20-9a74-08b9a363660c.jpg",
-        "sha256": "fda2fdc4f595361db01347d294400f0a785092abdc403085b7537cc5092fee1f"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Tyler dipping Sara for a kiss by Lake Michigan during their engagement session.",
       "credit": null,
       "creditUrl": null
     }

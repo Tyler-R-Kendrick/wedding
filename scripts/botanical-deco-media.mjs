@@ -7,13 +7,8 @@
  *   BOTANICAL_DECO_REFERENCES=… node scripts/botanical-deco-media.mjs botanicals   # the approved edge flowers, paper keyed out
  *   node scripts/botanical-deco-media.mjs --check       # CI: every file in the manifest exists with its hash
  *
- * COUPLE MEDIA IS INTERIM, AND SAYS SO. Sara and Tyler authorised generated portrayals of themselves and
- * approved four page designs that contain them. No authorised image-generation provider is available to
- * this repository (docs/design/approved-botanical-deco/media-briefs.md records the exact briefs for the
- * final portraits), so — as the approved handoff permits — the portraits here are clean crops of those
- * generated portrayals cut out of the approved reference images: no browser chrome, no overlaid
- * headline, no lettering carved into the bridge pillar. Each record keeps the parent image's SHA-256 and
- * the exact crop box, and is marked `interim: true` until a high-resolution replacement lands.
+ * The original reference crops are a fallback. The active couple slots use the couple’s
+ * engagement photographs. Regenerating the design references must preserve these slots.
  *
  * What is deliberately NOT here: the six private identity photographs and the approved reference images
  * themselves. The repository is public; the Our Story reference contains the couple's own candid
@@ -122,6 +117,7 @@ async function couple() {
   const { default: sharp } = await import('sharp');
   const m = readManifest();
   for (const c of COUPLE) {
+    if (m.items.some((item) => item.id === c.id && item.sourceType === 'couple-photo')) continue;
     const src = join(refs, APPROVED[c.ref].file);
     const [l, t, r, b] = c.box;
     const w = r - l;

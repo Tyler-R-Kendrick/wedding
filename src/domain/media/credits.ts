@@ -9,9 +9,7 @@ import manifest from '../../../public/media/botanical-deco/manifest.json';
  * (`public/assets/attributions.json`, kept honest by `npm run assets:check`) already holds all of
  * that, so this page is generated from it rather than typed a second time.
  *
- * The generated imagery is listed too, and says what it is: the portraits are generated
- * portrayals the couple approved, not photographs of any event (PRODUCT.md never lets AI imagery
- * pass as a photo of the couple), and the flowers are painted ornament from the same designs.
+ * The theme uses the couple’s engagement photographs alongside painted floral ornaments.
  */
 
 export interface LicensedPhotoCredit {
@@ -71,18 +69,18 @@ export function licensedPhotoCredits(): LicensedPhotoCredit[] {
 
 export function generatedImageCredits(): GeneratedImageCredit[] {
   const items = manifest.items as ManifestItem[];
-  const portraits = items.filter((i) => i.sourceType === 'generated-portrayal' && !i.id.endsWith('.mobile')).length;
+  const portraits = items.filter((i) => i.sourceType === 'couple-photo' && !i.id.endsWith('.mobile')).length;
   const ornaments = items.filter((i) => i.sourceType === 'generated-ornament').length;
   return [
     {
       kind: 'portrait',
       count: portraits,
-      note: 'Generated portraits of Sara and Tyler, made for and approved by them. They are not photographs of any event, and they are stand-ins until the finished portraits arrive.',
+      note: 'These photographs are from our engagement session in Chicago.',
     },
     {
       kind: 'ornament',
       count: ornaments,
-      note: 'Painted flowers and leaves from the same approved designs, used as decoration.',
+      note: 'The flowers and leaves are painted illustrations from our wedding designs.',
     },
   ];
 }
