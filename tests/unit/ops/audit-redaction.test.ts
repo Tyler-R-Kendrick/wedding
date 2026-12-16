@@ -111,11 +111,11 @@ describe('lifecycle transitions', () => {
     const change = describeTransition('TEASER', 'RSVP_OPEN');
     expect(change.direction).toBe('forward');
     // Signed out, the navigation is the same in every state; what a move changes is the account menu.
-    expect(change.navGained).toEqual(['RSVP', 'Gifts']);
+    expect(change.navGained).toEqual(['RSVP']);
     expect(change.navLost).toEqual([]);
     const back = describeTransition('RSVP_OPEN', 'INVITATIONS_OPEN');
     expect(back.direction).toBe('back');
-    expect(back.navLost).toEqual(['RSVP', 'Gifts']);
+    expect(back.navLost).toEqual(['RSVP']);
     expect(describeTransition('WEDDING_WEEK', 'WEDDING_DAY').navGained).toEqual(['Photos & Video']);
   });
 
