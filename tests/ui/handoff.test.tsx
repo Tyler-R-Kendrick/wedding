@@ -135,7 +135,7 @@ describe('handoff cards', () => {
     const url = 'https://www.myregistry.com/wedding-registry/example/123';
     const link = { ...handoff, url, host: 'www.myregistry.com', provider: 'myregistry', label: 'Our list', id: 'r', kind: 'registry' as const, note: null, placeholder: false, origin: 'admin' as const, verifiedAt: '2026-01-01T00:00:00Z' };
     render(<GiftsPageRecipe data={{ copy: GIFTS_COPY, statement: '', links: [link], funds: [], rails: [] }} />);
-    const outbound = screen.getByRole('link', { name: 'Open MyRegistry (opens in a new tab)' });
+    const outbound = screen.getByRole('link', { name: 'Preview MyRegistry as a guest (opens in a new tab)' });
     expect(outbound.getAttribute('href')).toBe(url);
     expect(outbound.getAttribute('target')).toBe('_blank');
     expect(outbound.getAttribute('rel')).toContain('noopener noreferrer');

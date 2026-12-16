@@ -1,3 +1,4 @@
+import { OwnerRegistryLinks } from '@/components/handoff/OwnerRegistryLinks';
 import { HandoffClickRecorder } from '@/components/handoff/HandoffClickRecorder';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { Metadata } from 'next';
@@ -261,6 +262,7 @@ export default async function AdminGiftsPage() {
         </div>
         {guest ? (
           <div className="gs-preview__page">
+            <OwnerRegistryLinks principal={principal} data={guest} />
             <HandoffClickRecorder myRegistryOnly />
             <p className="gs-preview__eyebrow">{guest.copy.eyebrow}</p>
             <p className="gs-preview__title">{guest.copy.title}</p>
