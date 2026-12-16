@@ -1,3 +1,5 @@
+import { joyTarget, ownsGifts } from './joy';
+import { assertAllowedRedirect } from '@/lib/redirects';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import { asc, eq } from 'drizzle-orm';
 import { hasEntitlement, type Principal, type PrincipalRef } from '@/contracts/principal';
@@ -29,6 +31,7 @@ export const DEFAULT_GIFT_FUNDS: readonly DefaultFund[] = [
 ];
 
 export interface GiftFundEntry {
+  joyUrl?: string;
   id: string;
   title: string;
   description: string | null;
@@ -50,7 +53,10 @@ export async function listGiftFundEntries(db: Db): Promise<GiftFundEntry[]> {
   return out.sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
 }
 
-const fromRow = (r: GiftFundRow): GiftFundEntry => ({ id: r.id, title: r.title, description: r.description, active: r.active, sortOrder: r.sortOrder, origin: 'admin' });
+const fromRow = (r: GiftFundRow): GiftFundEntry => ({
+  ...(r.joyUrl && joyTarget(r.joyUrl) && assertAllowedRedirect(r.joyUrl).ok ? { joyUrl: r.joyUrl } : {}),
+  id: r.id, title: r.title, description: r.description, active: r.active, sortOrder: r.sortOrder, origin: 'admin',
+});
 
 /** Most funds there can be, the defaults included. Keeps `list_gift_links` inside its output budget. */
 export const MAX_GIFT_FUNDS = 12;
@@ -62,13 +68,14 @@ export const MAX_GIFT_FUNDS = 12;
  */
 export async function upsertGiftFund(
   db: Db,
-  input: { id: string; title: string; description?: string; active?: boolean; sortOrder?: number; updatedBy: PrincipalRef },
+  input: { id: string; title: string; joyUrl?: string | null; description?: string; active?: boolean; sortOrder?: number; updatedBy: PrincipalRef },
   now: Date = new Date(),
 ): Promise<GiftFundRow> {
   const defaultAt = DEFAULT_GIFT_FUNDS.findIndex((d) => d.id === input.id);
   const fallback = DEFAULT_GIFT_FUNDS[defaultAt];
   const values = {
     id: input.id,
+    joyUrl: input.joyUrl ?? null,
     title: input.title,
     description: input.description ?? fallback?.description ?? null,
     active: input.active ?? true,
@@ -77,7 +84,7 @@ export async function upsertGiftFund(
     createdAt: now,
     updatedAt: now,
   };
-  const update = definedOnly({ title: input.title, description: input.description, active: input.active, sortOrder: input.sortOrder, updatedBy: input.updatedBy, updatedAt: now });
+  const update = definedOnly({ joyUrl: input.joyUrl, title: input.title, description: input.description, active: input.active, sortOrder: input.sortOrder, updatedBy: input.updatedBy, updatedAt: now });
   const [row] = await db.insert(giftFunds).values(values).onConflictDoUpdate({ target: giftFunds.id, set: update }).returning();
   return row!;
 }
@@ -144,6 +151,7 @@ export interface GiftFundLink extends GuestHandoff {
 }
 
 export interface GiftFundView {
+  joyUrl?: string;
   id: string;
   title: string;
   description: string | null;
@@ -179,11 +187,10 @@ export function isMissingGiftTable(e: unknown): boolean {
 const seesPersonal = (p: Principal) => (p.kind === 'guest' && hasEntitlement(p, 'view_event')) || p.kind === 'admin';
 
 /**
- * The funds and the ways to give, for this viewer. With no rail configured there is nothing to
- * give WITH, so there are no funds either: a list of reasons to give with no way to do it is a dead
- * end, and the page says what is still to come instead.
+ * Owners can preview all active funds without payment setup. A Joy link replaces
+ * alternative rails for that card only, and is never projected to guests or tools.
  */
-export async function listGiftFunds(db: Db, principal: Principal): Promise<GiftFunds> {
+export async function listGiftFunds(db: Db, principal: Principal, surface = 'ui'): Promise<GiftFunds> {
   // Configuration in the database is not trusted either (the same rule `toGuestHandoff` applies to
   // URLs): a handle is re-validated on the way out, so a row written behind the capability layer
   // cannot smuggle a path into a link or a stranger's details onto the page.
@@ -194,7 +201,8 @@ export async function listGiftFunds(db: Db, principal: Principal): Promise<GiftF
     return parsed.ok ? [{ ...r, handle: parsed.handle }] : [];
   });
   // Show the owners their fund cards before payment setup, without inventing a recipient.
-  if (!railRows.length && (GUEST_GIFTS_ENABLED || principal.kind !== 'admin' || !principal.roles.has('owner'))) return { funds: [], rails: [] };
+  const preview = !GUEST_GIFTS_ENABLED && surface === 'ui' && ownsGifts(principal);
+  if (!railRows.length && !preview) return { funds: [], rails: [] };
   const personal = seesPersonal(principal);
   const rails: GiftRailView[] = railRows.map((r) => {
     const spec = RAILS[r.rail];
@@ -213,6 +221,7 @@ export async function listGiftFunds(db: Db, principal: Principal): Promise<GiftF
   const entries = allFunds.filter((f) => f.active);
   const funds = entries.map((f) => {
     const links: GiftFundLink[] = [];
+    if (preview && f.joyUrl) return { id: f.id, title: f.title, description: f.description, joyUrl: f.joyUrl, links };
     for (const r of railRows) {
       const spec = RAILS[r.rail];
       if (spec.mode !== 'link' || !spec.url) continue;

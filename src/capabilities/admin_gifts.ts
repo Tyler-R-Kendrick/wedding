@@ -1,3 +1,4 @@
+import { joyTarget, ownsGifts } from '@/domain/gifts/joy';
 import { z } from 'zod';
 import { defineCapability } from '@/contracts/capability';
 import { CapabilityError } from '@/contracts/errors';
@@ -112,6 +113,7 @@ export const adminUpsertGiftLink = defineCapability<z.infer<typeof upsertInput>,
 });
 
 const fundInput = z.object({
+  joyUrl: clearable(z.string().max(256).refine(url => !!joyTarget(url) && assertAllowedRedirect(url).ok, 'Paste the Joy guest link for one fund, including its pid.')),
   id: z.string().regex(SLUG),
   title: z.string().trim().min(1).max(80),
   description: z.string().trim().max(200).optional(),
@@ -121,7 +123,7 @@ const fundInput = z.object({
   sortOrder: z.number().int().min(0).max(1000).optional(),
 });
 
-const fundSchema = z.object({ id: z.string(), title: z.string(), description: z.string().nullable(), active: z.boolean(), sortOrder: z.number(), origin: z.enum(['default', 'admin']) });
+const fundSchema = z.object({ joyUrl: z.string().optional(), id: z.string(), title: z.string(), description: z.string().nullable(), active: z.boolean(), sortOrder: z.number(), origin: z.enum(['default', 'admin']) });
 
 /**
  * Admin: rename, reorder, hide or add a fund (ADR-0013). The four defaults need no row; saving one
@@ -142,12 +144,30 @@ export const adminUpsertGiftFund = defineCapability<z.infer<typeof fundInput>, z
   output: fundSchema,
   async handler(ctx, i) {
     const { db } = appServices(ctx);
+    if (i.joyUrl !== undefined && (!ownsGifts(ctx.principal) || (ctx.surface ?? 'ui') !== 'ui')) {
+      return err(new CapabilityError('forbidden', 'Only an owner can edit a Joy link.'));
+    }
     const existing = await listGiftFundEntries(db);
+    const duplicate = () => {
+      const message = 'That Joy fund is already linked. Choose another fund or clear the first link.';
+      return new CapabilityError('validation', message, { issues: [{ path: 'joyUrl', message }] });
+    };
+    if (i.joyUrl && existing.some(f => f.id !== i.id && joyTarget(f.joyUrl) === joyTarget(i.joyUrl))) {
+      return err(duplicate());
+    }
     if (!existing.some((f) => f.id === i.id) && existing.length >= MAX_GIFT_FUNDS) {
       const message = `There can be up to ${MAX_GIFT_FUNDS} funds. Hide or rename one instead of adding another.`;
       return err(new CapabilityError('validation', message, { issues: [{ path: 'id', message }] }));
     }
-    const row = await upsertGiftFund(db, { ...i, updatedBy: toPrincipalRef(ctx.principal) }, ctx.now);
+    let row;
+    try {
+      row = await upsertGiftFund(db, { ...i, updatedBy: toPrincipalRef(ctx.principal) }, ctx.now);
+    } catch (error) {
+      // The unique index also covers concurrent edits. Never pass query parameters to the logger.
+      const cause = (error as { cause?: { code?: string } })?.cause;
+      if (cause?.code === '23505') return err(duplicate());
+      return err(new CapabilityError('internal', 'Could not save this fund. Please try again.'));
+    }
     await ctx.audit.record({ actor: toPrincipalRef(ctx.principal), action: 'content.updated', target: { type: 'gift_fund', id: row.id }, outcome: 'success', requestId: ctx.requestId, metadata: { active: row.active } });
     return ok({ data: { id: row.id, title: row.title, description: row.description, active: row.active, sortOrder: row.sortOrder, origin: 'admin' as const }, sources: [] });
   },
@@ -402,7 +422,9 @@ export const adminListGiftLinks = defineCapability<unknown, z.infer<typeof listO
         return null;
       }),
     ]);
-    const [funds, rails] = money ?? [[], []];
+    const [entries, rails] = money ?? [[], []];
+    const funds = ownsGifts(ctx.principal) && (ctx.surface ?? 'ui') === 'ui'
+      ? entries : entries.map(({ joyUrl: _private, ...fund }) => fund);
     return ok({ data: { rows: rows.map(toRow), effective, funds, rails: rails.filter(knownRail).map(toRailRow), fundsAvailable: money !== null }, sources: [] });
   },
 });

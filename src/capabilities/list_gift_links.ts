@@ -31,6 +31,7 @@ export const giftFundViewSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string().nullable(),
+  joyUrl: z.string().optional(),
   links: z.array(giftFundLinkSchema),
 });
 
@@ -116,11 +117,11 @@ export const listGiftLinksCapability = defineCapability<z.infer<typeof input>, G
   maxOutputChars: 32_000,
   async handler(ctx) {
     const { db, providers } = appServices(ctx);
-    const fundsOrNothing = listGiftFunds(db, ctx.principal).catch((e: unknown): GiftFunds => {
+    const fundsOrNothing = listGiftFunds(db, ctx.principal, ctx.surface).catch((e: unknown): GiftFunds => {
       // A database the gifts-of-money migration has not reached yet (a preview): the registry links
       // still show, and the section says what is still to come, exactly as with nothing configured.
       if (!isMissingGiftTable(e)) throw e;
-      logger.warn('gift funds unavailable: migration 0013 (gift_funds_and_rails) has not been applied to this database');
+      logger.warn('gift funds unavailable: pending gifts migration');
       return { funds: [], rails: [] };
     });
     const [configured, { funds, rails }] = await Promise.all([listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') }), fundsOrNothing]);
@@ -131,6 +132,8 @@ export const listGiftLinksCapability = defineCapability<z.infer<typeof input>, G
       funds: funds.map((f) => f.title),
       rails: rails.map((r) => RAILS[r.rail].inSentence),
     };
-    return ok({ data: { copy: GIFTS_COPY, links, funds, rails, statement: giftsStatement(counts) }, sources: [BRIEF_CITATION] });
+    return ok({ data: { copy: GIFTS_COPY, links, funds, rails, statement: funds.some(f => f.joyUrl)
+      ? 'The linked funds open on Joy. Check each fund for its contribution options.'
+      : giftsStatement(counts) }, sources: [BRIEF_CITATION] });
   },
 });

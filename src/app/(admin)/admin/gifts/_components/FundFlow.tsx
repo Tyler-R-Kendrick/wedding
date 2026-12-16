@@ -1,9 +1,11 @@
 'use client';
 
+import { joyTarget } from '@/domain/gifts/joy';
 import { AdminFlow, type FlowStep } from '@/components/admin/flow/AdminFlow';
 import { CheckField, Consequences, GuestPreview, TextField } from '@/components/admin/flow/fields';
 
 export interface FundSummary {
+  joyUrl?: string;
   id: string;
   title: string;
   description: string | null;
@@ -16,6 +18,7 @@ interface Values extends Record<string, unknown> {
   title: string;
   description: string;
   shown: boolean;
+  joyUrl: string;
 }
 
 /**
@@ -25,12 +28,17 @@ interface Values extends Record<string, unknown> {
  * form ("Id (slug)"), and the only way to edit a fund was to retype its id exactly.
  */
 export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary', rails, accessibleName }: { fund?: FundSummary; takenIds: string[]; /** Where a new fund goes: after the last one. */ nextSort?: number; label: string; variant?: 'primary' | 'ghost' | 'quiet'; rails: string[]; accessibleName?: string }) {
-  const initial: Values = { title: fund?.title ?? '', description: fund?.description ?? '', shown: fund?.active ?? true };
+  const initial: Values = { joyUrl: fund?.joyUrl ?? '', title: fund?.title ?? '', description: fund?.description ?? '', shown: fund?.active ?? true };
   const steps: FlowStep<Values>[] = [
     {
       title: 'The words',
       lede: 'Say what the money is for, the way you would say it to a friend. Leave amounts out: the site never suggests one.',
-      fields: ['title', 'description'],
+      fields: ['title', 'description', 'joyUrl'],
+      next: async ({ joyUrl }) => {
+        if (joyUrl.trim() && !joyTarget(joyUrl.trim())) {
+          return { errors: { joyUrl: 'Paste the Joy guest link for this fund, including its pid. Leave out passwords and other parameters.' } };
+        }
+      },
       render: (ctx) => (
         <>
           {!fund && !ctx.values.title && !ctx.values.description ? (
@@ -41,6 +49,10 @@ export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary',
           ) : null}
           <TextField ctx={ctx} name="title" label="What it is for" hint="Try “Dinner on our honeymoon” or “Our first dining table”." />
           <TextField ctx={ctx} name="description" label="One line about it" optional hint="For a specific gift, explain that you’ll buy it together. For example, “Help us choose a table for our first home.”" />
+          <div data-private="" className="ph-no-capture">
+            <TextField ctx={ctx} name="joyUrl" type="url" inputMode="url" spellCheck={false} label="Joy fund link" optional
+              hint="Open this fund in Joy’s guest view and paste its link. Clear the field to use your other ways to give. Never include a password." />
+          </div>
         </>
       ),
       ready: (v) => v.title.trim().length > 0,
@@ -54,7 +66,9 @@ export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary',
           <GuestPreview>
             <p className="gs-card-preview__title">{ctx.values.title}</p>
             {ctx.values.description ? <p className="gs-card-preview__note">{ctx.values.description}</p> : null}
-            {rails.length ? (
+            {ctx.values.joyUrl.trim() ? (
+              <p className="flow-hint">Contribute opens this fund on Joy in a new tab. Joy may ask for the wedding password.</p>
+            ) : rails.length ? (
               <p className="gs-card-preview__buttons">
                 {rails.map((r) => (
                   <span key={r} className="gs-card-preview__button gs-card-preview__button--quiet">
@@ -64,16 +78,17 @@ export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary',
                 ))}
               </p>
             ) : (
-              <p className="flow-hint">The buttons for Venmo, PayPal and the rest appear here once you add a way to give.</p>
+              <p className="flow-hint">Add a Joy link or set up another way to give to enable contributions.</p>
             )}
           </GuestPreview>
-          <CheckField ctx={ctx} name="shown" label="Show this fund to guests" />
+          <CheckField ctx={ctx} name="shown" label="Show this fund on Gifts" />
         </>
       ),
     },
   ];
   return (
     <AdminFlow<Values>
+      secret
       id={`gifts:fund:${fund?.id ?? 'new'}`}
       title={fund ? `Edit ${fund.title}` : 'Add a fund'}
       trigger={{ label, variant, accessibleName }}
@@ -86,6 +101,7 @@ export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary',
         input: (v) => ({
           id: fund?.id ?? freeSlug(v.title, takenIds),
           title: v.title.trim(),
+          ...(v.joyUrl.trim() !== initial.joyUrl ? { joyUrl: v.joyUrl.trim() || null } : {}),
           // Always sent: an emptied line clears it, which is what the preview on the last step showed.
           description: v.description.trim(),
           active: v.shown,
@@ -137,11 +153,11 @@ export function DeleteFundFlow({ fund, builtIn }: { fund: Pick<FundSummary, 'id'
                       {fund.title} is one of the built-in funds, so it is not deleted: its words go back to “{builtIn.title}: {builtIn.description}”, and it goes back to its built-in place in the list
                       {fund.active ? '' : ' and is no longer hidden'}.
                     </p>
-                    <p>Your own words for it are not kept. To take it off the Gifts page, use Hide instead.</p>
+                    <p>This clears your custom wording and any Joy link. To take it off the Gifts page, use Hide instead.</p>
                   </>
                 ) : (
                   <>
-                    <p>Guests stop seeing {fund.title} as something to give toward. Gifts already sent are not affected: the money went straight to you.</p>
+                    <p>This removes {fund.title} and its link from the site. It does not change Joy or gifts already sent.</p>
                     <p>This cannot be undone; adding it again starts from nothing. To take it off the page for a while, use Hide instead.</p>
                   </>
                 )}

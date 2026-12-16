@@ -1,3 +1,4 @@
+import { joyTarget } from '@/domain/gifts/joy';
 import type { GiftLinks } from '@/capabilities/list_gift_links';
 
 /** The browser owns selection. Only the provider handles amounts and confirms payment. */
@@ -6,15 +7,22 @@ export function GiftFunds({ data }: { data: Pick<GiftLinks, 'copy' | 'funds' | '
   if (!funds.length) return null;
   return (
     <div data-gift-funds="">
-      {rails.length ? <p className="measure">{copy.fundsIntro}</p> : (
-        <p className="measure hint">Preview only. Add a way to give in Gifts settings to enable contributions.</p>
+      {funds.some(f => joyTarget(f.joyUrl)) ? (
+        <p className="measure">Joy contributions open in a new tab. Joy may ask for the wedding password.</p>
+      ) : rails.length ? <p className="measure">{copy.fundsIntro}</p> : (
+        <p className="measure hint">Preview only. Add a Joy fund link or another way to give in Gifts settings.</p>
       )}
       <ul className="mt-6 grid gap-5 sm:grid-cols-2" role="list">
         {funds.map((f) => (
           <li key={f.id} data-gift-fund={f.id} className="min-w-0 self-start border-t border-primary/20 py-5 [overflow-wrap:anywhere]">
             <h3 id={`gift-fund-${f.id}`} className="text-xl">{f.title}</h3>
             {f.description ? <p className="mt-2 measure">{f.description}</p> : null}
-            {rails.length > 0 && (
+            {f.joyUrl && joyTarget(f.joyUrl) ? (
+              <a data-private="" className="ph-no-capture btn btn--secondary mt-4" href={f.joyUrl} target="_blank" rel="noopener noreferrer external">
+                Contribute <span aria-hidden="true">↗</span>
+                <span className="sr-only"> toward {f.title} on Joy (opens in a new tab)</span>
+              </a>
+            ) : rails.length > 0 ? (
               <details name="gift-selection" className="pt-4">
                 <summary className="btn btn--secondary cursor-pointer">
                   Contribute<span className="sr-only"> toward {f.title}</span>
@@ -54,6 +62,10 @@ export function GiftFunds({ data }: { data: Pick<GiftLinks, 'copy' | 'funds' | '
                   })}
                 </dl>
               </details>
+            ) : (
+              <a className="inline-flex min-h-12 items-center underline underline-offset-4" href={`/admin/gifts#fund-${f.id}`}>
+                Set up contributions <span className="sr-only">for {f.title}</span>
+              </a>
             )}
           </li>
         ))}
