@@ -8,7 +8,7 @@ export function GiftFunds({ data }: { data: Pick<GiftLinks, 'copy' | 'funds' | '
   return (
     <div data-gift-funds="">
       {funds.some(f => joyTarget(f.joyUrl)) ? (
-        <p className="measure">Joy contributions open in a new tab. Joy may ask for the wedding password.</p>
+        <p className="measure">Contribute opens the guest view of that fund on Joy in a new tab.</p>
       ) : rails.length ? <p className="measure">{copy.fundsIntro}</p> : (
         <p className="measure hint">Preview only. Add a Joy fund link or another way to give in Gifts settings.</p>
       )}

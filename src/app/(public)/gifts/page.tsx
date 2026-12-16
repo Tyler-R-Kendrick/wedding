@@ -1,3 +1,4 @@
+import { OwnerRegistryLinks } from '@/components/handoff/OwnerRegistryLinks';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 /*
  * The guest form kit, for `.btn` on the registry links' call to action and `.measure` on the cards
@@ -41,6 +42,7 @@ export default async function GiftsPage() {
   return <>
     {!GUEST_GIFTS_ENABLED && <aside className="p-3 text-center">Private owner preview · Guests cannot access this page. External links are real.{' '}
       <a href="/admin/gifts" className="underline underline-offset-4">Gifts settings</a></aside>}
+    <OwnerRegistryLinks principal={principal} data={result.value.data} />
     <recipes.GiftsPage data={result.value.data} />
   </>;
 }

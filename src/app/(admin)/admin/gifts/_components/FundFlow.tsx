@@ -67,7 +67,7 @@ export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary',
             <p className="gs-card-preview__title">{ctx.values.title}</p>
             {ctx.values.description ? <p className="gs-card-preview__note">{ctx.values.description}</p> : null}
             {ctx.values.joyUrl.trim() ? (
-              <p className="flow-hint">Contribute opens this fund on Joy in a new tab. Joy may ask for the wedding password.</p>
+              <p className="flow-hint">Contribute opens this fund on Joy in a new tab, just as a guest would see it.</p>
             ) : rails.length ? (
               <p className="gs-card-preview__buttons">
                 {rails.map((r) => (
