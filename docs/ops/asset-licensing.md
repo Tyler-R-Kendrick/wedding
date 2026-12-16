@@ -108,9 +108,9 @@ Sara and Tyler approved five web copies from their Chicago engagement session fo
 
 ### 1d′. Our Story photographs
 
-Sara and Tyler selected their own photographs for the story. Seven photographs from their trips and dates appear in The connection and Love. Two more come from the engagement session described above. The public timeline contains responsive AVIF and JPEG copies without embedded metadata. The originals and private album links stay out of the repository.
+The story uses Sara and Tyler’s photographs. Seven photographs from their trips and dates appear in The connection and Love. Two more come from the engagement session described above. The public timeline contains responsive AVIF and JPEG copies without embedded metadata. The originals and private album links stay out of the repository.
 
-How we met retains a licensed reception-table stand-in until a photo of the couple from that evening is available. The timeline manifest distinguishes `couple-photo` entries from licensed placeholders. `npm run assets:check` checks the file hashes and the licence ledger.
+How we met features Sara’s solo portrait from the evening they met. The timeline manifest distinguishes `couple-photo` entries from licensed placeholders. `npm run assets:check` checks the file hashes and the licence ledger.
 
 ### 1d″. Photographs of the places we recommend
 

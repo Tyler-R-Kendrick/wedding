@@ -4,50 +4,44 @@
   "items": [
     {
       "id": "timeline.allison-and-jamies-wedding",
-      "src": "/media/timeline/allison-and-jamies-wedding-911.jpg",
+      "src": "/media/timeline/our-allison-and-jamies-wedding-1080.jpg",
       "intrinsic": {
-        "width": 911,
-        "height": 683
+        "width": 1080,
+        "height": 1440
       },
       "files": [
         {
-          "src": "/media/timeline/allison-and-jamies-wedding-560.avif",
+          "src": "/media/timeline/our-allison-and-jamies-wedding-560.avif",
           "format": "avif",
           "width": 560,
-          "bytes": 19782,
-          "sha256": "5e993e3f41c16a7a6c81d5c5c9136bd6592a1462e905691c3112355a9aa9e325"
+          "bytes": 71708,
+          "sha256": "d2898693af369e26b39c6acf3621582cf4f4a7ee71fd5aa5ad788fddc2e6f877"
         },
         {
-          "src": "/media/timeline/allison-and-jamies-wedding-560.jpg",
+          "src": "/media/timeline/our-allison-and-jamies-wedding-560.jpg",
           "format": "jpg",
           "width": 560,
-          "bytes": 36395,
-          "sha256": "b229e3c90bd1374a2d8398e0cf33ff01d80e58fd3a423fb0684c10e7a2d80551"
+          "bytes": 117081,
+          "sha256": "2ebdf221163c96f43613556bbb16b7bf5ed4399b9a956481875e79b2280abf8a"
         },
         {
-          "src": "/media/timeline/allison-and-jamies-wedding-911.avif",
+          "src": "/media/timeline/our-allison-and-jamies-wedding-1080.avif",
           "format": "avif",
-          "width": 911,
-          "bytes": 36661,
-          "sha256": "b627a3e100845062857ae116493488e2d581f5176c348a4fb82e9f7b1210c57b"
+          "width": 1080,
+          "bytes": 186930,
+          "sha256": "fa75f9dafcc442ebdb5a4ecab96a718a4922a977886dc6d0f570855971dc51df"
         },
         {
-          "src": "/media/timeline/allison-and-jamies-wedding-911.jpg",
+          "src": "/media/timeline/our-allison-and-jamies-wedding-1080.jpg",
           "format": "jpg",
-          "width": 911,
-          "bytes": 73446,
-          "sha256": "9273ee5377acfe13ccbd73405c72144f03ca8d3f568fb476b856ba79d20578e0"
+          "width": 1080,
+          "bytes": 301203,
+          "sha256": "f9358747d941ce5db8d7d30a49107202dcf572b77351f199111db51eb0380391"
         }
       ],
-      "standIn": true,
-      "sourceType": "licensed-photograph",
-      "alt": "A wedding reception table set with roses, glassware and white chair covers.",
-      "ledger": {
-        "id": "openverse-3ee715e3-9c59-406a-bf4d-b4501adbc330",
-        "file": "public/assets/commons/openverse-3ee715e3-9c59-406a-bf4d-b4501adbc330.webp",
-        "sha256": "ecfbf1152b6f6b2b9dace881212bf30fa6d6d0d87169f761cb2bc1bf3d555837"
-      },
-      "license": "CC0 1.0",
+      "standIn": false,
+      "sourceType": "couple-photo",
+      "alt": "Sara in a blue dress holding a “Happily Ever After” sign.",
       "credit": null,
       "creditUrl": null
     },

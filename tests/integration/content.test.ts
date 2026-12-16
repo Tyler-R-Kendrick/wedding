@@ -57,7 +57,7 @@ describe('story + adventures visibility', () => {
     const { timeline, sections } = r.value.data;
     expect(timeline).toEqual([]);
     const met = sections.find((s) => s.slug === 'how-we-met')!;
-    expect(met.media.map((m) => m.src)).toContain('/media/timeline/allison-and-jamies-wedding-911.jpg');
+    expect(met.media.map((m) => m.src)).toContain('/media/timeline/our-allison-and-jamies-wedding-1080.jpg');
     expect(met.paragraphs.some((p) => p.text.includes('Allison and Jamie'))).toBe(true);
     const connection = sections.find((s) => s.slug === 'the-connection')!;
     expect(connection.media.map((m) => m.src)).toEqual([
