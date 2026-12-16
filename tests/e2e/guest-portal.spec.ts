@@ -247,7 +247,7 @@ test.describe('guest portal navigation', () => {
 
   test('the old addresses bring a signed-in guest to where their content went', async ({ browser }) => {
     test.setTimeout(90_000);
-    // Seen with the RSVP open, so the registry's own page is where its old address ends.
+    // Even with RSVP open, the permanent registry redirect must end at the guest gate.
     const ctx = await contextAs(browser, 'A1', { lifecycle: 'RSVP_OPEN' });
     const page = await ctx.newPage();
     for (const [source, destination] of [
@@ -265,7 +265,8 @@ test.describe('guest portal navigation', () => {
       expect(moved.status(), source).toBe(308);
       expect(moved.headers().location, source).toMatch(new RegExp(`${destination}$`));
       await page.goto(source);
-      await expect(page, source).toHaveURL(new RegExp(`${destination}$`));
+      const finalPath = source === '/registry' ? '/guests' : destination;
+      await expect(page, source).toHaveURL(new RegExp(`${finalPath}$`));
       await expect(page.getByRole('heading', { level: 1 }), source).not.toHaveText('');
     }
     // Aliases that were dropped rather than moved are not found, signed in or not.

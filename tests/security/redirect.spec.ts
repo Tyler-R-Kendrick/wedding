@@ -37,9 +37,12 @@ test.describe('redirect allowlist', () => {
   };
 
   test('handoff capabilities only ever return partner hosts, and unknown ids never leak a URL', async ({ request }) => {
-    // The registry is behind the signed-in account menu, so its capabilities are called as a guest.
+    // The registry is owner-only. Keep checking the actual handoff for owners and refusal for guests.
+    const guestList = await request.post('/api/capabilities/list_gift_links', { headers: headers('A1'), data: { input: {} } });
+    expect(guestList.status()).toBe(403);
+    expect(await guestList.text()).not.toMatch(/https?:\/\//);
     for (const name of ['list_gift_links', 'get_reservation_options']) {
-      const res = await request.post(`/api/capabilities/${name}`, { headers: headers('A1'), data: { input: {} } });
+      const res = await request.post(`/api/capabilities/${name}`, { headers: headers(name === 'list_gift_links' ? 'admin' : 'A1'), data: { input: {} } });
       expect(res.status()).toBe(200);
       const text = await res.text();
       for (const m of text.matchAll(/"url":"([^"]+)"/g)) {
@@ -50,12 +53,15 @@ test.describe('redirect allowlist', () => {
       }
     }
     await withGiftLink(request, `redir-hosts-${Date.now()}`, async (linkId) => {
-      const gift = await request.post('/api/capabilities/open_gift_link', { headers: headers('A1'), data: { input: { linkId } } });
+      const denied = await request.post('/api/capabilities/open_gift_link', { headers: headers('A1'), data: { input: { linkId } } });
+      expect(denied.status()).toBe(403);
+      expect(await denied.text()).not.toMatch(/https?:\/\//);
+      const gift = await request.post('/api/capabilities/open_gift_link', { headers: headers('admin'), data: { input: { linkId } } });
       expect(gift.status()).toBe(200);
       expect(new URL((await gift.json()).handoffUrl).hostname).toMatch(PARTNER_HOSTS);
     });
     for (const linkId of ['nope', '../../etc/passwd', 'javascript:alert(1)', 'https://evil.example']) {
-      const res = await request.post('/api/capabilities/open_gift_link', { headers: headers('A1'), data: { input: { linkId } } });
+      const res = await request.post('/api/capabilities/open_gift_link', { headers: headers('admin'), data: { input: { linkId } } });
       expect([404, 422], linkId).toContain(res.status());
       expect(await res.text()).not.toContain('evil');
     }
@@ -83,7 +89,7 @@ test.describe('redirect allowlist', () => {
 
   test('the capability route never redirects', async ({ request }) => {
     await withGiftLink(request, `redir-noredirect-${Date.now()}`, async (linkId) => {
-      const res = await request.post('/api/capabilities/open_gift_link', { headers: headers('A1'), data: { input: { linkId } }, maxRedirects: 0 });
+      const res = await request.post('/api/capabilities/open_gift_link', { headers: headers('admin'), data: { input: { linkId } }, maxRedirects: 0 });
       expect(res.status()).toBe(200);
       expect(res.headers()['location']).toBeUndefined();
     });
@@ -97,7 +103,7 @@ test.describe('redirect allowlist', () => {
       const venue = await request.post('/api/capabilities/admin_upsert_reservation_venue', { headers: headers('admin'), data: { input: { id: `evil-${stamp}`, name: 'x', url }, idempotencyKey: `redir-v-${stamp}-${i}` } });
       expect(venue.status(), url).toBe(422);
     }
-    const list = await request.post('/api/capabilities/list_gift_links', { headers: headers('A1'), data: { input: {} } });
+    const list = await request.post('/api/capabilities/list_gift_links', { headers: headers('admin'), data: { input: {} } });
     expect(list.status()).toBe(200);
     expect(await list.text()).not.toContain('evil');
     // And nobody signed out gets the list at all.
