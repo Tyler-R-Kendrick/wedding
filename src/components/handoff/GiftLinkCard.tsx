@@ -1,10 +1,19 @@
-import { MyRegistryList } from './MyRegistryList';
 import type { GiftLinkView } from '@/domain/gifts/service';
 import { ExternalHandoffCard } from './ExternalHandoffCard';
 
-export function GiftLinkCard({ link, preview = false }: { link: GiftLinkView; preview?: boolean }) {
-  if (!preview && link.kind === 'registry' && !link.placeholder && (link.verifiedAt || link.origin === 'configured') && /^https:\/\/(?:www\.)?myregistry\.com\/./i.test(link.url)) {
-    return <MyRegistryList url={link.url} label={link.label} note={link.note} id={link.id} />;
+export function GiftLinkCard({ link }: { link: GiftLinkView }) {
+  if (link.kind === 'registry' && /^(?:www\.)?myregistry\.com$/.test(link.host)) {
+    return (
+      <article data-private="" className="ph-no-capture mt-5">
+        {link.note && <p className="mb-3">{link.note}</p>}
+        <a className="btn btn--secondary" href={link.url} target="_blank" rel="noopener noreferrer external"
+          data-handoff-provider="myregistry" data-record-capability="open_gift_link"
+          data-record-input={JSON.stringify({ linkId: link.id })}>
+          Open MyRegistry <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </article>
+    );
   }
   return <ExternalHandoffCard heading={link.label} handoff={link} note={link.note} placeholder={link.placeholder} recordVia={{ capability: 'open_gift_link', input: { linkId: link.id } }} />;
 }

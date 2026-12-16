@@ -1,5 +1,4 @@
-import { OwnerWishlist } from '@/components/handoff/MyRegistryList';
-import { ownerWishlistKeys } from '@/domain/gifts/owner-keys';
+import { HandoffClickRecorder } from '@/components/handoff/HandoffClickRecorder';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -110,8 +109,8 @@ export default async function AdminGiftsPage() {
       <ol className="gs-steps" role="list">
         <SetupCard n={1} id="gift-wishlist" step="wishlist" next={setup.next} done={setup.steps.wishlist.done} title={STEP_TITLE.wishlist}>
           <p className="gs-copy">
-            For one wishlist, sync your store registries in MyRegistry first. Under Things to Do, choose Share your registry and copy the guest link.
-            The list appears below your experiences. Saving a link does not launch Gifts. Purchases and availability stay with the stores.
+            In MyRegistry, choose Share your registry and copy the guest link.
+            The link opens your registry in a new tab. Saving a link does not launch Gifts. Purchases and availability stay with the stores.
           </p>
           {adminLinks.length ? (
             <RecordList label="Registry links">
@@ -138,10 +137,14 @@ export default async function AdminGiftsPage() {
                     }
                     actions={
                       <>
-                      <a className="flow-link" href={r.url} target="_blank" rel="noopener noreferrer">
-                        Open<span aria-hidden="true"> ↗</span>
-                        <span className="sr-only"> {r.label} (new tab)</span>
-                      </a>
+                      {r.kind === 'registry' && where === 'MyRegistry' ? (
+                        <a className="flow-link" href="#gifts-preview">View preview</a>
+                      ) : (
+                        <a className="flow-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                          Open<span aria-hidden="true"> ↗</span>
+                          <span className="sr-only"> {r.label} (new tab)</span>
+                        </a>
+                      )}
                       <RegistryFlow existing={{ ...r }} takenIds={linkIds} variant="quiet" label="Edit" accessibleName={`Edit ${r.label}`} />
                       <QuickAction
                         label={r.active ? 'Hide' : 'Show'}
@@ -262,6 +265,7 @@ export default async function AdminGiftsPage() {
         </div>
         {guest ? (
           <div className="gs-preview__page">
+            <HandoffClickRecorder myRegistryOnly />
             <p className="gs-preview__eyebrow">{guest.copy.eyebrow}</p>
             <p className="gs-preview__title">{guest.copy.title}</p>
             <p className="measure">{guest.copy.lede}</p>
@@ -277,9 +281,7 @@ export default async function AdminGiftsPage() {
             ) : null}
             <h3 className="gs-preview__h">{guest.copy.registryHeading}</h3>
             {guest.links.filter((l) => l.kind === 'registry').length ? (
-              <OwnerWishlist value={ownerWishlistKeys(principal, guest.links)}>
-                {guest.links.filter((l) => l.kind === 'registry').map((l) => <GiftLinkCard key={l.id} link={l} />)}
-              </OwnerWishlist>
+              guest.links.filter((l) => l.kind === 'registry').map((l) => <GiftLinkCard key={l.id} link={l} />)
             ) : (
               <p className="gs-preview__gap">Guests read: “Sara + Tyler are still writing this: {guest.copy.registryPending}.”</p>
             )}

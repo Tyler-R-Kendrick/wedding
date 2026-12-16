@@ -102,7 +102,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
               </a>
             </p>
           </div>
-          <CheckField ctx={ctx} name="confirmed" label="I opened it, and it is our registry." hint="Your registry provider keeps track of purchases. Owners can load a private copy of a confirmed MyRegistry list on the Gifts page." />
+          <CheckField ctx={ctx} name="confirmed" label="I opened it, and it is our registry." hint="Your registry provider keeps track of purchases." />
         </>
       ),
       ready: (v) => v.confirmed,

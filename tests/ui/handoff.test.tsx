@@ -131,13 +131,20 @@ describe('handoff cards', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-  it('offers only a direct link without an owner key', () => {
+  it('offers a single private MyRegistry link without an embedded list or importer', () => {
     const url = 'https://www.myregistry.com/wedding-registry/example/123';
     const link = { ...handoff, url, host: 'www.myregistry.com', provider: 'myregistry', label: 'Our list', id: 'r', kind: 'registry' as const, note: null, placeholder: false, origin: 'admin' as const, verifiedAt: '2026-01-01T00:00:00Z' };
     render(<GiftsPageRecipe data={{ copy: GIFTS_COPY, statement: '', links: [link], funds: [], rails: [] }} />);
-    expect(document.querySelector('iframe')).toBeNull();
-    expect(screen.getByRole('link', { name: /Open MyRegistry/ }).getAttribute('href')).toBe(url);
-    expect(screen.queryByLabelText(/Paste wishlist JSON/)).toBeNull();
+    const outbound = screen.getByRole('link', { name: 'Open MyRegistry (opens in a new tab)' });
+    expect(outbound.getAttribute('href')).toBe(url);
+    expect(outbound.getAttribute('target')).toBe('_blank');
+    expect(outbound.getAttribute('rel')).toContain('noopener noreferrer');
+    expect(outbound.getAttribute('data-record-capability')).toBe('open_gift_link');
+    expect(outbound.getAttribute('data-record-input')).toBe(JSON.stringify({ linkId: 'r' }));
+    expect(outbound.closest('[data-private].ph-no-capture')).toBeTruthy();
+    expect(document.querySelectorAll('a[href*="myregistry.com"]')).toHaveLength(1);
+    expect(document.querySelector('iframe, object, embed, textarea, input, select, [download], img')).toBeNull();
+    expect(screen.queryByRole('button', { name: /wishlist|gift photos/i })).toBeNull();
   });
 
   it('gifts of money: one button per app on each fund, fees said plainly, personal details gated', () => {

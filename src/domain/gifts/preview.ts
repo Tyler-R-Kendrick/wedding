@@ -15,3 +15,19 @@ export function previewWishlist(principal: Principal): GiftLinkView | undefined 
   if (!result.ok) return;
   return { ...result.value, kind: 'registry', origin: 'configured', id: 'preview-wishlist', note: 'MyRegistry may ask for its visitor password.', verifiedAt: null, placeholder: false };
 }
+
+// Both the page and click recorder must resolve the same owner-only link. Saved,
+// verified entries win over a local preview for the same MyRegistry visitor ID.
+export function visibleGiftLinks(principal: Principal, links: GiftLinkView[]): GiftLinkView[] {
+  const owner = principal.kind === 'admin' && principal.roles.has('owner') && principal.entitlements.has('admin_content');
+  const preview = previewWishlist(principal);
+  const seen = new Set<string>();
+  return (preview ? [...links, preview] : links).filter(link => {
+    if (link.kind !== 'registry' || !/^(?:www\.)?myregistry\.com$/.test(link.host)) return true;
+    if (!owner || link.placeholder || (!link.verifiedAt && link.origin !== 'configured')) return false;
+    const id = /^https:\/\/(?:www\.)?myregistry\.com\/wedding-registry\/[\w-]+\/(\d{1,20})\/?(?:[?#].*)?$/.exec(link.url)?.[1];
+    if (!id || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}

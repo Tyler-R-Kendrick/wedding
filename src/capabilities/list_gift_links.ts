@@ -1,6 +1,5 @@
-import { registryId } from '@/domain/gifts/snapshot';
 import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
-import { previewWishlist } from '@/domain/gifts/preview';
+import { visibleGiftLinks } from '@/domain/gifts/preview';
 import { z } from 'zod';
 import { defineCapability } from '@/contracts/capability';
 import type { ContentSourceId } from '@/contracts/ids';
@@ -124,11 +123,8 @@ export const listGiftLinksCapability = defineCapability<z.infer<typeof input>, G
       logger.warn('gift funds unavailable: migration 0013 (gift_funds_and_rails) has not been applied to this database');
       return { funds: [], rails: [] };
     });
-    const [links, { funds, rails }] = await Promise.all([listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') }), fundsOrNothing]);
-    const preview = previewWishlist(ctx.principal);
-    // Avoid two independent copies if the preview registry was also saved in settings.
-    if (preview && !links.some(link => link.kind === 'registry' && !link.placeholder && link.verifiedAt &&
-      registryId(link.url) === registryId(preview.url))) links.unshift(preview);
+    const [configured, { funds, rails }] = await Promise.all([listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') }), fundsOrNothing]);
+    const links = visibleGiftLinks(ctx.principal, configured);
     const counts = {
       registry: links.filter((l) => l.kind === 'registry' && !l.placeholder).length,
       adventures: links.filter((l) => l.kind === 'adventure-fund' && !l.placeholder).length,
