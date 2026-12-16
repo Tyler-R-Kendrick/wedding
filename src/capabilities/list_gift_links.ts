@@ -1,3 +1,5 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
+import { previewWishlist } from '@/domain/gifts/preview';
 import { z } from 'zod';
 import { defineCapability } from '@/contracts/capability';
 import type { ContentSourceId } from '@/contracts/ids';
@@ -103,10 +105,10 @@ export const listGiftLinksCapability = defineCapability<z.infer<typeof input>, G
     'Reads only. Money goes from the guest’s own account straight to the couple’s; this never takes payment, never holds money, and never suggests amounts.',
   kind: 'read',
   // Signed in only: the registry and the photos live behind the account menu, and so does their data.
-  auth: 'guest',
-  requires: [],
+  auth: GUEST_GIFTS_ENABLED ? 'guest' : 'admin',
+  requires: GUEST_GIFTS_ENABLED ? [] : ['admin_content'],
   annotations: { readOnlyHint: true, untrustedContentHint: false, consequentialHint: false },
-  exposure: { ui: true, ai: true, webmcp: true },
+  exposure: { ui: true, ai: GUEST_GIFTS_ENABLED, webmcp: GUEST_GIFTS_ENABLED },
   input,
   output,
   // Sized for MAX_GIFT_FUNDS funds at full length on every rail, plus registry links
@@ -122,6 +124,8 @@ export const listGiftLinksCapability = defineCapability<z.infer<typeof input>, G
       return { funds: [], rails: [] };
     });
     const [links, { funds, rails }] = await Promise.all([listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') }), fundsOrNothing]);
+    const preview = previewWishlist(ctx.principal);
+    if (preview) links.unshift(preview);
     const counts = {
       registry: links.filter((l) => l.kind === 'registry' && !l.placeholder).length,
       adventures: links.filter((l) => l.kind === 'adventure-fund' && !l.placeholder).length,

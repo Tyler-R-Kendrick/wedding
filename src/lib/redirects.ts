@@ -24,6 +24,7 @@ export const ALLOWED_REDIRECT_HOSTS: readonly AllowedHost[] = [
   { host: 'chicagoathletichotel.com' },
   { host: 'uber.com' },
   { host: 'theknot.com' },
+  { host: /^(?:www\.)?myregistry\.com$/ },
   { host: 'zola.com' },
   { host: 'withjoy.com' },
   // Gifts of money go to the couple's own account (ADR-0013). Each rail is pinned to the one shape
@@ -79,6 +80,11 @@ export function assertAllowedRedirect(url: string | URL): Result<URL, Capability
   const hostname = parsed.hostname.toLowerCase();
   for (const entry of ALLOWED_REDIRECT_HOSTS) {
     if (!hostMatches(hostname, entry)) continue;
+    // A MyRegistry member link opens the viewer's own dashboard or sign-in page.
+    // Apply this to both newly submitted URLs and handoffs read from existing configuration.
+    if (/^(?:www\.)?myregistry\.com$/.test(hostname) && /^\/+members(?:\/|$)/i.test(parsed.pathname)) {
+      return err(new CapabilityError('validation', 'This is a private MyRegistry dashboard. Choose Share on My Gifts and copy the guest link.'));
+    }
     if (entry.pathPrefix && !parsed.pathname.startsWith(entry.pathPrefix)) continue;
     if (entry.pathPattern && !entry.pathPattern.test(parsed.pathname)) continue;
     return ok(parsed);

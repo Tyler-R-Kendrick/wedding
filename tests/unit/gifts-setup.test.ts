@@ -1,3 +1,6 @@
+import { vi } from 'vitest';
+// Exercise the post-launch guest contract separately from the default private build.
+vi.mock('@/domain/gifts/release', () => ({ GUEST_GIFTS_ENABLED: true }));
 import { describe, expect, it } from 'vitest';
 import type { LifecycleState } from '@/contracts/lifecycle';
 import { detectRegistryProvider, giftsSetup } from '@/domain/gifts/setup';
@@ -6,6 +9,13 @@ import { memberNavFor } from '@/domain/lifecycle/nav';
 const listsGifts = (s: LifecycleState) => memberNavFor(s).some((i) => i.href === '/gifts');
 
 describe('detectRegistryProvider', () => {
+  it('recognises MyRegistry guest links without trusting unrelated hosts', () => {
+    expect(detectRegistryProvider('www.myregistry.com/wedding-registry/example')).toMatchObject({ ok: true, provider: 'myregistry', providerName: 'MyRegistry' });
+    for (const url of ['myregistry.com', 'admin.myregistry.com/list', 'myregistry.com.invalid/list', 'http://www.myregistry.com/list']) {
+      expect(detectRegistryProvider(url).ok).toBe(false);
+    }
+  });
+
   it('reads the provider from what people paste, scheme or not', () => {
     expect(detectRegistryProvider('zola.com/registry/saraandtyler')).toMatchObject({ ok: true, provider: 'zola', url: 'https://zola.com/registry/saraandtyler' });
     expect(detectRegistryProvider(' https://www.theknot.com/us/sara-and-tyler ')).toMatchObject({ ok: true, provider: 'theknot', providerName: 'The Knot' });

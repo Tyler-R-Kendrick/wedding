@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { LifecycleState } from '@/contracts/lifecycle';
 
 /**
@@ -125,6 +126,8 @@ export interface DashboardPlan {
 
 function available(card: TaskCard, facts: DashboardFacts, state: LifecycleState): boolean {
   switch (card) {
+    case 'gifts':
+      return GUEST_GIFTS_ENABLED;
     case 'rsvp':
       return !!facts.rsvp && facts.rsvp.open && facts.rsvp.canAnswer;
     case 'schedule':

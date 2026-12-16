@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { AnyCapability } from '@/contracts/capability';
 import { CapabilityError } from '@/contracts/errors';
 import type { GuestId } from '@/contracts/ids';
@@ -49,6 +50,11 @@ export function authorize(
   }
   if (!meetsAuthLevel(descriptor.auth, principal)) {
     if (principal.kind === 'anonymous') return err(new CapabilityError('unauthenticated', SIGN_IN_MESSAGE));
+    return err(new CapabilityError('forbidden', FORBIDDEN_MESSAGE));
+  }
+  // Signed-in owners only during testing, including configuration and all invocation surfaces.
+  if (!GUEST_GIFTS_ENABLED && /^(?:admin_)?(?:list|open|upsert|delete|check)_gift_/.test(descriptor.name) &&
+      (principal.kind !== 'admin' || !principal.roles.has('owner') || !principal.entitlements.has('admin_content'))) {
     return err(new CapabilityError('forbidden', FORBIDDEN_MESSAGE));
   }
   // "My invitation", "my table", "my consent": an admin clears the `guest` floor but holds no guest

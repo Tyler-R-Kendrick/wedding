@@ -1,3 +1,6 @@
+import { vi } from 'vitest';
+// Exercise the post-launch guest contract separately from the default private build.
+vi.mock('@/domain/gifts/release', () => ({ GUEST_GIFTS_ENABLED: true }));
 import { afterAll, describe, expect, it } from 'vitest';
 import { createCapabilityContext, invoke } from '@/capabilities';
 import { adminListExternalActions } from '@/capabilities/admin_external_actions';
@@ -235,7 +238,7 @@ describe('gifts of money (ADR-0013)', () => {
       return r.ok ? r.value.data : null;
     };
     // A default hidden by its first row keeps its built-in words.
-    expect(await fund({ id: 'home', title: 'Our home', active: false })).toMatchObject({ description: 'Toward a house of our own.', sortOrder: 10, active: false });
+    expect(await fund({ id: 'home', title: 'Our home', active: false })).toMatchObject({ description: 'Help us save for a place of our own to welcome friends and family.', sortOrder: 10, active: false });
     expect(await fund({ id: 'home', title: 'Our home', sortOrder: 55, description: 'A porch, eventually.' })).toMatchObject({ sortOrder: 55, description: 'A porch, eventually.' });
     expect(await fund({ id: 'home', title: 'Our first home' })).toMatchObject({ title: 'Our first home', sortOrder: 55, description: 'A porch, eventually.' });
     // Back to the built-in default (no row), which later tests read.
@@ -410,7 +413,7 @@ describe('deleting from /admin/gifts', () => {
     expect(reset.ok && reset.value.data).toEqual({ id: 'honeymoon', outcome: 'reset' });
     const a = await run(adminListGiftLinks, admin, {});
     expect(a.ok && a.value.data.funds.map((f) => f.id)).not.toContain('bike-fund');
-    expect(a.ok && a.value.data.funds.find((f) => f.id === 'honeymoon')).toEqual({ id: 'honeymoon', title: 'Our honeymoon', description: 'Toward the first trip of our married life.', active: true, sortOrder: 0, origin: 'default' });
+    expect(a.ok && a.value.data.funds.find((f) => f.id === 'honeymoon')).toEqual({ id: 'honeymoon', title: 'Our honeymoon', description: 'Treat us to dinner for two or a day of exploring on our first trip as newlyweds.', active: true, sortOrder: 0, origin: 'default' });
     // A built-in fund with nothing to reset is already reset: asking again is not an error.
     const again = await run(adminDeleteGiftFund, admin, { id: 'honeymoon' }, { idempotencyKey: key() });
     expect(again.ok && again.value.data.outcome).toBe('reset');

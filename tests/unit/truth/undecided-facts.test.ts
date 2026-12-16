@@ -150,10 +150,10 @@ describe('the menu gate', () => {
 describe('the gifts page, with no registry chosen', () => {
   it('never states that a wishlist is kept with a provider', () => {
     const nothing = giftsStatement({ registry: 0, adventures: 0 });
-    expect(nothing).not.toContain('kept with a registry provider');
+    expect(nothing).not.toContain(GIFTS_COPY.registryIntro);
     expect(nothing).toContain('have not chosen where to keep either list yet');
     // and says it plainly once a provider does exist
-    expect(giftsStatement({ registry: 1, adventures: 0 })).toContain('kept with a registry provider');
+    expect(giftsStatement({ registry: 1, adventures: 0 })).toContain(GIFTS_COPY.registryIntro);
     expect(giftsStatement({ registry: 1, adventures: 0 })).toContain('no way to help with the next adventures yet');
   });
 
@@ -163,10 +163,10 @@ describe('the gifts page, with no registry chosen', () => {
     // to exist, both from the page copy the AI renderer flattened.
     expect(lines).not.toContain('Copy ›');
     expect(lines).not.toContain('›');
-    expect(lines).not.toContain('kept with a registry provider');
+    expect(lines).not.toContain(GIFTS_COPY.registryIntro);
     expect(lines).not.toContain('Thank you. Truly.');
     // what it says instead
     expect(lines).toContain('have not chosen where to keep either list yet');
-    expect(lines).toContain('never see payment details');
+    expect(lines).toContain('never handles payment details');
   });
 });

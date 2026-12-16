@@ -84,7 +84,7 @@ export const PERMISSIONS_POLICY = 'camera=(), microphone=(self), geolocation=(),
  * `framing: 'self'` is for the design pipeline's stages only (src/lib/stage-hosting.ts): each stage
  * page shows its captured page in a same-origin frame. The wedding site itself is never framed.
  */
-export function contentSecurityPolicy({ production }: SecurityHeaderOptions, { framing = 'none' }: { framing?: 'none' | 'self' } = {}): string {
+export function contentSecurityPolicy({ production }: SecurityHeaderOptions, { framing = 'none', registry = false }: { registry?: boolean; framing?: 'none' | 'self' } = {}): string {
   const directives: Record<string, string> = {
     'default-src': "'self'",
     // See the header comment: no nonce, so Next's inline RSC payload needs 'unsafe-inline'.
@@ -103,7 +103,7 @@ export function contentSecurityPolicy({ production }: SecurityHeaderOptions, { f
     'worker-src': "'self' blob:",
     'manifest-src': "'self'",
     'object-src': "'none'",
-    'frame-src': `'${framing}'`,
+    'frame-src': registry ? 'https://www.myregistry.com https://myregistry.com' : `'${framing}'`,
     'frame-ancestors': `'${framing}'`,
     'base-uri': "'self'",
     'form-action': "'self'",

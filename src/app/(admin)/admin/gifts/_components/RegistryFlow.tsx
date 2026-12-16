@@ -62,9 +62,9 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
   const steps: FlowStep<Values>[] = [
     {
       title: 'Paste the link',
-      lede: 'Open your registry on Zola, The Knot or Joy, press its Share button, and paste the link it gives you.',
+      lede: 'Paste the guest share link from MyRegistry, Zola, The Knot or Joy. Use the public list, not your account page.',
       fields: ['url'],
-      render: (ctx) => <TextField ctx={ctx} name="url" label="Link to your registry" type="url" inputMode="url" spellCheck={false} hint="It starts with https:// and names your registry site, for example zola.com/registry/…" />,
+      render: (ctx) => <TextField ctx={ctx} name="url" label="Link to your registry" type="url" inputMode="url" spellCheck={false} hint="It starts with https:// and names your registry site, for example www.myregistry.com/wedding-registry/…" />,
       ready: (v) => v.url.trim().length > 0,
       readyHint: { field: 'url', message: 'Paste the link to your registry.' },
       next: async (v) => {
@@ -102,7 +102,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
               </a>
             </p>
           </div>
-          <CheckField ctx={ctx} name="confirmed" label="I opened it, and it is our registry." hint="Your registry site keeps the list and knows what has been bought. This site only sends guests to it." />
+          <CheckField ctx={ctx} name="confirmed" label="I opened it, and it is our registry." hint="Your registry provider keeps track of purchases. A confirmed MyRegistry wishlist can also open inside the Gifts page." />
         </>
       ),
       ready: (v) => v.confirmed,
@@ -122,7 +122,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
               { value: 'adventure-fund', label: 'Our next adventures', description: 'A honeymoon or experience fund kept on the registry site.' },
             ]}
           />
-          <TextField ctx={ctx} name="label" label="What the link says" hint="Guests read it as a heading and on the button." />
+          <TextField ctx={ctx} name="label" label="What the link says" hint="Guests see this heading above the wishlist or experience link." />
           <TextField ctx={ctx} name="note" label="A line under it" optional hint="For example: “Kitchen things and a few books.”" />
           <GuestPreview>
             <div className="gs-card-preview">
@@ -132,8 +132,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
               </div>
               {ctx.values.note ? <p className="gs-card-preview__note">{ctx.values.note}</p> : null}
               <span className="gs-card-preview__button">
-                {ctx.values.label || 'Our registry'}
-                <span aria-hidden="true"> ↗</span>
+                {ctx.values.provider === 'myregistry' && ctx.values.kind === 'registry' ? 'Browse our wishlist' : <>{ctx.values.label || 'Our registry'}<span aria-hidden="true"> ↗</span></>}
               </span>
             </div>
           </GuestPreview>
@@ -154,7 +153,7 @@ export function RegistryFlow({ existing, takenIds, variant = 'primary', label, a
       submit={{
         label: existing ? 'Save registry link' : 'Add to the Gifts page',
         capability: 'admin_upsert_gift_link',
-        success: existing && !existing.active ? 'Saved. It is still hidden from guests; use Show when you want it back.' : 'Saved. Guests see it on the Gifts page now.',
+        success: existing && !existing.active ? 'Saved. It is still hidden from guests; use Show when you want it back.' : 'Saved to the Gifts page. This does not change who can access it.',
         input: (v) => ({
           id: existing?.id ?? freeId(`${v.kind === 'registry' ? 'wishlist' : 'adventures'}-${v.provider || 'link'}`, takenIds),
           kind: v.kind,

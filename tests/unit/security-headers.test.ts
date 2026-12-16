@@ -9,6 +9,12 @@ import { contentSecurityPolicy, securityHeaders } from '@/lib/security-headers';
 describe('security headers', () => {
   const prod = contentSecurityPolicy({ production: true });
   const dev = contentSecurityPolicy({ production: false });
+  it("permits MyRegistry only with the registry option and still denies framing the site", () => {
+    expect(prod).toContain("frame-src 'none'");
+    const gifts = contentSecurityPolicy({ production: true }, { registry: true });
+    expect(gifts).toContain("frame-src https://www.myregistry.com https://myregistry.com;");
+    expect(gifts).toContain("frame-ancestors 'none'");
+  });
 
   it('carries the directives that do the work even with unsafe-inline in script-src', () => {
     // These four are what a CSP buys here, and none of them is weakened by 'unsafe-inline':

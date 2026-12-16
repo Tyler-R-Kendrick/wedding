@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 /*
  * The guest form kit, for `.btn` on the registry links' call to action and `.measure` on the cards
  * (`components/handoff/ExternalHandoffCard`). `(guest)` and `(admin)` import it from their
@@ -22,6 +23,7 @@ export default async function GiftsPage() {
   const { principal, result } = await invokeForPage(listGiftLinksCapability, {});
   // Behind the account menu: an anonymous visitor signs in first and comes straight back here.
   if (principal.kind === 'anonymous') redirect(throughSignIn('/gifts'));
+  if (!GUEST_GIFTS_ENABLED && (principal.kind !== 'admin' || !result.ok)) redirect('/guests');
   // Gifts open with the RSVP: before then a typed address goes to the dashboard, like its link.
   await requireOpenNow(principal, 'gifts');
   if (!result.ok) {
@@ -36,5 +38,8 @@ export default async function GiftsPage() {
   // the same PageData props and replaces these plain server components at integration"). This is
   // that integration: /gifts now renders inside the active design's Shell, with nav and footer,
   // instead of its own bare <main>.
-  return <recipes.GiftsPage data={result.value.data} />;
+  return <>
+    {!GUEST_GIFTS_ENABLED && <aside className="p-3 text-center">Private owner preview · Guests cannot access this page. External links are real.</aside>}
+    <recipes.GiftsPage data={result.value.data} />
+  </>;
 }

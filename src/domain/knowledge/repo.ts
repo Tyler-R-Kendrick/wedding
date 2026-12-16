@@ -1,3 +1,4 @@
+import { isReleasedContent } from '@/domain/gifts/release';
 import { asc, eq } from 'drizzle-orm';
 import type { Citation } from '@/contracts/provenance';
 import { faqEntries, knowledgeRecords, type FaqEntryRow } from '@/db/schema';
@@ -15,7 +16,7 @@ import { rankRecords } from './search';
  */
 export async function searchKnowledge(ctx: ReadContext, query: string, limit = 8): Promise<{ results: SearchResult[]; sources: Citation[] }> {
   const rows = await ctx.db.select().from(knowledgeRecords);
-  const visible = filterVisible(rows, ctx.principal, ctx.surface, ctx.now);
+  const visible = filterVisible(rows.filter(isReleasedContent), ctx.principal, ctx.surface, ctx.now);
   const results = rankRecords(visible, query, ctx.now, limit);
   const byId = new Map(visible.map((r) => [r.id, r]));
   const sources = dedupeCitations(
@@ -47,7 +48,7 @@ export function toFaqView(row: FaqEntryRow, ctx: ReadContext): FaqView {
 
 export async function listFaq(ctx: ReadContext): Promise<{ entries: FaqView[]; sources: Citation[] }> {
   const rows = await ctx.db.select().from(faqEntries).orderBy(asc(faqEntries.order));
-  const visible = filterVisible(rows, ctx.principal, ctx.surface, ctx.now);
+  const visible = filterVisible(rows.filter(isReleasedContent), ctx.principal, ctx.surface, ctx.now);
   return {
     entries: visible.map((r) => toFaqView(r, ctx)),
     sources: dedupeCitations(
@@ -66,6 +67,6 @@ export async function listFaq(ctx: ReadContext): Promise<{ entries: FaqView[]; s
 export async function getFaqEntry(ctx: ReadContext, slug: string): Promise<FaqView | undefined> {
   const rows = await ctx.db.select().from(faqEntries).where(eq(faqEntries.slug, slug)).limit(1);
   const row = rows[0];
-  if (!row || filterVisible([row], ctx.principal, ctx.surface, ctx.now).length === 0) return undefined;
+  if (!row || !isReleasedContent(row) || filterVisible([row], ctx.principal, ctx.surface, ctx.now).length === 0) return undefined;
   return toFaqView(row, ctx);
 }

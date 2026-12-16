@@ -14,11 +14,11 @@ const MEMBER: Record<LifecycleState, string[]> = {
   TEASER: [],
   SAVE_THE_DATE: [],
   INVITATIONS_OPEN: [],
-  RSVP_OPEN: ['/gifts'],
-  RSVP_CLOSED: ['/gifts'],
-  WEDDING_WEEK: ['/gifts'],
-  WEDDING_DAY: ['/photos', '/gifts'],
-  POST_WEDDING: ['/photos', '/gifts'],
+  RSVP_OPEN: [],
+  RSVP_CLOSED: [],
+  WEDDING_WEEK: [],
+  WEDDING_DAY: ['/photos'],
+  POST_WEDDING: ['/photos'],
   ARCHIVE: ['/photos'],
 };
 /** Every page that says when or where the wedding is, or is a household's own. */
@@ -44,7 +44,7 @@ describe('the account menu', () => {
     fireEvent.click(trigger);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/guests', '/gifts', '/sign-out']);
+    expect(hrefs).toEqual(['/guests', '/sign-out']);
     // Escape closes it and puts focus back on the button.
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -64,7 +64,7 @@ describe('the account menu', () => {
         classNames={CLASSES}
       />,
     );
-    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/guests', '/admin', '/gifts', '/sign-out']);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/guests', '/admin', '/sign-out']);
   });
 
   it.each(LIFECYCLE_STATES)('%s: lists only what a guest can use in that state, with no Your Weekend or Transportation', (state) => {
@@ -87,7 +87,7 @@ describe('the account menu', () => {
     await waitFor(() => expect(screen.getByRole('group', { name: 'Your account' })).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledWith('/api/session', expect.objectContaining({ credentials: 'same-origin', cache: 'no-store' }));
     // A prerendered page has the public navigation, so the RSVP is offered here rather than in it.
-    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/guests', '/rsvp', '/gifts', '/sign-out']);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/guests', '/rsvp', '/sign-out']);
   });
 });
 

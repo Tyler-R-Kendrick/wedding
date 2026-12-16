@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { adminListGiftLinks } from '@/capabilities/admin_gifts';
@@ -50,6 +51,7 @@ export default async function AdminGiftsPage() {
   const data = result.value.data;
   const guest = guestView.ok ? guestView.value.data : null;
 
+  const localWishlist = guest?.links.some((l) => l.origin === 'configured');
   const adminLinks = data.rows;
   const liveWishlist = adminLinks.filter((r) => r.active && !r.placeholder);
   const activeRails = data.rails.filter((r) => r.active);
@@ -57,7 +59,7 @@ export default async function AdminGiftsPage() {
   const setup = giftsSetup({
     state: lifecycle.state,
     listsGifts: (s) => memberNavFor(s).some((i) => i.href === ROUTES.gifts),
-    wishlistLinks: liveWishlist.length,
+    wishlistLinks: liveWishlist.length + (localWishlist ? 1 : 0),
     rails: activeRails.length,
     shownFunds: shownFunds.length,
   });
@@ -84,9 +86,10 @@ export default async function AdminGiftsPage() {
       <section className="gs-status" data-live={setup.live ? '' : undefined} aria-labelledby="gs-status-title">
         <p className="gs-status__eyebrow">{setup.live ? 'Live for guests' : 'Not live for guests yet'}</p>
         <h2 id="gs-status-title" className="gs-status__title">
-          {setup.headline}
+          {GUEST_GIFTS_ENABLED ? setup.headline : 'Private owner preview'}
         </h2>
-        <p className="gs-status__line">{setup.steps.page.summary}</p>
+        <p className="gs-status__line">{GUEST_GIFTS_ENABLED ? setup.steps.page.summary : 'Guests cannot access Gifts, even after RSVPs open. External links are real.'}
+          {localWishlist && ' MyRegistry is connected for local testing only.'}</p>
         <p className="gs-status__actions">
           {setup.next ? (
             <a className="ops-button ops-button-ghost" href={`#${STEP_ANCHOR[setup.next]}`}>
@@ -94,10 +97,10 @@ export default async function AdminGiftsPage() {
             </a>
           ) : null}
           <a className="flow-link" href="#gifts-preview">
-            See what guests see
+            {GUEST_GIFTS_ENABLED ? 'See what guests see' : 'Jump to preview'}
           </a>
           <a className="flow-link" href={ROUTES.gifts} target="_blank" rel="noopener">
-            Open the Gifts page<span aria-hidden="true"> ↗</span>
+            {GUEST_GIFTS_ENABLED ? 'Open the Gifts page' : 'Preview Gifts privately'}<span aria-hidden="true"> ↗</span>
             <span className="sr-only"> (new tab)</span>
           </a>
         </p>
@@ -106,8 +109,8 @@ export default async function AdminGiftsPage() {
       <ol className="gs-steps" role="list">
         <SetupCard n={1} id="gift-wishlist" step="wishlist" next={setup.next} done={setup.steps.wishlist.done} title={STEP_TITLE.wishlist}>
           <p className="gs-copy">
-            The list itself lives on your registry site: Zola, The Knot or Joy. Guests buy there, and the registry keeps track of what has been bought. This site does not
-            copy the list; it sends guests to it, so paste the link your registry gives you.
+            For one wishlist, sync your store registries in MyRegistry first. Under Things to Do, choose Share your registry and copy the guest link.
+            The list appears below your experiences. Saving a link does not launch Gifts. Purchases and availability stay with the stores.
           </p>
           {adminLinks.length ? (
             <RecordList label="Registry links">
@@ -158,7 +161,7 @@ export default async function AdminGiftsPage() {
               })}
             </RecordList>
           ) : (
-            <p className="flow-empty" role="status">No registry linked. Guests read that you have not chosen where to keep a wishlist yet.</p>
+            <p className="flow-empty" role="status">{localWishlist ? 'The private preview uses your local MyRegistry link. No launch link has been saved.' : 'No registry link saved yet.'}</p>
           )}
           <RegistryFlow takenIds={linkIds} variant={setup.next === 'wishlist' ? 'primary' : 'ghost'} label={adminLinks.length ? 'Add another link' : 'Link your registry'} />
         </SetupCard>
@@ -200,7 +203,7 @@ export default async function AdminGiftsPage() {
               <p className="gs-copy">Guests pick one of these, then how to send it. Venmo’s note carries the fund’s name, so you can tell a honeymoon gift from a house gift.</p>
               {!activeRails.length ? (
                 <p className="gs-blocked" role="note">
-                  <strong>Hidden from guests until you add a way to give.</strong> A list of things to give toward, with no way to give, would be a dead end, so the Gifts page leaves these out until you add a way to give.
+                  <strong>Contributions are unavailable.</strong> Add a way to give to test payment links.
                 </p>
               ) : null}
               <RecordList label="Funds">
@@ -249,10 +252,10 @@ export default async function AdminGiftsPage() {
       <section id="gifts-preview" className="gs-preview" aria-labelledby="gifts-preview-title">
         <div className="gs-preview__head">
           <h2 id="gifts-preview-title" className="gs-section-title">
-            What guests see
+            {GUEST_GIFTS_ENABLED ? 'What guests see' : 'Private preview'}
           </h2>
           <p className="con-note">
-            The Gifts page, built from the same data and pieces guests get, in the console’s plain styling. The real page wears your chosen design.{' '}
+            This preview uses the console styling. Open the Gifts page above to see your wedding theme.{' '}
             {guest?.rails.some((r) => RAILS[r.rail].personal) ? 'You see Zelle and check details here; guests see them only once they have opened the site from their invitation.' : ''}
           </p>
         </div>
@@ -261,12 +264,6 @@ export default async function AdminGiftsPage() {
             <p className="gs-preview__eyebrow">{guest.copy.eyebrow}</p>
             <p className="gs-preview__title">{guest.copy.title}</p>
             <p className="measure">{guest.copy.lede}</p>
-            <h3 className="gs-preview__h">{guest.copy.registryHeading}</h3>
-            {guest.links.filter((l) => l.kind === 'registry').length ? (
-              guest.links.filter((l) => l.kind === 'registry').map((l) => <GiftLinkCard key={l.id} link={l} />)
-            ) : (
-              <p className="gs-preview__gap">Guests read: “Sara + Tyler are still writing this: {guest.copy.registryPending}.”</p>
-            )}
             <h3 className="gs-preview__h">{guest.copy.adventureHeading}</h3>
             {guest.funds.length ? <GiftFunds data={guest} /> : null}
             {guest.links
@@ -277,6 +274,12 @@ export default async function AdminGiftsPage() {
             {!guest.funds.length && !guest.links.some((l) => l.kind === 'adventure-fund') ? (
               <p className="gs-preview__gap">Guests read: “Sara + Tyler are still writing this: {guest.copy.adventurePending}.”</p>
             ) : null}
+            <h3 className="gs-preview__h">{guest.copy.registryHeading}</h3>
+            {guest.links.filter((l) => l.kind === 'registry').length ? (
+              guest.links.filter((l) => l.kind === 'registry').map((l) => <GiftLinkCard preview={GUEST_GIFTS_ENABLED} key={l.id} link={l} />)
+            ) : (
+              <p className="gs-preview__gap">Guests read: “Sara + Tyler are still writing this: {guest.copy.registryPending}.”</p>
+            )}
           </div>
         ) : (
           <Note>The guest view could not be built: {guestView.ok ? '' : guestView.error.message}</Note>
@@ -286,9 +289,9 @@ export default async function AdminGiftsPage() {
       <details className="flow-details">
         <summary>Technical details</summary>
         <div className="flow-details__body">
-          <Note>What the Gifts capability returns to guests, and every saved row including hidden ones. For troubleshooting; nothing here needs changing by hand.</Note>
+          <Note>Saved configuration, including hidden rows. Local preview links are separate. For troubleshooting; nothing here needs changing by hand.</Note>
           <DataTable
-            caption="Links guests are given"
+            caption="Saved links"
             empty={data.effective.length ? null : 'None: no active registry links are saved.'}
             head={
               <tr>

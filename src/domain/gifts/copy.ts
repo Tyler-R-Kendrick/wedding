@@ -6,12 +6,12 @@
 export const GIFTS_COPY = {
   eyebrow: 'Gifts',
   title: 'Help us with our next adventures',
-  lede: 'Having you with us in Chicago is the gift. If you would like to give something more, here is where to find our wishlist and a way to send us on our next adventure.',
+  lede: 'Having you with us in Chicago is the gift. If you’d like to give something more, we’d especially love your help with the experiences and plans we’ll share.',
   registryHeading: 'Our wishlist',
-  registryIntro: 'A conventional list of things for our home, kept with a registry provider.',
+  registryIntro: 'Prefer to give us something to unwrap? Here are a few things we’d love for our home.',
   adventureHeading: 'Our next adventures',
   adventureIntro: 'Experiences, trips and gift cards, gathered with a provider so that everything stays simple and secure.',
-  handoffNote: 'Each link opens the provider’s own site in a new tab. Anything you choose there is handled by them; we never see payment details.',
+  handoffNote: 'You’ll finish your gift with the store, your bank or your payment app. Our website never handles payment details.',
   placeholderNote: 'the real links, once the registry is chosen',
   /**
    * Shown in place of a card when a section has no configured links. The couple have not chosen a
@@ -25,12 +25,12 @@ export const GIFTS_COPY = {
    * Gifts of money (ADR-0013). Each goes straight to the couple's own account on a network the guest
    * already uses; the site is not in the path of the money, so it cannot charge a fee or hold it.
    */
-  fundsIntro: 'If you would like to give toward something, pick what it is for and send it however suits you. It goes from your account to ours. This site never touches it, holds it, or takes a cut.',
+  fundsIntro: 'Choose what you’d like to help with. You can give any amount directly to us, and we’ll put it toward the gift you choose.',
   waysHeading: 'Ways to send it',
   waysIntro: 'Paying from a bank account or an app balance is free on every one of these. Paying by card can cost you a fee on some of them, and each says so below.',
   needsInvitation: 'Open this page from your invitation link to see where to send it.',
   confirmName: 'Check that the name reads',
-  venmoPrivacy: 'Venmo shows payments to your friends unless you choose Private before you send.',
+  venmoPrivacy: 'Choose Private in Venmo to keep your gift and note between us.',
   /** With nothing to click yet, the one thing a guest can do here is reach us. */
   askIntro: 'In the meantime, if you would like to give something and cannot wait for us to decide,',
   askLabel: 'ask us',

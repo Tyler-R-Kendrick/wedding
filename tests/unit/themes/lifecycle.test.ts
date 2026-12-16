@@ -68,11 +68,11 @@ describe('navigation by lifecycle state', () => {
     TEASER: [],
     SAVE_THE_DATE: [],
     INVITATIONS_OPEN: [],
-    RSVP_OPEN: ['/rsvp', '/gifts'],
-    RSVP_CLOSED: ['/gifts'],
-    WEDDING_WEEK: ['/gifts'],
-    WEDDING_DAY: ['/photos', '/gifts'],
-    POST_WEDDING: ['/photos', '/gifts'],
+    RSVP_OPEN: ['/rsvp'],
+    RSVP_CLOSED: [],
+    WEDDING_WEEK: [],
+    WEDDING_DAY: ['/photos'],
+    POST_WEDDING: ['/photos'],
     ARCHIVE: ['/photos'],
   };
 
@@ -138,8 +138,8 @@ describe('navigation by lifecycle state', () => {
       for (const href of MEMBER[state]) expect(shown, `${state}: ${href}`).not.toContain(href);
     }
     const labels = (state: LifecycleState) => memberNavFor(state).map((i) => i.label);
-    expect(labels('RSVP_OPEN')).toEqual(['RSVP', 'Gifts']);
-    expect(labels('WEDDING_DAY')).toEqual(['Photos & Video', 'Gifts']);
+    expect(labels('RSVP_OPEN')).toEqual(['RSVP']);
+    expect(labels('WEDDING_DAY')).toEqual(['Photos & Video']);
     expect(labels('ARCHIVE')).toEqual(['Photos & Video']);
     // No "Your Weekend" and no "Transportation" in any state, and no photos before the day.
     for (const state of LIFECYCLE_STATES) {

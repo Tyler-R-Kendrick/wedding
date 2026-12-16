@@ -1,3 +1,5 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
+import { previewWishlist } from '@/domain/gifts/preview';
 import { z } from 'zod';
 import { defineCapability } from '@/contracts/capability';
 import { CapabilityError } from '@/contracts/errors';
@@ -25,18 +27,20 @@ export const openGiftLink = defineCapability<z.infer<typeof input>, z.infer<type
     'Use it only when the guest asks to go to the registry. It records the handoff; it never buys, reserves, or confirms anything.',
   kind: 'external',
   // Signed in only: the registry and the photos live behind the account menu, and so does their data.
-  auth: 'guest',
-  requires: [],
+  auth: GUEST_GIFTS_ENABLED ? 'guest' : 'admin',
+  requires: GUEST_GIFTS_ENABLED ? [] : ['admin_content'],
   confirmation: 'inline',
   idempotent: false,
   annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: true },
-  exposure: { ui: true, ai: true, webmcp: true },
+  exposure: { ui: true, ai: GUEST_GIFTS_ENABLED, webmcp: GUEST_GIFTS_ENABLED },
   input,
   output,
   maxOutputChars: 2_000,
   async handler(ctx, { linkId }) {
     const { db, providers } = appServices(ctx);
     const links = await listGiftLinks(db, { registry: providers('registry'), cashFund: providers('cash-fund') });
+    const preview = previewWishlist(ctx.principal);
+    if (preview) links.unshift(preview);
     const link = links.find((l) => l.id === linkId);
     if (!link) return err(new CapabilityError('not_found', 'That gift link is not available.'));
     const externalActionId = await recordExternalAction(db, ctx.audit, {

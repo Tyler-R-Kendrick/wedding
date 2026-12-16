@@ -100,6 +100,15 @@ describe('gift links: an edit keeps what it leaves out', () => {
     expect((await linkRow(id)).verifiedAt).toEqual(new Date('2026-01-01T00:00:00Z'));
   });
 
+  it('rejects private MyRegistry member pages during setup and direct saves', async () => {
+    for (const url of ['https://myregistry.com/Members/', 'https://www.myregistry.com/members/SyncRegistries/v2/US/']) {
+      const check = await run(adminCheckGiftSetup, { kind: 'link', url });
+      expect(!check.ok && check.error.message).toMatch(/private MyRegistry dashboard/);
+      const save = await run(adminUpsertGiftLink, { id: 'private-registry', kind: 'registry', label: 'Wishlist', url, confirmed: true });
+      expect(!save.ok && save.error.code).toBe('validation');
+    }
+  });
+
   it('refuses a registry site’s home page on save, not only in the check step', async () => {
     for (const url of ['https://www.zola.com/', 'https://www.theknot.com', 'https://withjoy.com/?ref=share']) {
       const r = await run(adminUpsertGiftLink, { id: 'edit-home', kind: 'registry', label: 'Home', url });

@@ -13,7 +13,7 @@ import { BASE_URL, IDS, principalHeaders } from './helpers/principal';
  * foreign key to `guests` as of this level, so a synthetic id is refused by the database rather than
  * by the guard under test.
  */
-const PARTNER_HOSTS = /(^|\.)(uber\.com|zola\.com|theknot\.com|withjoy\.com|google\.com|apple\.com|opentable\.com|resy\.com|chicagoathletichotel\.com|hyatt\.com)$/;
+const PARTNER_HOSTS = /(^|\.)(myregistry\.com|uber\.com|zola\.com|theknot\.com|withjoy\.com|google\.com|apple\.com|opentable\.com|resy\.com|chicagoathletichotel\.com|hyatt\.com)$/;
 
 const apiAs = (name: 'A1' | 'A2' | 'admin') => ({ ...principalHeaders(name), origin: BASE_URL, 'sec-fetch-site': 'same-origin', 'content-type': 'application/json' });
 
@@ -39,11 +39,14 @@ test.describe('gifts', () => {
     // Signed out, the registry is a door to sign in; it is behind the account menu.
     await page.goto('/gifts');
     await expect(page).toHaveURL(/\/sign-in\?next=%2Fgifts$/);
-    // Gifts open with the RSVP. Before then the address sends a guest to their dashboard.
+    // Even an open lifecycle never grants access to a private registry.
     await page.setExtraHTTPHeaders(principalHeaders('A1'));
     await page.goto('/gifts');
     await expect(page).toHaveURL(/\/guests$/);
     await page.setExtraHTTPHeaders(principalHeaders('A1', undefined, undefined, 'RSVP_OPEN'));
+    await page.goto('/gifts?preview=RSVP_OPEN');
+    await expect(page).toHaveURL(/\/guests$/);
+    await page.setExtraHTTPHeaders(principalHeaders('admin'));
     await page.goto('/gifts');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Help us with our next adventures');
     const card = page.locator('article[data-handoff-provider="theknot"]');
@@ -57,10 +60,8 @@ test.describe('gifts', () => {
       expect(href.startsWith('https://')).toBe(true);
     }
 
-    // The unconfigured kind names no company and offers no destination — it is a labelled
-    // placeholder saying the couple are still deciding.
     const adventures = page.locator('#gifts-adventures');
-    await expect(adventures.locator('[data-placeholder="true"]')).toHaveCount(1);
+    await expect(adventures.locator('[data-gift-fund="honeymoon"]')).toContainText('Preview only');
     await expect(adventures.locator('article[data-handoff-provider]')).toHaveCount(0);
 
     const text = await page.locator('main').innerText();
@@ -206,7 +207,7 @@ test('admin gifts: the registry flow checks each step, keeps its draft over a re
   await page.goto('/admin/gifts');
   // Funds say what guests actually get: no way to give, so no funds, whatever the table held.
   await expect(page.locator('[data-gift-fund-id="honeymoon"]')).toContainText('waiting on a way to give');
-  await expect(page.locator('#gifts-preview')).toContainText('What guests see');
+  await expect(page.locator('#gifts-preview')).toContainText('Private preview');
 
   // Other specs on this server may already have linked a registry, which turns the button into "Add another link".
   const start = page.getByRole('button', { name: /^(Continue: )?(Link your registry|Add another link)$/i });

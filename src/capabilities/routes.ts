@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 /**
  * Internal route allowlist for `navigate_to`. Mirrors docs/design/brief.md section 5.
  * Feature swarms append their routes here (append-only).
@@ -8,7 +9,7 @@ export const INTERNAL_ROUTES = [
   '/our-adventures',
   '/our-venue',
   '/transportation',
-  '/gifts',
+  ...(GUEST_GIFTS_ENABLED ? ['/gifts'] as const : []),
   '/photos',
   '/guests',
   '/guests/travel',

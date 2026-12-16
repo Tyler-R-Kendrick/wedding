@@ -3,7 +3,7 @@ import adventureSlugRedirects from './src/content/adventure-slug-redirects.json'
 import { REDIRECTS } from './src/lib/site-redirects';
 import { rightsHeaders } from './src/lib/rights';
 import { deployedPostHog } from './src/lib/observe/site-project';
-import { securityHeaders, stageFramingHeaders } from './src/lib/security-headers';
+import { contentSecurityPolicy, securityHeaders, stageFramingHeaders } from './src/lib/security-headers';
 import { STAGE_OR_HUB_HOST_VALUE, stageHeaders, stageRewrites } from './src/lib/stage-hosting';
 import { DEFAULT_THEME } from './src/themes/registry';
 import { STATIC_PUBLIC_ROUTES, STATIC_UNLESS, staticTreePath } from './src/themes/routes';
@@ -105,6 +105,8 @@ const nextConfig: NextConfig = {
     // security headers do not, so the two sets never override each other.
     return [
       { source: '/((?!api/dev/storage/|api/uploads/).*)', headers: securityHeaders(headerOptions) },
+      { source: '/gifts', headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy(headerOptions, { registry: true }) }] },
+      { source: '/admin/gifts', headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy(headerOptions, { registry: true }) }] },
       ...rightsHeaders(),
       ...stageHeaders(stageFramingHeaders(headerOptions)),
       // Files under public/. Next's default for them is `max-age=0`: a returning guest's browser

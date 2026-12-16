@@ -137,7 +137,7 @@ describe('signed-in navigation centres on the guest portal', () => {
     expect(nav.primary.map((i) => i.href)).toEqual([GUEST_PORTAL.root, GUEST_PORTAL.travel, '/our-venue', GUEST_PORTAL.askUs, '/rsvp']);
     expect(nav.primary.map((i) => i.label)).toEqual(['Home', 'Your Trip', 'Venue', 'Ask Us', 'RSVP']);
     expect(nav.more).toEqual([]);
-    expect(nav.member?.map((i) => i.href)).toEqual(['/gifts']);
+    expect(nav.member?.map((i) => i.href)).toEqual([]);
   });
 
   it('keeps the public masthead for signed-out readers: no portal, no venue, no old address', () => {

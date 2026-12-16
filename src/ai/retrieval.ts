@@ -1,3 +1,4 @@
+import { isReleasedContent } from '@/domain/gifts/release';
 import { desc } from 'drizzle-orm';
 import type { Citation } from '@/contracts/provenance';
 import type { Db } from '@/db/client';
@@ -64,7 +65,7 @@ function citationsFor(results: readonly SearchResult[], byId: ReadonlyMap<string
 }
 
 export async function retrieveStatic(ctx: ReadContext, query: string, limit: number): Promise<RetrievalResult> {
-  const rows = await ctx.db.select().from(knowledgeRecords);
+  const rows = (await ctx.db.select().from(knowledgeRecords)).filter(isReleasedContent);
   const visible = filterVisible(rows, ctx.principal, ctx.surface, ctx.now);
   const byId = new Map(visible.map((r) => [r.id, r]));
   const results = rankRecords(visible, query, ctx.now, limit);
@@ -93,7 +94,7 @@ async function ensureIndexed(db: Db, rows: readonly KnowledgeRecordRow[]): Promi
 }
 
 export async function retrieveHybrid(ctx: ReadContext, query: string, limit: number): Promise<RetrievalResult> {
-  const rows = await ctx.db.select().from(knowledgeRecords);
+  const rows = (await ctx.db.select().from(knowledgeRecords)).filter(isReleasedContent);
   const visible = filterVisible(rows, ctx.principal, ctx.surface, ctx.now);
   const byId = new Map(visible.map((r) => [r.id, r]));
   const results = rankRecords(visible, query, ctx.now, limit);

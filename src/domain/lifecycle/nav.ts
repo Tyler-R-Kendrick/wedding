@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import { navLabel, page as sitemapPage } from '@wedding/sitemap';
 import type { LifecycleState } from '@/contracts/lifecycle';
 import { isBuiltRoute } from '@/domain/routes';
@@ -111,7 +112,7 @@ export interface NavOptions {
 
 /** The account menu's pages for a state, whoever is reading; the shells show them only once signed in. */
 export function memberNavFor(state: LifecycleState): NavItem[] {
-  return MEMBER_BY_STATE[state].filter((k) => isBuiltRoute(PAGES[k].href)).map((k) => ({ ...PAGES[k] }));
+  return MEMBER_BY_STATE[state].filter((k) => (k !== 'gifts' || GUEST_GIFTS_ENABLED) && isBuiltRoute(PAGES[k].href)).map((k) => ({ ...PAGES[k] }));
 }
 
 function stickyForState(state: LifecycleState, opts: NavOptions): NavItem[] {

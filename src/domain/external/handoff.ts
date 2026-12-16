@@ -7,6 +7,7 @@ import { assertAllowedRedirect } from '@/lib/redirects';
 export const PROVIDER_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   uber: 'Uber',
   'uber-vouchers': 'Uber',
+  myregistry: 'MyRegistry',
   zola: 'Zola',
   theknot: 'The Knot',
   withjoy: 'Joy',
@@ -24,6 +25,7 @@ export const PROVIDER_DISPLAY_NAMES: Readonly<Record<string, string>> = {
 
 const HOST_NAMES: readonly [RegExp, string][] = [
   [/(^|\.)uber\.com$/, 'Uber'],
+  [/^(?:www\.)?myregistry\.com$/, 'MyRegistry'],
   [/(^|\.)zola\.com$/, 'Zola'],
   [/(^|\.)theknot\.com$/, 'The Knot'],
   [/(^|\.)withjoy\.com$/, 'Joy'],

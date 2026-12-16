@@ -33,8 +33,14 @@ export function FundFlow({ fund, takenIds, nextSort, label, variant = 'primary',
       fields: ['title', 'description'],
       render: (ctx) => (
         <>
-          <TextField ctx={ctx} name="title" label="What it is for" hint="For example: “Our honeymoon”." />
-          <TextField ctx={ctx} name="description" label="One line about it" optional hint="For example: “Toward the first trip of our married life.”" />
+          {!fund && !ctx.values.title && !ctx.values.description ? (
+            <div className="flex flex-wrap gap-3">
+              <button type="button" className="btn btn--secondary" onClick={() => ctx.set({ title: 'Dinner on our honeymoon', description: 'Treat us to a night out together on our first trip as newlyweds.' })}>Start with an experience</button>
+              <button type="button" className="btn btn--secondary" onClick={() => ctx.set({ title: 'Our first dining table', description: 'Help us choose a table for our home. We’ll put your gift toward buying it together.' })}>Start with a specific gift</button>
+            </div>
+          ) : null}
+          <TextField ctx={ctx} name="title" label="What it is for" hint="Try “Dinner on our honeymoon” or “Our first dining table”." />
+          <TextField ctx={ctx} name="description" label="One line about it" optional hint="For a specific gift, explain that you’ll buy it together. For example, “Help us choose a table for our first home.”" />
         </>
       ),
       ready: (v) => v.title.trim().length > 0,

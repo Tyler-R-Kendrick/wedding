@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import { asc, eq } from 'drizzle-orm';
 import { hasEntitlement, type Principal, type PrincipalRef } from '@/contracts/principal';
 import type { Db } from '@/db/client';
@@ -21,10 +22,10 @@ export interface DefaultFund {
 }
 
 export const DEFAULT_GIFT_FUNDS: readonly DefaultFund[] = [
-  { id: 'honeymoon', title: 'Our honeymoon', description: 'Toward the first trip of our married life.' },
-  { id: 'home', title: 'Our home', description: 'Toward a house of our own.' },
+  { id: 'honeymoon', title: 'Our honeymoon', description: 'Treat us to dinner for two or a day of exploring on our first trip as newlyweds.' },
+  { id: 'home', title: 'Our home', description: 'Help us save for a place of our own to welcome friends and family.' },
   { id: 'adoption', title: 'Growing our family', description: 'Toward adoption, and the family we hope to grow.' },
-  { id: 'next-adventures', title: 'Our next adventures', description: 'Wherever it helps most: trips, date nights, and the things we have not thought of yet.' },
+  { id: 'next-adventures', title: 'Our next adventures', description: 'Help us plan a weekend away together after the wedding.' },
 ];
 
 export interface GiftFundEntry {
@@ -192,7 +193,8 @@ export async function listGiftFunds(db: Db, principal: Principal): Promise<GiftF
     const parsed = parseRailHandle(r.rail, r.handle);
     return parsed.ok ? [{ ...r, handle: parsed.handle }] : [];
   });
-  if (!railRows.length) return { funds: [], rails: [] };
+  // Show the owners their fund cards before payment setup, without inventing a recipient.
+  if (!railRows.length && (GUEST_GIFTS_ENABLED || principal.kind !== 'admin' || !principal.roles.has('owner'))) return { funds: [], rails: [] };
   const personal = seesPersonal(principal);
   const rails: GiftRailView[] = railRows.map((r) => {
     const spec = RAILS[r.rail];

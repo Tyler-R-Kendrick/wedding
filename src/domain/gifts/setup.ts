@@ -16,6 +16,7 @@ import { STATE_IN_SENTENCE } from '@/domain/lifecycle/words';
 
 /** Registry providers the site recognises by host. Anything else on the allowlist is `custom`. */
 export const REGISTRY_PROVIDERS = [
+  { id: 'myregistry', name: 'MyRegistry', host: 'myregistry.com' },
   { id: 'zola', name: 'Zola', host: 'zola.com' },
   { id: 'theknot', name: 'The Knot', host: 'theknot.com' },
   { id: 'withjoy', name: 'Joy', host: 'withjoy.com' },
@@ -46,7 +47,7 @@ export function detectRegistryProvider(raw: string): DetectedRegistry {
       ok: false,
       message:
         allowed.error.code === 'validation'
-          ? 'That is not a web address. Copy the link from your registry’s “share” button and paste it here.'
+          ? allowed.error.message
           : `Guests can only be sent to registries the site trusts: ${known.slice(0, -1).join(', ')} or ${known[known.length - 1]}. That link is not on one of them.`,
     };
   }

@@ -20,7 +20,7 @@ describe('the way into a session is in every shell, in every state', () => {
     expect(allItems(nav).filter((i) => i.href === '/sign-in')).toHaveLength(1);
     // RSVP is in the primary navigation while replies are open, so the menu holds what is left.
     expect(nav.primary.map((i) => i.href)).toContain('/rsvp');
-    expect(nav.member?.map((i) => i.href)).toEqual(['/gifts']);
+    expect(nav.member?.map((i) => i.href)).toEqual([]);
     // A prerendered page does not know, and says so by leaving it unset.
     expect('signedIn' in navFor('RSVP_OPEN')).toBe(false);
     expect(SIGN_OUT.href).toBe('/sign-out');

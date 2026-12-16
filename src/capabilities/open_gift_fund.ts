@@ -1,3 +1,4 @@
+import { GUEST_GIFTS_ENABLED } from '@/domain/gifts/release';
 import { z } from 'zod';
 import { defineCapability } from '@/contracts/capability';
 import { CapabilityError } from '@/contracts/errors';
@@ -27,12 +28,12 @@ export const openGiftFund = defineCapability<z.infer<typeof input>, z.infer<type
     'Use it only when the guest asks to send a gift that way. It records the handoff; it never sends, confirms, or suggests an amount.',
   kind: 'external',
   // Signed in only: the registry and the photos live behind the account menu, and so does their data.
-  auth: 'guest',
-  requires: [],
+  auth: GUEST_GIFTS_ENABLED ? 'guest' : 'admin',
+  requires: GUEST_GIFTS_ENABLED ? [] : ['admin_content'],
   confirmation: 'inline',
   idempotent: false,
   annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: true },
-  exposure: { ui: true, ai: true, webmcp: true },
+  exposure: { ui: true, ai: GUEST_GIFTS_ENABLED, webmcp: GUEST_GIFTS_ENABLED },
   input,
   output,
   maxOutputChars: 2_000,

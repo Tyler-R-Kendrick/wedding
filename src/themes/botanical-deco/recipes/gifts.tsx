@@ -9,17 +9,6 @@ import { kit } from '../kit';
 const { Shell, Section, SectionHeading, Prose, Placeholder, Link, content } = kit;
 const { PageHead } = content;
 
-/**
- * Gifts, Botanical Hour.
- *
- * Same information architecture as Conservatory by design — registry, then the adventure fund, then
- * the note about how hand-offs work — because a guest comparing designs should find the page, not
- * learn a new one. What differs is the kit and the grounds: plaques and alternating plates here,
- * pressed cards on one washed sheet there.
- *
- * The page takes no numbered sections: those are reserved for the five acts of the wedding day, and
- * a registry is not one of them.
- */
 export const BotanicalGiftsPage: ContentRecipe<GiftsProps> = ({ data, frame }) => {
   const registry = data.links.filter((l) => l.kind === 'registry');
   const adventures = data.links.filter((l) => l.kind === 'adventure-fund');
@@ -35,7 +24,29 @@ export const BotanicalGiftsPage: ContentRecipe<GiftsProps> = ({ data, frame }) =
       <HandoffClickRecorder />
       <PageHead eyebrow={data.copy.eyebrow} title={data.copy.title} lede={data.copy.lede} />
 
-      <Section id="gifts-registry" labelledBy="gifts-registry-title" layout="split">
+      <Section id="gifts-adventures" labelledBy="gifts-adventures-title" layout="split">
+        <SectionHeading level={2} id="gifts-adventures-title" title={data.copy.adventureHeading} />
+        {funds ? (
+          <Prose>
+            <GiftFunds data={data} />
+          </Prose>
+        ) : null}
+        {adventures.length ? (
+          <Prose>
+            <p>{data.copy.adventureIntro}</p>
+          </Prose>
+        ) : null}
+        {adventures.length ? <Prose>{adventures.map((l) => <GiftLinkCard key={l.id} link={l} />)}</Prose> : null}
+        {!adventures.length && !funds ? (
+          <Prose>
+            <p>
+              <Placeholder block todo={data.copy.adventurePending} />
+            </p>
+          </Prose>
+        ) : null}
+      </Section>
+
+      <Section ground="alt" id="gifts-registry" labelledBy="gifts-registry-title" layout="split">
         <SectionHeading level={2} id="gifts-registry-title" title={data.copy.registryHeading} />
         {/* The intro describes a list that is kept with a provider. Until one exists it is a claim the
             site has no right to make — and it used to render directly above the placeholder saying
@@ -58,28 +69,6 @@ export const BotanicalGiftsPage: ContentRecipe<GiftsProps> = ({ data, frame }) =
             </p>
           </Prose>
         )}
-      </Section>
-
-      <Section id="gifts-adventures" ground="alt" labelledBy="gifts-adventures-title" layout="split">
-        <SectionHeading level={2} id="gifts-adventures-title" title={data.copy.adventureHeading} />
-        {funds ? (
-          <Prose>
-            <GiftFunds data={data} />
-          </Prose>
-        ) : null}
-        {adventures.length ? (
-          <Prose>
-            <p>{data.copy.adventureIntro}</p>
-          </Prose>
-        ) : null}
-        {adventures.length ? <Prose>{adventures.map((l) => <GiftLinkCard key={l.id} link={l} />)}</Prose> : null}
-        {!adventures.length && !funds ? (
-          <Prose>
-            <p>
-              <Placeholder block todo={data.copy.adventurePending} />
-            </p>
-          </Prose>
-        ) : null}
       </Section>
 
       <Section id="gifts-note">

@@ -294,7 +294,7 @@ test.describe('guest portal navigation', () => {
       const order = ['RSVP_OPEN', 'WEDDING_DAY', 'POST_WEDDING'];
       for (const [path, opens] of Object.entries(CLOSED)) {
         await then.goto(path);
-        if (order.indexOf(opens) <= order.indexOf(state)) await expect(then, `${path} in ${state}`).toHaveURL(new RegExp(`${path}$`));
+        if (path !== '/gifts' && order.indexOf(opens) <= order.indexOf(state)) await expect(then, `${path} in ${state}`).toHaveURL(new RegExp(`${path}$`));
         else await expect(then, `${path} in ${state}`).toHaveURL(/\/guests$/);
       }
       await ctx.close();
@@ -341,7 +341,7 @@ test.describe('guest portal navigation', () => {
     // The account menu holds the portal, then only what a guest can use in this state (the RSVP
     // and gifts once replies open, photos from the day), then the way out. "Your Weekend" and
     // "Transportation" are not pages any more, and are never listed.
-    const ACCOUNT = ['/guests', '/rsvp', '/gifts', '/photos', '/sign-out'];
+    const ACCOUNT = ['/guests', '/rsvp', '/photos', '/sign-out'];
     let hrefs = await accountMenuHrefs(page);
     expect(hrefs[0]).toBe('/guests');
     expect(hrefs.at(-1)).toBe('/sign-out');

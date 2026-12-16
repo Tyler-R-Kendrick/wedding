@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ConfirmationCard } from '@/components/handoff/ConfirmationCard';
 import { ExternalHandoffCard } from '@/components/handoff/ExternalHandoffCard';
@@ -108,6 +108,18 @@ describe('handoff cards', () => {
     expect(document.querySelectorAll('input')).toHaveLength(0); // never a checkout form
   });
 
+  it('asks before loading a confirmed MyRegistry list and always offers a direct link', () => {
+    const url = 'https://www.myregistry.com/wedding-registry/example';
+    const link = { ...handoff, url, host: 'www.myregistry.com', provider: 'myregistry', label: 'Our list', id: 'r', kind: 'registry' as const, note: null, placeholder: false, origin: 'admin' as const, verifiedAt: '2026-01-01T00:00:00Z' };
+    render(<GiftsPageRecipe data={{ copy: GIFTS_COPY, statement: '', links: [link], funds: [], rails: [] }} />);
+    expect(document.querySelector('iframe')).toBeNull();
+    expect(screen.getByRole('link', { name: /Open MyRegistry/ }).getAttribute('href')).toBe(url);
+    fireEvent.click(screen.getByRole('button', { name: 'Browse our wishlist' }));
+    expect(document.querySelector('iframe')?.src).toBe(url);
+    fireEvent.click(screen.getByRole('button', { name: 'Close wishlist' }));
+    expect(document.querySelector('iframe')).toBeNull();
+  });
+
   it('gifts of money: one button per app on each fund, fees said plainly, personal details gated', () => {
     const venmo = (fund: string) => ({ rail: 'venmo' as const, provider: 'venmo', providerDisplayName: 'Venmo', label: 'Give with Venmo', url: `https://venmo.com/Sara-Tyler?txn=pay&note=${encodeURIComponent(fund)}`, host: 'venmo.com', opensNewTab: true, disclosure: 'This opens Venmo.' });
     const source = { url: 'https://venmo.com/resources/our-fees/', verifiedAt: '2026-09-22' };
@@ -128,17 +140,23 @@ describe('handoff cards', () => {
         }}
       />,
     );
-    const buttons = screen.getAllByRole('link', { name: /Give with Venmo/ });
+    expect(document.querySelector('details[open]')).toBeNull();
+    const sections = [...document.querySelectorAll('section')];
+    expect(sections[0]?.querySelector('[data-gift-funds]')).toBeTruthy();
+    const panels = document.querySelectorAll('summary');
+    fireEvent.click(panels[0]!);
+    expect(panels[0]?.parentElement?.hasAttribute('open')).toBe(true);
+    const buttons = document.querySelectorAll<HTMLAnchorElement>('[data-record-capability="open_gift_fund"]');
     expect(buttons).toHaveLength(2);
     // Same visible label on every fund, so the accessible name carries which fund it is for.
     expect(buttons[0]!.textContent).toContain('toward Our honeymoon');
     expect(buttons[1]!.getAttribute('href')).toContain('note=Our%20home');
     expect(buttons[0]!.getAttribute('rel')).toContain('noopener');
     expect(buttons[0]!.dataset.recordCapability).toBe('open_gift_fund');
-    expect(screen.getByRole('heading', { name: 'Ways to send it' })).toBeTruthy();
-    expect(screen.getByText(GIFTS_COPY.needsInvitation)).toBeTruthy();
-    expect(screen.getByText(/Venmo adds 3%/)).toBeTruthy();
-    expect(screen.getAllByText(/Prefer Zelle\?/)).toHaveLength(2);
+    expect(screen.getAllByRole('heading', { name: 'Ways to send it' })).toHaveLength(2);
+    expect(screen.getAllByText(GIFTS_COPY.needsInvitation)).toHaveLength(2);
+    expect(screen.getAllByText(/Venmo adds 3%/)).toHaveLength(2);
+    expect(screen.getByText(/include “Our honeymoon”/)).toBeTruthy();
     // With a way to give, the "still to come" note for this section is gone.
     expect(document.body.textContent).not.toContain(GIFTS_COPY.adventurePending);
     const text = document.body.textContent ?? '';
