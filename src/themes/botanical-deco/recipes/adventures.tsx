@@ -4,7 +4,7 @@ import { ROUTES } from '@/domain/routes';
 import type { AdventuresProps, ContentRecipe } from '@/themes/content-types';
 import { CONTENT_COPY, adventureChips } from '@/themes/shared/content';
 import { PreviewBanner } from '@/themes/shared/PreviewBanner';
-import { photoSrcSet } from '@/themes/shared/photos';
+import { AdventurePhotoImage } from '@/components/adventures/AdventurePhotoImage';
 import type { PageFrame } from '@/themes/types';
 import { kit } from '../kit';
 import { AdventureAtlas, type AtlasPin } from '../kit/AdventureAtlas';
@@ -148,8 +148,7 @@ function Postcard({ card, number }: { card: AdventureCard; number: string }) {
       </div>
       {card.cover ? (
         <figure className="bd-postcard__photo">
-          {/* eslint-disable-next-line @next/next/no-img-element -- couple-supplied photo of unknown size; the kit draws every photo with <img> */}
-          <img className="bd-postcard__img" src={card.cover.src} srcSet={photoSrcSet(card.cover.src)} sizes="(min-width: 1000px) 22rem, 92vw" alt={card.cover.alt} loading="lazy" decoding="async" />
+          <AdventurePhotoImage className="bd-postcard__img" src={card.cover.src} sizes="(min-width: 1000px) 22rem, 92vw" alt={card.cover.alt} />
           {card.cover.caption ? <figcaption>{card.cover.caption}</figcaption> : null}
         </figure>
       ) : null}

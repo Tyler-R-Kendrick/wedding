@@ -7,6 +7,8 @@ import { adventureMemorySeedSchema, crossReferenceProblems, editableSchemas, isP
 import { BRIEF_SOURCE_ID } from '@/db/seed/sources';
 import { SOURCE_KEYS } from '@/content/sources';
 
+import renditions from '@/content/adventure-renditions.json';
+
 const seed = loadContentSeed();
 
 describe('content seed (facts from docs/design/brief.md only)', () => {
@@ -71,8 +73,8 @@ describe('content seed (facts from docs/design/brief.md only)', () => {
   });
 
   it('memories only the brief knows stay private drafts with placeholder copy; Starved Rock is public', () => {
-    const briefOnly = seed.adventures.filter((a) => a.editedBy === 'seed:brief-2026-09-04' && !a.media.length);
-    expect(briefOnly.length).toBeGreaterThan(0);
+    const briefOnly = seed.adventures.filter((a) => a.editedBy === 'seed:brief-2026-09-04' && a.slug !== 'starved-rock');
+    expect(briefOnly).toHaveLength(7);
     for (const a of briefOnly) {
       expect(a.placeholder, a.slug).toBe(true);
       expect(a.visibility, a.slug).toBe('private-draft');
@@ -96,13 +98,17 @@ describe('content seed (facts from docs/design/brief.md only)', () => {
     for (const m of manifest.photos) {
       const a = bySlug.get(m.adventure)!;
       expect(a, m.adventure).toBeDefined();
-      expect(a.media.some((x) => (m.file ? x.src === `/assets/photos/adventures/${m.file}` : !x.src)), a.slug).toBe(true);
       const src = m.file ? `/assets/photos/adventures/${m.file}` : undefined;
       const pending = m.consent.startsWith('pending');
       if (pending) {
         // Anyone else in the frame agrees first (docs/ops/asset-licensing.md section 4): until then the
         // photo is not in the repo at all, not even as a file under public/, and its adventure is a draft.
-        expect(a.media.every((x) => !x.src), a.slug).toBe(true);
+        // A different, reviewed image may illustrate the same outing. The pending group file stays absent.
+        for (const { src } of a.media) {
+          if (!src) continue;
+          expect(src.startsWith('/media/adventures/' + a.slug + '-'), a.slug).toBe(true);
+          expect(Object.hasOwn(renditions, src), a.slug).toBe(true);
+        }
         expect(m.file, a.slug).toBeNull();
         expect(a.visibility, a.slug).toBe('private-draft');
       } else {
@@ -170,6 +176,20 @@ describe('content seed (facts from docs/design/brief.md only)', () => {
     const orphanWhy = { ...seed, recommendations: seed.recommendations.map((r, i) => (i === 0 ? { ...r, experienceSlug: undefined, whyWeShareThis: 'because' } : r)) };
     expect(crossReferenceProblems(orphanWhy).join('\n')).toMatch(/needs an experienceSlug/);
     expect(crossReferenceProblems(seed)).toEqual([]);
+  });
+
+  it('pairs each new adventure portrait with its JPEG and AVIF files and keeps group drafts private', () => {
+    const sources = seed.adventures.flatMap((a) => a.media.map((m) => m.src));
+    expect(Object.keys(renditions)).toHaveLength(18);
+    for (const [src, size] of Object.entries(renditions)) {
+      expect(sources).toContain(src);
+      for (const width of new Set([size.small, size.width])) {
+        for (const format of ['avif', 'jpg']) {
+          const file = src.replace(/-\d+\.jpg$/, `-${width}.${format}`);
+          expect(existsSync(join(process.cwd(), 'public', file)), file).toBe(true);
+        }
+      }
+    }
   });
 
   it('combines same-day and same-trip photo memories into one adventure with several photos', () => {

@@ -48,7 +48,13 @@
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": true,
+    "media": [
+      {
+        "alt": "Sara in a blue dress holding a “Happily Ever After” sign.",
+        "src": "/media/timeline/our-allison-and-jamies-wedding-1080.jpg"
+      }
+    ]
   },
   {
     "slug": "museum-of-ice-cream",
@@ -136,7 +142,13 @@
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": true,
+    "media": [
+      {
+        "alt": "Sara and Tyler smiling beneath the Michael Jordan’s Steak House marquee.",
+        "src": "/media/timeline/our-michael-jordans-steakhouse-1152.jpg"
+      }
+    ]
   },
   {
     "slug": "food-tastings",
@@ -156,7 +168,13 @@
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": true,
+    "media": [
+      {
+        "alt": "Sara and Tyler at Alinea with dessert spread across the table.",
+        "src": "/media/timeline/our-food-tastings-1152.jpg"
+      }
+    ]
   },
   {
     "slug": "gardening-together",
@@ -176,7 +194,13 @@
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": true,
+    "media": [
+      {
+        "alt": "Sara and Tyler beside two raised garden beds, ready for planting.",
+        "src": "/media/timeline/our-gardening-together-1152.jpg"
+      }
+    ]
   },
   {
     "slug": "madison-waterfront",
@@ -196,7 +220,13 @@
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": true,
+    "media": [
+      {
+        "alt": "Tyler and Sara together on the snowy shore in Madison, Wisconsin.",
+        "src": "/media/timeline/our-madison-waterfront-1152.jpg"
+      }
+    ]
   },
   {
     "slug": "carnivale-2026-07-19",
@@ -416,7 +446,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Four friends on Randolph Street under the Cadillac Palace marquee for The Lion King."
+        "alt": "Sara and Tyler under the Lion King marquee at the Cadillac Palace.",
+        "src": "/media/adventures/cadillac-palace-2023-01-08-1152.jpg"
       }
     ],
     "tags": [
@@ -444,7 +475,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Four friends in Cubs gear in front of the Wrigley Field marquee."
+        "alt": "Tyler and Sara beneath the red Wrigley Field marquee.",
+        "src": "/media/adventures/wrigley-field-2025-07-24-726.jpg"
       }
     ],
     "tags": [
@@ -561,7 +593,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Four people in a greenhouse doorway at the Chicago Botanic Garden."
+        "alt": "Tyler and Sara beneath an arch of orchids at the Chicago Botanic Garden.",
+        "src": "/media/adventures/chicago-botanic-garden-2024-03-22-1152.jpg"
       }
     ],
     "tags": [
@@ -590,7 +623,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Eight friends lined up on a Libertyville street."
+        "alt": "Sara raising a glass at an outdoor celebration in Libertyville.",
+        "src": "/media/adventures/libertyville-2024-09-21-1152.jpg"
       }
     ],
     "tags": [
@@ -618,7 +652,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Friends around a dinner table on New Year's Eve, one in a \"Happy New Year\" tiara."
+        "alt": "Sara and Tyler in matching sweaters and New Year’s headbands.",
+        "src": "/media/adventures/new-years-eve-2025-1152.jpg"
       }
     ],
     "tags": [
@@ -646,7 +681,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Friends around a dinner table under a chandelier on New Year's Eve."
+        "alt": "Sara in a blue Happy New Year headband beside Tyler.",
+        "src": "/media/adventures/new-years-eve-2024-1152.jpg"
       }
     ],
     "tags": [
@@ -736,6 +772,10 @@
     "memory": [],
     "media": [
       {
+        "alt": "Sara and Tyler in sunglasses by the water in Door County.",
+        "src": "/media/adventures/door-county-2024-09-24-1152.jpg"
+      },
+      {
         "alt": "Sunset over the water in Door County, a fire pit in the foreground.",
         "src": "/assets/photos/adventures/door-county-2024-09-24.webp"
       }
@@ -766,7 +806,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Four people under a \"Beach House\" sign."
+        "alt": "Sara and Tyler under the Beach House sign on the Jersey Shore.",
+        "src": "/media/adventures/ocean-beach-nj-2025-08-16-1152.jpg"
       }
     ],
     "tags": [
@@ -1050,6 +1091,10 @@
     "memory": [],
     "media": [
       {
+        "alt": "Tyler and Sara holding their pretzel-bun burgers beside the lake.",
+        "src": "/media/adventures/photo-2023-05-23-1152.jpg"
+      },
+      {
         "alt": "Two pretzel-bun burgers held up over the grass.",
         "src": "/assets/photos/adventures/photo-2023-05-23.webp"
       }
@@ -1131,7 +1176,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Four friends on a beach at sunset."
+        "alt": "Sara and Tyler standing together at the water’s edge at sunset.",
+        "src": "/media/adventures/photo-2023-08-19-1152.jpg"
       }
     ],
     "tags": [
@@ -1157,7 +1203,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Four people on a pool deck in the morning sun."
+        "alt": "Sara and Tyler by the lake with snowcapped mountains in the distance.",
+        "src": "/media/adventures/photo-2024-06-02-1152.jpg"
       }
     ],
     "tags": [
@@ -1183,7 +1230,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Five friends sitting on stone steps."
+        "alt": "Tyler and Sara sitting together on the stone steps.",
+        "src": "/media/adventures/photo-2024-06-30-1152.jpg"
       }
     ],
     "tags": [
@@ -1229,7 +1277,8 @@
     "memory": [],
     "media": [
       {
-        "alt": "Seven friends in front of a colorful mural."
+        "alt": "Tyler and Sara together in front of a colorful mural.",
+        "src": "/media/adventures/photo-friends-mural-270.jpg"
       }
     ],
     "tags": [

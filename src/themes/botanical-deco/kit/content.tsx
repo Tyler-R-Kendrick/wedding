@@ -1,3 +1,4 @@
+import { AdventurePhotoImage } from '@/components/adventures/AdventurePhotoImage';
 import type { ReactNode } from 'react';
 import { FreshnessBadge, Paragraphs, Placeholder as PlaceholderBlock, ProvenanceLine, Text as Block, isNamedForGuests, placeholderHint } from '@/components/provenance';
 import { formatMinutes } from '@/domain/adventures/itineraries';
@@ -281,6 +282,11 @@ function AdventureList({ items, onMap }: Parameters<ContentKit['AdventureList']>
                 <p className="bd-entry__unpinned">Not on the map yet.</p>
               ) : null}
             </div>
+            {onMap && a.cover ? (
+              <div className="bd-entry__photo">
+                <AdventurePhotoImage src={a.cover.src} alt={a.cover.alt} className="bd-entry__image" sizes="(min-width: 48rem) 14rem, 72vw" />
+              </div>
+            ) : null}
           </article>
         </li>
       ))}
