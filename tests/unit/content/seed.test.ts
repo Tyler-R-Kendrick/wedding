@@ -72,25 +72,25 @@ describe('content seed (facts from docs/design/brief.md only)', () => {
     expect(ok.success).toBe(true);
   });
 
-  it('memories only the brief knows stay private drafts with placeholder copy; Starved Rock is public', () => {
+  it('writing the memories preserves draft visibility and leaves personal accounts unattributed', () => {
     const briefOnly = seed.adventures.filter((a) => a.editedBy === 'seed:brief-2026-09-04' && a.slug !== 'starved-rock');
     expect(briefOnly).toHaveLength(7);
     for (const a of briefOnly) {
-      expect(a.placeholder, a.slug).toBe(true);
+      expect(a.placeholder, a.slug).toBe(false);
+      expect(a.memory.length, a.slug).toBeGreaterThan(0);
       expect(a.visibility, a.slug).toBe('private-draft');
     }
     const starved = seed.adventures.find((a) => a.slug === 'starved-rock')!;
     expect(starved.visibility).toBe('public');
     expect(starved.summary).toContain('I love you');
-    // No invented trail, date, or wording: the memory body is a typed placeholder, even with a photo.
-    expect(starved.memory.every(isPlaceholderText)).toBe(true);
-    expect(starved.dateExact).toBeUndefined();
-    expect(starved.dateApprox).toBeUndefined();
-    expect(isPlaceholderText(starved.saraMemory)).toBe(true);
-    expect(isPlaceholderText(starved.tylerMemory)).toBe(true);
+    // The outing is dated. The exact spot and the individual accounts remain unspecified.
+    expect(starved.dateExact).toBe('2023-05-04');
+    expect(starved.memory.join(' ')).toContain('French Canyon');
+    expect(starved.saraMemory).toBeUndefined();
+    expect(starved.tylerMemory).toBeUndefined();
   });
 
-  it("every one of the couple's photos belongs to an adventure, located from the photo or flagged as unknown", () => {
+  it("every one of the couple's photos belongs to an adventure, with a written memory and no guessed map pin", () => {
     const manifest = JSON.parse(readFileSync(join(process.cwd(), 'docs/content/adventure-photos.json'), 'utf8')) as { photos: { file: string | null; adventure: string; consent: string }[] };
     expect(manifest.photos).toHaveLength(61);
     const bySlug = new Map(seed.adventures.map((a) => [a.slug, a]));
@@ -119,11 +119,23 @@ describe('content seed (facts from docs/design/brief.md only)', () => {
         const briefDraft = a.editedBy === 'seed:brief-2026-09-04' && a.slug !== 'starved-rock';
         expect(a.visibility, a.slug).toBe(briefDraft ? 'private-draft' : 'public');
       }
-      // The memory itself is the couple's to write: nothing but placeholders or nothing at all.
-      expect(a.memory.every(isPlaceholderText), a.slug).toBe(true);
-      const located = (a.lat !== undefined && a.lng !== undefined) || !!a.placeSlug;
-      // A photo with no location in it says so, rather than being pinned somewhere plausible.
-      if (!located) expect(isPlaceholderText(a.locationLabel ?? ''), a.slug).toBe(true);
+      expect(a.memory.length, a.slug).toBeGreaterThan(0);
+      expect(a.memory.some(isPlaceholderText), a.slug).toBe(false);
+      // A verified description can identify an outing without supplying GPS coordinates.
+      if (!a.placeSlug && a.lat === undefined && a.lng === undefined) {
+        expect(a.locationLabel, a.slug).toBeTruthy();
+        expect(isPlaceholderText(a.locationLabel), a.slug).toBe(a.placeholder);
+      }
+    }
+    const unresolved = seed.adventures.filter((a) => a.placeholder);
+    expect(unresolved.map((a) => a.slug).sort()).toEqual(['photo-christmas-tree', 'photo-friends-at-home', 'photo-friends-mural']);
+    for (const a of unresolved) {
+      expect(a.visibility).toBe('private-draft');
+      expect(a.dateExact).toBeUndefined();
+    }
+    for (const a of seed.adventures.filter((row) => row.slug.startsWith('photo-'))) {
+      expect(a.lat, a.slug).toBeUndefined();
+      expect(a.lng, a.slug).toBeUndefined();
     }
     // Only the manifest's files are published, and each once; the postcards' 800px copies
     // (scripts/photo-renditions.mjs) are of those files and no others.
