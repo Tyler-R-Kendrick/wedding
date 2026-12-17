@@ -77,7 +77,9 @@ test.describe('explore journey', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Starved Rock');
     // the lede is the page head's own summary line, whichever kit rendered it
     await expect(page.locator('main header').first()).toContainText('Where we first said');
-    await expect(page.getByRole('heading', { name: 'Sara remembers' })).toBeVisible();
+    await expect(page.locator('#memory')).toContainText('French Canyon');
+    await expect(page.getByRole('heading', { name: /^(Sara|Tyler) remembers$/ })).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('Details to come');
     expect(await page.locator('main').innerText()).not.toContain(MARKER);
     await axe(page);
 

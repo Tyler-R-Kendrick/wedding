@@ -4,10 +4,8 @@
     "title": "Starved Rock",
     "summary": "Where we first said \"I love you.\"",
     "memory": [
-      "TODO(Tyler & Sara): which trail, what day, and who said it first are yours to tell."
+      "On our May trip to Starved Rock, we stayed in a little black cabin in the woods. We took this photo by the waterfall in French Canyon. Starved Rock is where we first said “I love you.”"
     ],
-    "saraMemory": "TODO(Tyler & Sara): Sara remembers…",
-    "tylerMemory": "TODO(Tyler & Sara): Tyler remembers…",
     "placeSlug": "starved-rock-state-park",
     "tags": [
       "adventure",
@@ -19,24 +17,25 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "public",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara and Tyler in French Canyon at Starved Rock.",
         "src": "/assets/photos/adventures/starved-rock.webp"
       }
-    ]
+    ],
+    "dateExact": "2023-05-04"
   },
   {
     "slug": "allison-and-jamies-wedding",
     "title": "Allison and Jamie's wedding",
-    "summary": "Where it started: flirty glances and an immediate connection.",
+    "summary": "The wedding where we met.",
     "memory": [
-      "TODO(Tyler & Sara): the evening you met, as you each remember it."
+      "We spent the evening talking and playing games. Before the night was over, Tyler had asked Sara out. We each have a photo from that wedding, though we never took one together."
     ],
     "tags": [
       "memory",
@@ -44,24 +43,25 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara in a blue dress holding a “Happily Ever After” sign.",
         "src": "/media/timeline/our-allison-and-jamies-wedding-1080.jpg"
       }
-    ]
+    ],
+    "dateExact": "2022-07-23"
   },
   {
     "slug": "museum-of-ice-cream",
     "title": "Museum of Ice Cream",
-    "summary": "The Museum of Ice Cream.",
+    "summary": "Two visits to the pink rooms in Chicago, nearly four years apart.",
     "memory": [
-      "TODO(Tyler & Sara): the memory, if you want to share it."
+      "In our September photo, we’re both wearing masks in a room full of pink. Almost four years later, we were back in Chicago’s Museum of Ice Cream, posing in a pink train car."
     ],
     "placeSlug": "museum-of-ice-cream",
     "tags": [
@@ -73,11 +73,11 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara and Tyler, masked, in the pink rooms of the Museum of Ice Cream.",
@@ -86,15 +86,14 @@
     ],
     "dateExact": "2022-09-11",
     "season": "autumn",
-    "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): which Museum of Ice Cream (the photo has no location in it)"
+    "timeOfDay": "evening"
   },
   {
     "slug": "richardson-farm",
     "title": "Richardson Farm, 2022",
-    "summary": "Pumpkin season at Richardson Farm, 2022.",
+    "summary": "The first in a run of four October photos in the pumpkin house.",
     "memory": [
-      "TODO(Tyler & Sara): the memory, if you want to share it."
+      "Here we are together in the pumpkin house in Spring Grove. We have a picture in this same spot from October 2023, and another from 2024, and another from 2025."
     ],
     "placeSlug": "richardson-farm",
     "tags": [
@@ -106,11 +105,11 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara and Tyler in the Richardson Farm pumpkin house.",
@@ -124,9 +123,9 @@
   {
     "slug": "michael-jordans-steakhouse",
     "title": "Michael Jordan's Steakhouse",
-    "summary": "TODO(Tyler & Sara): one line about the dinner.",
+    "summary": "Back at the restaurant where we ended our fourth date.",
     "memory": [
-      "TODO(Tyler & Sara): the memory, if you want to share it."
+      "Our fourth date was one of Tyler’s tours of Chicago. We laughed through dinner at Michael Jordan’s Steak House before Tyler dropped Sara off at the train. In June 2026 we were back under that marquee."
     ],
     "placeSlug": "michael-jordans-steakhouse",
     "tags": [
@@ -138,37 +137,39 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara and Tyler smiling beneath the Michael Jordan’s Steak House marquee.",
         "src": "/media/timeline/our-michael-jordans-steakhouse-1152.jpg"
       }
-    ]
+    ],
+    "dateApprox": "June 6, 2026 (return visit)",
+    "dateExact": "2026-06-06"
   },
   {
     "slug": "food-tastings",
     "title": "Food tastings",
-    "summary": "TODO(Tyler & Sara): one line about the tastings.",
+    "summary": "Two very different ways to serve dessert.",
     "memory": [
-      "TODO(Tyler & Sara): where, what you tasted, and what you argued about."
+      "At Alinea, the last course took up the whole table. At Geranium in Copenhagen, we sat by the window with dessert in front of us. We have a photo of the two of us with each one."
     ],
-    "locationLabel": "TODO(Tyler & Sara): where",
+    "locationLabel": "Chicago and Copenhagen",
     "tags": [
       "hospitality",
       "adventure"
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara and Tyler at Alinea with dessert spread across the table.",
@@ -179,9 +180,9 @@
   {
     "slug": "gardening-together",
     "title": "Gardening together",
-    "summary": "TODO(Tyler & Sara): one line about the garden.",
+    "summary": "Planting day in our two raised beds.",
     "memory": [
-      "TODO(Tyler & Sara): what you grow, and what keeps dying."
+      "Here we are on planting day in June, standing side by side with two raised beds ready to go."
     ],
     "placeSlug": "our-garden",
     "tags": [
@@ -190,24 +191,25 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Sara and Tyler beside two raised garden beds, ready for planting.",
         "src": "/media/timeline/our-gardening-together-1152.jpg"
       }
-    ]
+    ],
+    "dateExact": "2025-06-07"
   },
   {
     "slug": "madison-waterfront",
     "title": "Madison waterfront",
-    "summary": "TODO(Tyler & Sara): one line about the waterfront.",
+    "summary": "An April walk along the water in Madison, Wisconsin.",
     "memory": [
-      "TODO(Tyler & Sara): the memory, if you want to share it."
+      "Our weekend in Madison started on the last day of March. Saturday included a stop at Olbrich Botanical Gardens. On Sunday we bundled up for a walk along the snowy shore."
     ],
     "placeSlug": "madison-waterfront",
     "tags": [
@@ -216,17 +218,19 @@
     ],
     "sourceKey": "brief",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-04T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "seed:brief-2026-09-04",
     "visibility": "private-draft",
-    "placeholder": true,
+    "placeholder": false,
     "media": [
       {
         "alt": "Tyler and Sara together on the snowy shore in Madison, Wisconsin.",
         "src": "/media/timeline/our-madison-waterfront-1152.jpg"
       }
-    ]
+    ],
+    "dateExact": "2023-04-02",
+    "dateApprox": "March 31 – April 2, 2023"
   },
   {
     "slug": "carnivale-2026-07-19",
@@ -238,7 +242,9 @@
     "lat": 41.88697,
     "lng": -87.64576,
     "summary": "Carnivale, 702 W Fulton, under the \"Love Always Wins\" mural.",
-    "memory": [],
+    "memory": [
+      "We had a Sunday dinner reservation at Carnivale in Fulton Market. The two of us fit just beneath the words “Love Always Wins” on the mural."
+    ],
     "media": [
       {
         "alt": "A selfie in front of the \"Love Always Wins\" mural at Carnivale.",
@@ -251,7 +257,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -267,7 +273,9 @@
     "lat": 41.88515,
     "lng": -87.62876,
     "summary": "Valentine's Day at Teatro ZinZanni: \"Truly Madly Deeply\".",
-    "memory": [],
+    "memory": [
+      "Our Valentine’s weekend started with dinner at Ever on Thursday. On Friday we were under the lights at Teatro ZinZanni, standing beneath the words “Truly Madly Deeply.”"
+    ],
     "media": [
       {
         "alt": "A selfie under the Teatro ZinZanni \"Truly Madly Deeply\" sign.",
@@ -280,7 +288,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -296,7 +304,9 @@
     "lat": 41.88489,
     "lng": -87.66072,
     "summary": "Smyth, 177 N Ada (upstairs from The Loyalist).",
-    "memory": [],
+    "memory": [
+      "We had a Thursday night reservation at Smyth. In the picture of the two of us, you can see right into the open kitchen behind us."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler by the open kitchen at Smyth.",
@@ -310,7 +320,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -325,8 +335,10 @@
     "locationLabel": "University Village, Chicago",
     "lat": 41.87492,
     "lng": -87.65623,
-    "summary": "A night at Credit Union 1 Arena, 525 S Racine.",
-    "memory": [],
+    "summary": "The Festival of Wood & Barrel-Aged Beer in Chicago.",
+    "memory": [
+      "We were there for the Festival of Wood & Barrel-Aged Beer. We have pictures of the tasting glasses, a Bourbon County sign and the three of us up in the red seats."
+    ],
     "media": [
       {
         "alt": "A selfie with a friend in the stands at Credit Union 1 Arena."
@@ -338,7 +350,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -354,7 +366,9 @@
     "lat": 41.91076,
     "lng": -87.6878,
     "summary": "Dancing at Duet Dance Studio, 2412 W North Ave.",
-    "memory": [],
+    "memory": [
+      "We took a turn on the dance floor with a chalk drawing of Dirty Dancing behind us. That same Saturday we posed under a painted face at Esmé and made faces of our own."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler mid-dance in front of a \"Dirty Dancing\" chalk mural.",
@@ -367,7 +381,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -383,7 +397,9 @@
     "lat": 41.88381,
     "lng": -87.62992,
     "summary": "Mulled wine at Christkindlmarket in Daley Plaza.",
-    "memory": [],
+    "memory": [
+      "We stopped for mulled wine in Daley Plaza. We held our market mugs up for a picture with a whole stall of Christmas ornaments behind us."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler holding Christkindlmarket mugs in front of an ornament stall.",
@@ -397,7 +413,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -413,7 +429,9 @@
     "lat": 41.87464,
     "lng": -87.61949,
     "summary": "An afternoon in Grant Park.",
-    "memory": [],
+    "memory": [
+      "On the first Saturday in September, we tucked in close for a selfie under one of the trees in Grant Park."
+    ],
     "media": [
       {
         "alt": "A selfie under a tree in Grant Park.",
@@ -427,7 +445,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -443,7 +461,9 @@
     "lat": 41.8849,
     "lng": -87.6337,
     "summary": "The Lion King at the Cadillac Palace Theatre, 151 W Randolph.",
-    "memory": [],
+    "memory": [
+      "We stopped under the marquee on Randolph Street for a photo together. Right above us was the title of the show we’d come to see, The Lion King."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler under the Lion King marquee at the Cadillac Palace.",
@@ -456,7 +476,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -472,7 +492,9 @@
     "lat": 41.9474,
     "lng": -87.656,
     "summary": "A Cubs game at Wrigley Field.",
-    "memory": [],
+    "memory": [
+      "We wore our Cubs gear to the game and stopped outside the ballpark for a picture under the big red Wrigley Field sign."
+    ],
     "media": [
       {
         "alt": "Tyler and Sara beneath the red Wrigley Field marquee.",
@@ -486,7 +508,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -502,7 +524,9 @@
     "lat": 41.89,
     "lng": -87.66,
     "summary": "A summer afternoon in River West.",
-    "memory": [],
+    "memory": [
+      "We took this picture on a Sunday in August. For a little slice of River West, look past us and over the wooden railing to the street below."
+    ],
     "media": [
       {
         "alt": "A selfie on a wooden balcony above a River West street.",
@@ -515,7 +539,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -531,7 +555,9 @@
     "lat": 41.93,
     "lng": -87.67,
     "summary": "New Year's Eve, 2023.",
-    "memory": [],
+    "memory": [
+      "We dressed up for New Year’s Eve in Lincoln Park and turned a stretch of hallway into our photo booth."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler striking a pose in a hallway, dressed up for New Year's Eve.",
@@ -544,7 +570,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -560,7 +586,9 @@
     "lat": 42.14711,
     "lng": -87.78981,
     "summary": "The Chicago Botanic Garden in March.",
-    "memory": [],
+    "memory": [
+      "A year after our March visit with family, we were back at the garden. Once again, we fit the two of us under an arch full of flowers."
+    ],
     "media": [
       {
         "alt": "A selfie under a flowered arch at the Chicago Botanic Garden.",
@@ -574,7 +602,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -590,7 +618,9 @@
     "lat": 42.14716,
     "lng": -87.78983,
     "summary": "The Chicago Botanic Garden in March, with family.",
-    "memory": [],
+    "memory": [
+      "We went to the Orchid Show with family. Pink and purple orchids curved over our heads as we stood together underneath the arch."
+    ],
     "media": [
       {
         "alt": "Tyler and Sara beneath an arch of orchids at the Chicago Botanic Garden.",
@@ -604,7 +634,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -619,8 +649,10 @@
     "locationLabel": "Libertyville, IL",
     "lat": 42.28622,
     "lng": -87.95508,
-    "summary": "An evening out with friends in downtown Libertyville.",
-    "memory": [],
+    "summary": "Oktoberfest with friends in downtown Libertyville.",
+    "memory": [
+      "We met up with friends for Oktoberfest in downtown Libertyville. There was a stage outside, and Sara raised a clear stein for the camera."
+    ],
     "media": [
       {
         "alt": "Sara raising a glass at an outdoor celebration in Libertyville.",
@@ -633,7 +665,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -649,7 +681,9 @@
     "lat": 42.26,
     "lng": -87.96,
     "summary": "New Year's Eve, 2025.",
-    "memory": [],
+    "memory": [
+      "We matched twice over this year, right down to the patterned sweaters and New Year’s headbands. We piled onto the couch for a group picture."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in matching sweaters and New Year’s headbands.",
@@ -662,7 +696,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -678,7 +712,9 @@
     "lat": 42.12,
     "lng": -87.99,
     "summary": "New Year's Eve, 2024.",
-    "memory": [],
+    "memory": [
+      "We settled in on the couch for a photo together. Sara’s bright blue headband spelled out “Happy New Year.”"
+    ],
     "media": [
       {
         "alt": "Sara in a blue Happy New Year headband beside Tyler.",
@@ -691,7 +727,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -708,7 +744,9 @@
     "lat": 42.4691,
     "lng": -88.2157,
     "summary": "Pumpkin season at Richardson Farm, 2023.",
-    "memory": [],
+    "memory": [
+      "A year after our first pumpkin house photo, we were back in Spring Grove. We took another one, this time a little closer to Halloween."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in the Richardson Farm pumpkin house.",
@@ -722,7 +760,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -739,7 +777,9 @@
     "lat": 42.46906,
     "lng": -88.21579,
     "summary": "Pumpkin season at Richardson Farm, 2024.",
-    "memory": [],
+    "memory": [
+      "For the third October in a row we stood together in the pumpkin house. This time we made it to the farm just four days before Halloween."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in the Richardson Farm pumpkin house.",
@@ -753,7 +793,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -769,7 +809,9 @@
     "lat": 44.9,
     "lng": -87.39,
     "summary": "Sunset by a fire in Door County.",
-    "memory": [],
+    "memory": [
+      "In one picture we’re both wearing sunglasses, with bright blue water behind us. In the other, the sun is just above the water and the fire pit is in the foreground."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in sunglasses by the water in Door County.",
@@ -787,7 +829,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -803,7 +845,9 @@
     "lat": 39.98,
     "lng": -74.06,
     "summary": "A morning at the beach house on the Jersey Shore.",
-    "memory": [],
+    "memory": [
+      "We took a picture under the Beach House sign that morning in Ocean Beach. Later that day we had a flight back to Chicago."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler under the Beach House sign on the Jersey Shore.",
@@ -817,7 +861,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -833,7 +877,9 @@
     "lat": 30.26694,
     "lng": -97.75024,
     "summary": "Hestia, 607 W 3rd St, Austin.",
-    "memory": [],
+    "memory": [
+      "Six days after our dinner at Alinea in Chicago, we were in Austin. At Hestia, we gathered around the hearth with the team for a photo."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler with the team in front of the hearth at Hestia.",
@@ -847,7 +893,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -863,7 +909,9 @@
     "lat": 36.81,
     "lng": -119.85,
     "summary": "Christmas week with family in Fresno.",
-    "memory": [],
+    "memory": [
+      "Three days before Christmas, we were in Fresno with family. Our picture from that Sunday is the two of us tucked together on the couch."
+    ],
     "media": [
       {
         "alt": "A cozy selfie on the couch.",
@@ -877,7 +925,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -893,7 +941,9 @@
     "lat": 36.84,
     "lng": -119.78,
     "summary": "Christmas morning in Fresno.",
-    "memory": [],
+    "memory": [
+      "A year later we were back in Fresno for Christmas. We both wore fleece for our Christmas morning photo."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in fleece on Christmas morning.",
@@ -907,7 +957,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -923,7 +973,9 @@
     "lat": 36.7698,
     "lng": -119.71999,
     "summary": "The Tunnel Tree at Fresno Yosemite International Airport.",
-    "memory": [],
+    "memory": [
+      "Four days after Christmas, we took a selfie inside a tree at the airport. The hollow was just the right size for two."
+    ],
     "media": [
       {
         "alt": "A selfie inside the hollow of the Tunnel Tree.",
@@ -937,7 +989,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -953,7 +1005,9 @@
     "lat": 47.46055,
     "lng": 8.5541,
     "summary": "On a Swiss flight out of Zurich.",
-    "memory": [],
+    "memory": [
+      "Our trip home from Copenhagen took us through Zurich. We took this picture from our seats on the Swiss flight to Chicago."
+    ],
     "media": [
       {
         "alt": "A selfie in the cabin of a Swiss airplane.",
@@ -966,7 +1020,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -974,13 +1028,15 @@
   },
   {
     "slug": "photo-2022-11-13",
-    "title": "November 13, 2022",
+    "title": "Thanksgiving cooking class",
     "dateExact": "2022-11-13",
     "season": "autumn",
     "timeOfDay": "afternoon",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "A selfie from November 13, 2022.",
-    "memory": [],
+    "locationLabel": "Sur La Table, Chicago",
+    "summary": "A November afternoon in the kitchen together.",
+    "memory": [
+      "We put on black aprons and handwritten name tags for a Thanksgiving Essentials class at Sur La Table. By the end, the worktable was covered with plates and serving dishes."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler cheek to cheek in a selfie outdoors.",
@@ -993,21 +1049,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2022-12-03",
-    "title": "December 3, 2022",
+    "title": "A night at The Nutcracker",
     "dateExact": "2022-12-03",
     "season": "winter",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "An evening among holiday lights, December 3, 2022.",
-    "memory": [],
+    "locationLabel": "Civic Opera House, Chicago",
+    "summary": "Dinner in Fulton Market, holiday lights and a night at the ballet.",
+    "memory": [
+      "We had dinner at Valhalla and went to see the Joffrey Ballet perform The Nutcracker. The lobby had a tower of wrapped presents. We took another picture together down by the orchestra pit, with the title on the curtain behind us."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in front of a wall of twinkle lights.",
@@ -1020,21 +1078,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2023-04-02",
-    "title": "April 2, 2023",
+    "title": "April snow in Madison",
     "dateExact": "2023-04-02",
     "season": "spring",
     "timeOfDay": "afternoon",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "A lakeshore still banked with snow, April 2, 2023.",
-    "memory": [],
+    "locationLabel": "Madison, Wisconsin",
+    "summary": "The Capitol dome and a lakeshore still banked with snow.",
+    "memory": [
+      "On our last day in Madison, we took a picture with the Capitol dome above our heads. Down by the lake, Sara posed beside a snowbank that was still there in April."
+    ],
     "media": [
       {
         "alt": "A selfie by a lake with snow piled on the shore.",
@@ -1047,21 +1107,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2023-05-03",
-    "title": "May 3, 2023",
+    "title": "Our cabin in the woods",
     "dateExact": "2023-05-03",
     "season": "spring",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "A cabin in the woods, the day before Starved Rock.",
-    "memory": [],
+    "locationLabel": "Getaway Starved Rock, Illinois",
+    "summary": "Two nights at Getaway Starved Rock in early May.",
+    "memory": [
+      "Our little black cabin was tucked in among the trees. We took this picture outside on the evening we arrived. The next day we were standing by a waterfall in French Canyon."
+    ],
     "media": [
       {
         "alt": "A selfie in front of a small black cabin in the woods.",
@@ -1074,21 +1136,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2023-05-23",
-    "title": "May 23, 2023",
+    "title": "Burgers by the lake",
     "dateExact": "2023-05-23",
     "season": "spring",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "Pretzel-bun burgers on the grass, May 23, 2023.",
-    "memory": [],
+    "locationLabel": "Along the lakeside path",
+    "summary": "Pretzel-bun burgers on the grass and a pink sky over the lake.",
+    "memory": [
+      "We sat on the grass with a pretzel-bun burger each. By the time the sky turned pink over the water, we’d found a sign along the path pointing the way to Yosemite National Park, just 2,009 miles away."
+    ],
     "media": [
       {
         "alt": "Tyler and Sara holding their pretzel-bun burgers beside the lake.",
@@ -1105,21 +1169,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2023-07-22",
-    "title": "July 22, 2023",
+    "title": "From the vines to the pier",
     "dateExact": "2023-07-22",
     "season": "summer",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "Among the vines, July 22, 2023.",
-    "memory": [],
+    "locationLabel": "Southwest Michigan",
+    "summary": "A vineyard afternoon and a lighthouse at sunset on our South Haven weekend.",
+    "memory": [
+      "Our pictures from that Saturday include a tasting menu from 12 Corners Vineyards, two pink drinks on a patio and rows of vines stretching out behind us. By sunset we were down on the pier beside a red lighthouse."
+    ],
     "media": [
       {
         "alt": "Sara in a sun hat and Tyler in sunglasses in front of a vineyard.",
@@ -1132,21 +1198,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2023-08-07",
-    "title": "August 7, 2023",
+    "title": "A Kenosha Kingfish game",
     "dateExact": "2023-08-07",
     "season": "summer",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "At the ballpark, August 7, 2023.",
-    "memory": [],
+    "locationLabel": "Kenosha, Wisconsin",
+    "summary": "A summer evening in the stands in Kenosha.",
+    "memory": [
+      "We wore our Kingfish caps to the game. We took a picture right up against the net with the diamond behind us."
+    ],
     "media": [
       {
         "alt": "A selfie in the stands at a ballgame.",
@@ -1159,21 +1227,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2023-08-19",
-    "title": "August 19, 2023",
+    "title": "Four shadows on the sand",
     "dateExact": "2023-08-19",
     "season": "summer",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "A beach at sunset with friends, August 19, 2023.",
-    "memory": [],
+    "locationLabel": "Jersey Shore, New Jersey",
+    "summary": "An evening at the water’s edge with friends.",
+    "memory": [
+      "We stood ankle-deep in the surf with friends as the sun went down. One photo caught all four of us without showing a single face. It’s just our long shadows stretching across the sand toward the water."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler standing together at the water’s edge at sunset.",
@@ -1186,21 +1256,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2024-06-02",
-    "title": "June 2, 2024",
+    "title": "A June morning at Lake Tahoe",
     "dateExact": "2024-06-02",
     "season": "summer",
     "timeOfDay": "morning",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "A morning out with family, June 2, 2024.",
-    "memory": [],
+    "locationLabel": "Lake Tahoe",
+    "summary": "Snow on the peaks above the lake in June.",
+    "memory": [
+      "We spent the morning by Lake Tahoe with family. We stood together by the pier with the lake behind us and snow still on the mountains across the water."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler by the lake with snowcapped mountains in the distance.",
@@ -1213,21 +1285,23 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-2024-06-30",
-    "title": "June 30, 2024",
+    "title": "Clue in Chicago",
     "dateExact": "2024-06-30",
     "season": "summer",
     "timeOfDay": "evening",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "Friends on the steps, June 30, 2024.",
-    "memory": [],
+    "locationLabel": "Chicago, Illinois",
+    "summary": "Five friends and a walking mystery downtown.",
+    "memory": [
+      "The five of us held up a banner that read “We Cracked the Case” at Clue, a walking mystery in Chicago. A few minutes later we sat on the stone steps for two versions of the same picture, one smiling and one making faces."
+    ],
     "media": [
       {
         "alt": "Tyler and Sara sitting together on the stone steps.",
@@ -1240,18 +1314,20 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "photo-friends-at-home",
     "title": "Friends around the table",
     "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
     "summary": "An evening with friends.",
-    "memory": [],
+    "memory": [
+      "Everyone leaned in around the table, laughing. A red cup made it into the picture too."
+    ],
     "media": [
       {
         "alt": "Friends crowded around a table, laughing."
@@ -1263,7 +1339,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -1274,7 +1350,9 @@
     "title": "Friends by a mural",
     "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
     "summary": "Friends in front of a painted mural.",
-    "memory": [],
+    "memory": [
+      "We’re on the far left of the group. Look behind us and you’ll see a big red flower painted on the wall."
+    ],
     "media": [
       {
         "alt": "Tyler and Sara together in front of a colorful mural.",
@@ -1287,7 +1365,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -1296,9 +1374,11 @@
   {
     "slug": "photo-happily-ever-after",
     "title": "Happily Ever After",
-    "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
-    "summary": "Sara with a \"Happily Ever After\" sign.",
-    "memory": [],
+    "locationLabel": "Allison and Jamie’s wedding",
+    "summary": "Sara on the night we met.",
+    "memory": [
+      "Sara wore blue and held up a “Happily Ever After” sign in front of a curtain of green tinsel. Tyler asked her out that night. Our first picture together would have to wait."
+    ],
     "media": [
       {
         "alt": "Sara holding a \"Happily Ever After\" sign in front of a green tinsel curtain.",
@@ -1311,18 +1391,21 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
-    "placeholder": true
+    "placeholder": false,
+    "dateExact": "2022-07-23"
   },
   {
     "slug": "photo-christmas-tree",
     "title": "By the Christmas tree",
     "locationLabel": "TODO(Tyler & Sara): where this was (the photo has no location in it)",
     "summary": "Friends by a big Christmas tree.",
-    "memory": [],
+    "memory": [
+      "Six friends gathered in front of a tree so tall that the lights stretched well above their heads."
+    ],
     "media": [
       {
         "alt": "Six friends in front of a tall, lit Christmas tree."
@@ -1334,7 +1417,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "private-draft",
@@ -1350,7 +1433,9 @@
     "lat": 41.91344,
     "lng": -87.64817,
     "summary": "An evening at Alinea, 1723 N Halsted.",
-    "memory": [],
+    "memory": [
+      "We have a picture from inside the kitchen with the chefs and another from our booth with a balloon between us and the camera. For the last course, they painted dessert right across our table."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in a booth at Alinea, a dessert painted across the table.",
@@ -1372,7 +1457,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -1388,7 +1473,9 @@
     "lat": 41.88658,
     "lng": -87.66048,
     "summary": "Ever, 1340 W Fulton, on the eve of Valentine's Day.",
-    "memory": [],
+    "memory": [
+      "On the eve of Valentine’s Day we sat down to dinner by candlelight. We also stopped for a photo together beside the Ever sign on the dark brick wall."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler beside the Ever sign on a dark brick wall.",
@@ -1410,7 +1497,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -1426,7 +1513,9 @@
     "lat": 41.92209,
     "lng": -87.63883,
     "summary": "Dinner at Esmé, 2200 N Clark.",
-    "memory": [],
+    "memory": [
+      "There were faces on the walls and another one on Sara’s placemat. We got under one of the painted faces and made a couple of our own."
+    ],
     "media": [
       {
         "alt": "A selfie in the Esmé dining room.",
@@ -1452,7 +1541,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -1468,7 +1557,9 @@
     "lat": 40.74147,
     "lng": -73.98771,
     "summary": "Eleven Madison Park, 11 Madison Ave.",
-    "memory": [],
+    "memory": [
+      "We took a picture outside the Art Deco doors on Madison Avenue. Inside, we got to see the kitchen together and take a group picture with the team in the dining room."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler outside the Art Deco doors of Eleven Madison Park.",
@@ -1490,7 +1581,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -1507,7 +1598,9 @@
     "lat": 42.46774,
     "lng": -88.2151,
     "summary": "Pumpkin season at Richardson Farm, 2025.",
-    "memory": [],
+    "memory": [
+      "From the lookout, Sara could see the corn maze spread out below her. Back in the pumpkin house we took our fourth October picture in as many years."
+    ],
     "media": [
       {
         "alt": "Sara on a lookout above the corn maze at Richardson Farm.",
@@ -1525,7 +1618,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",
@@ -1541,7 +1634,9 @@
     "lat": 55.68251,
     "lng": 12.61083,
     "summary": "Noma, Geranium, and Tivoli Gardens in Copenhagen.",
-    "memory": [],
+    "memory": [
+      "We stood in front of a wall of dried flowers at Noma and sat by the window for dessert at Geranium. At Tivoli Gardens we have two kisses on camera, one under a willow and one in front of Nimb with all the lights on."
+    ],
     "media": [
       {
         "alt": "Sara and Tyler in front of a wall of dried flowers at Noma.",
@@ -1568,7 +1663,7 @@
     "relatedRecommendationSlugs": [],
     "sourceKey": "photos",
     "sourceType": "authored",
-    "verifiedAt": "2026-09-23T00:00:00.000Z",
+    "verifiedAt": "2026-12-17T00:00:00.000Z",
     "trustClass": "TRUSTED_WEDDING",
     "editedBy": "import:photo-exif-2026-09-23",
     "visibility": "public",

@@ -114,7 +114,7 @@ describe('story + adventures visibility', () => {
     expect(forAdminUi.ok && forAdminUi.value.data.items.length).toBe(seeded.length);
   });
 
-  it('show_adventure hides drafts as not_found and exposes Starved Rock without an invented trail or date', async () => {
+  it('show_adventure hides drafts as not_found and shows the dated Starved Rock outing without attributed recollections', async () => {
     const hidden = await invoke(showAdventure, await ctxFor(guest), { slug: 'museum-of-ice-cream' });
     expect(!hidden.ok && hidden.error.code).toBe('not_found');
     const adminSees = await invoke(showAdventure, await ctxFor(admin()), { slug: 'museum-of-ice-cream' });
@@ -124,9 +124,12 @@ describe('story + adventures visibility', () => {
     if (!r.ok) return;
     const d = r.value.data;
     expect(d.summary.text).toContain('I love you');
-    expect(d.dateLabel).toBeUndefined();
-    expect(d.memory.every((m) => m.placeholder)).toBe(true);
-    expect(d.saraMemory?.placeholder).toBe(true);
+    expect(d.dateLabel?.text).toBe('2023-05-04');
+    expect(d.placeholder).toBe(false);
+    expect(d.memory[0]?.text).toContain('French Canyon');
+    expect(d.memory.some((m) => m.placeholder)).toBe(false);
+    expect(d.saraMemory).toBeUndefined();
+    expect(d.tylerMemory).toBeUndefined();
     expect(d.place?.name).toBe('Starved Rock State Park');
     expect(d.related.map((x) => x.slug)).toEqual(['starved-rock-state-park']);
     const rec = d.related[0]!;

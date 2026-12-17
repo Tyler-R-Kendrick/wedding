@@ -50,7 +50,7 @@ const PAGES: PageCase[] = [
     path: '/our-adventures/starved-rock',
     h1: 'Starved Rock',
     primary: (p) => p.getByRole('heading', { name: 'The memory', level: 2 }),
-    signature: '.bd-diptych .bd-diptych__leaf',
+    signature: '.bd-memory .bd-prose--lead p',
   },
   // Our Venue and its rooms say where the wedding is, so they are behind sign-in (asserted below,
   // signed out) and their coverage — heading, the design's own structure, axe — runs with a
