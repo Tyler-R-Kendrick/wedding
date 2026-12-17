@@ -1,5 +1,5 @@
 import renditions from '@/content/adventure-renditions.json';
-import { photoSrcSet } from '@/themes/shared/photos';
+import { photoDimensions, photoSrcSet } from '@/themes/shared/photos';
 
 interface Props {
   src: string;
@@ -14,6 +14,7 @@ const sizesByPath: Record<string, { width: number; height: number; small: number
 /** Only the reviewed JPEGs have matching AVIF renditions. Existing WebP photos keep their srcset. */
 export function AdventurePhotoImage({ src, alt, sizes, className, loading = 'lazy' }: Props) {
   const size = Object.hasOwn(sizesByPath, src) ? sizesByPath[src] : undefined;
+  const original = photoDimensions(src);
   const variants = (format: 'jpg' | 'avif') => {
     if (!size) return undefined;
     const widths = size.small === size.width ? [size.width] : [size.small, size.width];
@@ -27,8 +28,8 @@ export function AdventurePhotoImage({ src, alt, sizes, className, loading = 'laz
       srcSet={variants('jpg') ?? photoSrcSet(src)}
       sizes={sizes}
       alt={alt}
-      width={size?.width}
-      height={size?.height}
+      width={size?.width ?? original?.[0]}
+      height={size?.height ?? original?.[1]}
       loading={loading}
       decoding="async"
     />
