@@ -4748,8 +4748,7 @@
 
 .bd-entry__photo {
   grid-column: 2;
-  align-self: center;
-  justify-self: start;
+  place-self: center start;
   max-inline-size: 100%;
   padding: var(--spacing-xs);
   border: var(--bd-gold-hair);
@@ -4764,7 +4763,7 @@
   object-fit: contain;
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
   .bd-ledger--atlas .bd-entry:has(.bd-entry__photo) {
     grid-template-columns: auto minmax(0, 1fr) minmax(10rem, 28%);
   }
