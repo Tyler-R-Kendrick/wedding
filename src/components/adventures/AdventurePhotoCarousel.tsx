@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
-import { photoSrcSet } from '@/themes/shared/photos';
+import { AdventurePhotoImage } from '@/components/adventures/AdventurePhotoImage';
 
 export interface AdventurePhoto {
   alt: string;
@@ -37,8 +37,7 @@ export function AdventurePhotoCarousel({ photos, className }: { photos: Adventur
     const m = items[0]!;
     return (
       <figure className={className}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- couple-supplied photo of unknown size */}
-        <img className="w-adventure-carousel__img" src={m.src} srcSet={photoSrcSet(m.src)} sizes="(min-width: 48rem) 36rem, 92vw" alt={m.alt} loading="lazy" decoding="async" />
+        <AdventurePhotoImage className="w-adventure-carousel__img" src={m.src} sizes="(min-width: 48rem) 36rem, 92vw" alt={m.alt} />
         {m.caption ? <figcaption>{m.caption}</figcaption> : null}
       </figure>
     );
@@ -143,15 +142,12 @@ function MultiPhotoCarousel({ items, className }: { items: (AdventurePhoto & { s
       <div className="w-adventure-carousel__viewport">
         {items.map((m, i) => (
           <figure key={m.src} className="w-adventure-carousel__slide" hidden={i !== index} aria-hidden={i !== index}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- couple-supplied photo of unknown size */}
-            <img
+            <AdventurePhotoImage
               className="w-adventure-carousel__img"
               src={m.src}
-              srcSet={photoSrcSet(m.src)}
               sizes="(min-width: 48rem) 36rem, 92vw"
               alt={m.alt}
               loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
             />
             {m.caption ? <figcaption>{m.caption}</figcaption> : null}
           </figure>

@@ -261,6 +261,14 @@ adventure's media carries alt text only, and the adventure is a
 `private-draft`. When that person agrees (point 5 above), add the rendition,
 set `file` and the media `src`, and publish the adventure.
 
+**Additional Our Adventures portraits.** The adventure list, map postcards and detail pages use
+the same cover. The 13 additional photographs in `public/media/adventures/` and five shared
+Our Story portraits use responsive AVIF and JPEG copies with embedded metadata removed.
+`src/content/adventure-renditions.json` lists their dimensions. The couple reserves all rights
+to these copies as well. Originals, private links and uncropped groups stay out of the repository.
+Pending consent in the original ledger applies to that specific group photo. A separate portrait
+or a crop showing only the couple can illustrate the outing while its adventure remains a private draft.
+
 The postcards beside the atlas draw each photo through `srcset`: an 800px-wide copy in
 `public/assets/photos/adventures/800/`, written by `node scripts/photo-renditions.mjs` (which also
 records every original's real width in `src/content/photo-sizes.json`), and the original. A new

@@ -4687,7 +4687,7 @@
   display: block;
   inline-size: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .bd-postcard__photo figcaption {
@@ -4744,6 +4744,40 @@
 .bd-ledger--atlas .bd-entry {
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--spacing-lg);
+}
+
+.bd-entry__photo {
+  grid-column: 2;
+  align-self: center;
+  justify-self: start;
+  max-inline-size: 100%;
+  padding: var(--spacing-xs);
+  border: var(--bd-gold-hair);
+}
+
+.bd-entry__image {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 17rem;
+  object-fit: contain;
+}
+
+@media (min-width: 48rem) {
+  .bd-ledger--atlas .bd-entry:has(.bd-entry__photo) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(10rem, 28%);
+  }
+
+  .bd-entry__photo {
+    grid-column: 3;
+    justify-self: center;
+    max-inline-size: min(100%, 14rem);
+  }
+
+  .bd-entry__image {
+    max-block-size: 14rem;
+  }
 }
 
 .bd-entry__num {

@@ -66,6 +66,8 @@ test.describe('explore journey', () => {
     // Only public memories are listed; the private drafts (the brief's, and photos that show someone
     // who has not agreed to be on the site yet) never render.
     await expect(page.locator('[data-adventure]')).toHaveCount(PUBLIC_ADVENTURES.length);
+    await expect(page.locator('[data-adventure] .bd-entry__image')).toHaveCount(PUBLIC_ADVENTURES.length);
+    await expect(page.locator('[data-adventure="door-county-2024-09-24"] source[type="image/avif"]')).toHaveAttribute('srcset', /560w.*1152w/);
     await expect(page.getByText('Museum of Ice Cream')).toHaveCount(0);
     await expect(page.getByText('The Lion King at the Cadillac Palace')).toHaveCount(0);
     await axe(page);
